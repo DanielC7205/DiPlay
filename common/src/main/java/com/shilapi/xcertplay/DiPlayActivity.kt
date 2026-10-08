@@ -57,6 +57,7 @@ import com.shilapi.xcertplay.network.WifiP2pChannels
 import com.shilapi.xcertplay.orchestration.WirelessHotspotMode
 import com.shilapi.xcertplay.settings.SettingsTheme
 import com.shilapi.xcertplay.settings.SettingsWidgets
+import com.shilapi.xcertplay.fyt.FytShellIntegration
 import com.shilapi.xcertplay.transport.EvChargingConnectors
 import java.io.File
 import java.text.SimpleDateFormat
@@ -281,6 +282,12 @@ class DiPlayActivity : ComponentActivity() {
         setupError = runCatching { DiPlayBootstrap.ensure(this, AirPlayPersistence.loadMfiTarget(this)) }.exceptionOrNull()?.let {
             android.util.Log.e("DiPlaySetup", "CarPlay authentication could not be loaded", it)
             getString(R.string.setup_error_auth)
+        }
+        FytShellIntegration.defaultManufacturerIfBlank(this)?.let {
+            AirPlayPersistence.saveManufacturer(this, it)
+        }
+        FytShellIntegration.defaultModelIfBlank(this)?.let {
+            AirPlayPersistence.saveModel(this, it)
         }
         pendingCarHotspotSetup = savedInstanceState?.getBoolean("pending_car_hotspot") ?: false
         bydVehicleAdvancedExpanded = savedInstanceState?.getBoolean("byd_vehicle_advanced") ?: false
@@ -1870,7 +1877,15 @@ class DiPlayActivity : ComponentActivity() {
         section(content, getString(R.string.s_1_choose_your_connection)) { card -> wirelessLinkControls(card) }
         section(content, getString(R.string.s_2_pair_your_iphone)) { card ->
             card.addView(label(getString(R.string.keep_bluetooth_and_wi_fi_on_your_iphone_pair_with_the_car), 16, MUTED))
+            card.addView(label(getString(R.string.saved_iphones_hint), 15, MUTED).apply { setPadding(0, dp(10), 0, dp(8)) })
+            phoneProfileControls(card)
             card.addView(button("${getString(R.string.choose_iphone_prefix)}${DiPlayPreferences.phoneName(this)}", false) { choosePhone() }, matchButton(12, 60))
+            toggle(
+                card,
+                getString(R.string.strict_preferred_iphone_title),
+                getString(R.string.strict_preferred_iphone_subtitle),
+                PhoneProfileStore.strictPreferredOnly(this),
+            ) { PhoneProfileStore.saveStrictPreferredOnly(this, it) }
             card.addView(button(getString(R.string.review_app_permissions), false) {
                 openSystem(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
             }, matchButton(12, 60))
@@ -3721,6 +3736,15 @@ class DiPlayActivity : ComponentActivity() {
         if (wireless && DiPlayPreferences.phoneAddress(this) == null) {
             pendingWireless = true; choosePhone(); return
         }
+        if (wireless) {
+            val target = DiPlayPreferences.phoneAddress(this)!!
+            if (!PhoneProfileStore.allowsWirelessTo(this, target)) {
+                toast(getString(R.string.strict_preferred_iphone_subtitle))
+                page = "connection"
+                render()
+                return
+            }
+        }
         val preferences = getSharedPreferences("diplay", MODE_PRIVATE)
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED && !preferences.getBoolean("notification_asked", false)) {
             preferences.edit().putBoolean("notification_asked", true).apply()
@@ -3736,7 +3760,41 @@ class DiPlayActivity : ComponentActivity() {
         else open()
     }
     private fun openProjection() {
+        if (FytShellIntegration.isLikelyFytHeadUnit()) {
+            FytShellIntegration.applyEmbeddedCarPlayRect(this)
+        }
+        DiPlayPreferences.phoneAddress(this)?.let { PhoneProfileStore.markUsed(this, it) }
         startActivity(Intent(this, CarPlayHostActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
+    }
+
+    private fun phoneProfileControls(parent: LinearLayout) {
+        if (Build.VERSION.SDK_INT >= 31 &&
+            checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        val adapter = getSystemService(BluetoothManager::class.java)?.adapter
+        val bonded = runCatching { adapter?.bondedDevices?.toList() ?: emptyList() }.getOrDefault(emptyList())
+        val saved = PhoneProfileStore.list(this)
+        val addresses = (saved.map { it.address } + bonded.map { it.address }).distinctBy { it.uppercase() }
+        if (addresses.isEmpty()) return
+        val preferred = PhoneProfileStore.preferredAddress(this)?.uppercase()
+        addresses.forEach { mac ->
+            val bondedDevice = bonded.firstOrNull { it.address.equals(mac, ignoreCase = true) }
+            val savedProfile = saved.firstOrNull { it.address.equals(mac, ignoreCase = true) }
+            val label = savedProfile?.name ?: bondedDevice?.name ?: getString(R.string.paired_device)
+            val suffix = if (mac.uppercase() == preferred) " · ${getString(R.string.preferred_iphone_badge)}" else ""
+            parent.addView(
+                button("$label$suffix", mac.uppercase() == preferred) {
+                    val name = bondedDevice?.name ?: savedProfile?.name ?: "iPhone"
+                    PhoneProfileStore.addOrUpdate(this, mac, name)
+                    PhoneProfileStore.setPreferred(this, mac)
+                    render()
+                },
+                matchButton(8, 54),
+            )
+        }
+        parent.addView(space(8))
     }
     private fun choosePhone() {
         if (Build.VERSION.SDK_INT >= 31 && checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {

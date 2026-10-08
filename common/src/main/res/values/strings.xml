@@ -157,6 +157,12 @@
     <string name="choose_how_to_connect_follow_the_setup_steps_and_save_your">Choose how to connect, follow the setup steps and save your car hotspot details.</string>
     <string name="choose_image">Choose image</string>
     <string name="choose_iphone">Choose iPhone</string>
+    <string name="saved_iphones_title">Saved iPhones</string>
+    <string name="saved_iphones_hint">Tap a phone to set it as preferred. CarPlay does not connect until you tap Connect.</string>
+    <string name="strict_preferred_iphone_title">Only connect to preferred iPhone</string>
+    <string name="strict_preferred_iphone_subtitle">Wireless CarPlay will not start for other paired phones.</string>
+    <string name="preferred_iphone_badge">Preferred</string>
+    <string name="fyt_embedded_carplay_applied">FYT launcher embed region updated</string>
     <string name="choose_location">Choose location</string>
     <string name="choose_save_location">Choose save location</string>
     <string name="choose_where_to_save_your_report">Choose where to save your report. If the file picker is unavailable, DiPlay saves it in the app.\u0020</string>
