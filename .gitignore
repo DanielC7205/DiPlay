@@ -24,8 +24,10 @@ Thumbs.db
 *.log
 /.idea
 
-# Local APK Host credentials
+# Local APK Host credentials and FYT signing (never commit)
 tools/apk-host/.env
+scripts/fyt-local.env
+work/
 
 # Local beta credentials and release signing (never commit)
 .private/

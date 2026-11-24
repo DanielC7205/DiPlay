@@ -64,6 +64,7 @@ import com.shilapi.xcertplay.network.WirelessStartupException
 import com.shilapi.xcertplay.network.WirelessStartupFailure
 import com.shilapi.xcertplay.network.WirelessStartupDiagnostics
 import com.shilapi.xcertplay.transport.BlockingDuplexByteStream
+import com.shilapi.xcertplay.fyt.FytConnectionModes
 import com.shilapi.xcertplay.fyt.FytPlatform
 import com.shilapi.xcertplay.fyt.FytWirelessPrefsReader
 import com.shilapi.xcertplay.fyt.WirelessBluetoothLinkProvider
@@ -2918,7 +2919,7 @@ class CarPlayController(
                     connectionDiagnostic(com.shilapi.xcertplay.network.WifiDirectSupport.diagnostic(appContext))
                 }
                 // #1256: only a missing manager blocks here; the framework's P2P_UNSUPPORTED is named later.
-                if (com.shilapi.xcertplay.network.WifiDirectSupport.available(appContext)) {
+                if (FytConnectionModes.wifiDirectSelectable(appContext)) {
                     WifiP2pGroupManager(appContext, ::debugLog, preferredChannel = config.wifiP2pPreferredChannel)
                 } else {
                     throw com.shilapi.xcertplay.network.WifiDirectSupport.unsupported()

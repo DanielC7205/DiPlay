@@ -24,6 +24,16 @@ class PhoneProfileStoreTest {
     }
 
     @Test
+    fun migrateLegacyDoesNotOverflowWhenListing() {
+        context.getSharedPreferences("diplay", Context.MODE_PRIVATE).edit()
+            .putString("phone_address", "11:22:33:44:55:66")
+            .putString("phone_name", "Legacy")
+            .apply()
+        repeat(50) { PhoneProfileStore.list(context) }
+        PhoneProfileStore.migrateLegacyIfNeeded(context)
+    }
+
+    @Test
     fun preferredPhoneIsStrictByDefault() {
         PhoneProfileStore.addOrUpdate(context, "AA:BB:CC:DD:EE:01", "Alice")
         PhoneProfileStore.setPreferred(context, "AA:BB:CC:DD:EE:01")

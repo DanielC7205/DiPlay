@@ -17,8 +17,10 @@ android {
         applicationId = "com.shihab.diplay"
         minSdk = 24
         targetSdk = 37
-        versionCode = 41
-        versionName = "0.2.22"
+        val fytVersionCode = providers.environmentVariable("DIPLAY_VERSION_CODE").orNull?.toIntOrNull()
+        val fytVersionName = providers.environmentVariable("DIPLAY_VERSION_NAME").orNull
+        versionCode = fytVersionCode ?: 41
+        versionName = fytVersionName ?: "0.2.22"
 
     }
 

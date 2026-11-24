@@ -398,6 +398,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         PhoneAudioRoute.attach(applicationContext)
         com.shilapi.xcertplay.fyt.WirelessBluetoothLinks.warmUp(applicationContext)
         com.shilapi.xcertplay.fyt.FytWirelessPrefs.applyPlatformDefaults(applicationContext)
+        if (com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesceEnabled(applicationContext)) {
+            com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesce(applicationContext)
+        }
         WindowCompat.setDecorFitsSystemWindows(window, false)
         if (Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply {
@@ -3623,7 +3626,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val mode = if (pendingCarHotspotSetup) WirelessHotspotMode.MANUAL else AirPlayPersistence.loadWirelessHotspotMode(this)
         val modes = listOf(WirelessHotspotMode.MANUAL, WirelessHotspotMode.WIFI_P2P, WirelessHotspotMode.EXISTING_WIFI)
         // #1256: some firmware has no Wi-Fi Direct at all, so that choice could never connect.
-        val wifiDirect = WifiDirectSupport.available(this)
+        val wifiDirect = com.shilapi.xcertplay.fyt.FytConnectionModes.wifiDirectSelectable(this)
+        val fytModes = com.shilapi.xcertplay.fyt.FytConnectionModes.snapshot(this)
         val titles = listOf(getString(R.string.settings_built_in_car_hotspot_recommended),
             if (wifiDirect) getString(R.string.wifi_direct)
             else "${getString(R.string.wifi_direct)}$VALUE_SEPARATOR${getString(R.string.settings_wifi_direct_unavailable)}",
@@ -3668,6 +3672,16 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 }
             }, matchButton(12, 60))
             option.addView(label(descriptions[index], 15, MUTED).apply { setPadding(0, dp(6), 0, dp(12)) })
+        }
+        fytModes?.let { hints ->
+            parent.addView(label(getString(R.string.settings_fyt_connection_modes_title), 18, TEXT, true).apply {
+                setPadding(0, dp(16), 0, dp(8))
+            })
+            listOf(hints.manualHotspot, hints.wifiDirect, hints.existingWifi).forEach { hint ->
+                if (hint.note.isNotBlank()) {
+                    parent.addView(label(hint.note, 14, MUTED).apply { setPadding(0, dp(4), 0, 0) })
+                }
+            }
         }
         if (mode == WirelessHotspotMode.MANUAL) {
             parent.addView(label(getString(R.string.hotspot_setup), 22, TEXT, true))
@@ -5981,6 +5995,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             return
         }
         val open = {
+            if (com.shilapi.xcertplay.fyt.FytPlatform.isFytUis8581a()) {
+                when (com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesce(applicationContext)) {
+                    com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.QuiesceOutcome.FAILED ->
+                        toast(getString(R.string.settings_fyt_carlink_quiesce_failed))
+                    else -> Unit
+                }
+            }
             AirPlayPersistence.saveWirelessEnabled(this, wireless)
             openProjection()
         }
@@ -6026,6 +6047,42 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val phoneMac = DiPlayPreferences.phoneAddress(this)?.takeLast(8) ?: getString(R.string.paired_device)
         card.addView(button("${getString(R.string.choose_your_iphone)} · $phoneMac", false) { choosePhone() },
             settingsButtonLayout())
+        toggle(
+            card,
+            getString(R.string.settings_fyt_carlink_quiesce),
+            getString(R.string.settings_fyt_carlink_quiesce_description),
+            com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesceEnabled(this),
+        ) { enabled ->
+            com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.saveQuiesceEnabled(this, enabled)
+            if (enabled) {
+                com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesce(this) {
+                    android.util.Log.i("DiPlay-FYT-CarLink", it)
+                }
+            }
+        }
+        val extra = com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.extraPackages(this).joinToString(", ")
+        card.addView(
+            button(
+                "${getString(R.string.settings_fyt_carlink_extra_packages)} · " +
+                    if (extra.isEmpty()) getString(R.string.paired_device) else extra,
+                false,
+            ) { fytEditCarLinkExtras() },
+            settingsButtonLayout(),
+        )
+    }
+
+    private fun fytEditCarLinkExtras() {
+        val field = EditText(this).apply {
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+            setText(com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.extraPackages(this@DiPlayActivity).joinToString(", "))
+            hint = getString(R.string.settings_fyt_carlink_extra_packages_hint)
+        }
+        appDialogBuilder().setTitle(getString(R.string.settings_fyt_carlink_extra_packages)).setView(field)
+            .setPositiveButton(getString(R.string.save)) { _, _ ->
+                com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.saveExtraPackages(this, field.text?.toString())
+                render()
+            }
+            .setNegativeButton(getString(R.string.cancel), null).show()
     }
 
     private fun fytEditMac(title: String, current: String?, onSave: (String) -> Unit) {

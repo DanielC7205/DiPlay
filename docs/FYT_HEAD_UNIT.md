@@ -30,6 +30,22 @@ On many FYT boards, Android reports Bluetooth as on but `BluetoothSocket.connect
 
 Takes effect at the next wireless connection.
 
+## Connection modes on UIS8581A
+
+| Mode | Typical FYT behavior |
+| --- | --- |
+| Built-in car hotspot | Works when the AP is on `wlan0` (see your diagnostics). Preferred on IDP10. |
+| Wi-Fi Direct | Shown when the `WifiP2pManager` service exists; the driver may still reject groups on some firmware. |
+| Existing Wi-Fi / LAN | Works when phone and head unit share a routed network; set the optional interface if needed. |
+
+Connection setup shows FYT-specific notes on UIS8581A boards.
+
+## Pause CarLink (`com.syu.carlink`)
+
+Mod builds such as `carlink-mod-*.apk` use package **`com.syu.carlink`** (same as stock Car Link 2.0). In **FYT head unit compatibility**, turn on **Pause CarLink while DiPlay runs** to `am force-stop` and `pm disable-user` that package before each connect (USB or wireless). Turning the toggle off runs `pm enable` so CarLink can start again.
+
+Requires **Magisk `su`** or **local ADB** (127.0.0.1:5555, key approved). Without root/adb, only a weak `killBackgroundProcesses` attempt runs.
+
 ## Build (release)
 
 ```bash
@@ -51,14 +67,25 @@ export DIPLAY_AUTH_ASSETS_DIR=/path/to/offline-mfi
 # mobile/build/outputs/apk/debug/mobile-debug.apk  (hudtest suffix in default debug)
 ```
 
-## APK Host upload (this repo)
+## One-shot FYT build + APK Host publish
+
+Local-only files (gitignored): `scripts/fyt-local.env`, `tools/apk-host/.env`.
 
 ```bash
-cp tools/apk-host/.env.example tools/apk-host/.env   # fill APK_HOST_BASE_URL and password
-./scripts/build_and_upload_diplay_fyt.sh
+cp scripts/fyt-local.env.example scripts/fyt-local.env   # MFi path + release keystore
+cp tools/apk-host/.env.example tools/apk-host/.env       # host URL + admin password
+# Edit both files on your machine only — do not commit them.
+
+./scripts/fyt_build_publish.sh
 ```
 
-Defaults: `APK_HOST_APP_ID=10`, slug `diplay-fyt`. Override with env vars; see `scripts/apk_host_upload.sh`.
+Produces **`com.shihab.diplay`** release APK, copies to `work/output/diplay-fyt-signed.apk`, uploads to APK Host **`APK_HOST_APP_ID=10`** (slug `diplay-fyt`). The script refuses to run if staged git files look like keys, `.env`, or `diplay-report.txt`.
+
+Each publish run **auto-bumps** `versionCode` and sets `versionName` to `0.2.22-fyt.N` (state in gitignored `work/fyt-version.properties`). Disable with `FYT_AUTO_BUMP_VERSION=0`.
+
+Build only: `SKIP_UPLOAD=1 ./scripts/fyt_build_publish.sh`
+
+Lower-level: `scripts/build_and_upload_diplay_fyt.sh` and `scripts/apk_host_upload.sh`.
 
 ## Carlink workspace integration
 

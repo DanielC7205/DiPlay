@@ -23,18 +23,26 @@ object PhoneProfileStore {
     fun migrateLegacyIfNeeded(context: Context) {
         val legacy = context.getSharedPreferences("diplay", Context.MODE_PRIVATE)
         val address = legacy.getString("phone_address", null)?.trim()?.takeIf { it.isNotEmpty() }
-        if (address == null || list(context).any { it.address.equals(address, ignoreCase = true) }) {
+            ?: return
+        if (readProfiles(context).any { it.address.equals(address, ignoreCase = true) }) {
             return
         }
         val name = legacy.getString("phone_name", null) ?: "iPhone"
-        addOrUpdate(context, address, name)
+        val now = System.currentTimeMillis()
+        persist(context, readProfiles(context) + PhoneProfile(address, name, now))
         if (preferredAddress(context) == null) {
-            setPreferred(context, address)
+            prefs(context).edit().putString(KEY_PREFERRED, address).apply()
+            saveStrictPreferredOnly(context, true)
+            syncLegacyPhone(context, address, name)
         }
     }
 
     fun list(context: Context): List<PhoneProfile> {
         migrateLegacyIfNeeded(context)
+        return readProfiles(context)
+    }
+
+    private fun readProfiles(context: Context): List<PhoneProfile> {
         val raw = prefs(context).getString(KEY_PROFILES, null) ?: return emptyList()
         return runCatching {
             val array = JSONArray(raw)

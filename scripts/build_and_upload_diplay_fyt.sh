@@ -18,19 +18,42 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-BUILD_VARIANT="${BUILD_VARIANT:-release}"
+if [[ -z "${BUILD_VARIANT:-}" ]]; then
+  if [[ -n "${ANDROID_KEYSTORE_PATH:-}" && -f "${ANDROID_KEYSTORE_PATH}" ]]; then
+    BUILD_VARIANT=release
+  else
+    BUILD_VARIANT=standaloneDebug
+    echo "[*] No ANDROID_KEYSTORE_PATH — using BUILD_VARIANT=standaloneDebug (package: com.shihab.diplay.hudtest)"
+    echo "[*] For in-place upgrade as com.shihab.diplay, set ANDROID_KEYSTORE_PATH and BUILD_VARIANT=release"
+  fi
+fi
+
 OUT_DIR="${OUT_DIR:-$ROOT_DIR/work/output}"
 OUTPUT_BASENAME="${OUTPUT_BASENAME:-diplay-fyt}"
 mkdir -p "$OUT_DIR"
 
 if [[ "$BUILD_VARIANT" == "standaloneDebug" ]]; then
+  if [[ -z "${DIPLAY_AUTH_ASSETS_DIR:-}" ]]; then
+    echo "standaloneDebug requires DIPLAY_AUTH_ASSETS_DIR pointing at offline-mfi (identity.pk8 + certificate.p7b)" >&2
+    echo "Example: DIPLAY_AUTH_ASSETS_DIR=/path/to/offline-mfi ./scripts/build_and_upload_diplay_fyt.sh" >&2
+    exit 1
+  fi
+  if [[ ! -f "${DIPLAY_AUTH_ASSETS_DIR}/offline-mfi/identity.pk8" || ! -f "${DIPLAY_AUTH_ASSETS_DIR}/offline-mfi/certificate.p7b" ]]; then
+    echo "DIPLAY_AUTH_ASSETS_DIR must contain offline-mfi/identity.pk8 and offline-mfi/certificate.p7b" >&2
+    exit 1
+  fi
+  export DIPLAY_AUTH_ASSETS_DIR
   echo "[*] Building :mobile:assembleStandaloneDebug"
   ./gradlew :mobile:assembleStandaloneDebug --no-daemon
   APK="$(find "$ROOT_DIR/mobile/build/outputs/apk/debug" -name 'mobile-debug.apk' -type f 2>/dev/null | sort | tail -1)"
 else
   if [[ -z "${ANDROID_KEYSTORE_PATH:-}" || ! -f "${ANDROID_KEYSTORE_PATH}" ]]; then
-    echo "Release build needs ANDROID_KEYSTORE_PATH (or set BUILD_VARIANT=standaloneDebug)" >&2
+    echo "Release build needs ANDROID_KEYSTORE_PATH (or omit it to use standaloneDebug)" >&2
     exit 1
+  fi
+  if [[ -n "${DIPLAY_AUTH_ASSETS_DIR:-}" ]]; then
+    export DIPLAY_AUTH_ASSETS_DIR
+    echo "[*] Bundling MFi assets from DIPLAY_AUTH_ASSETS_DIR"
   fi
   echo "[*] Building :mobile:assembleRelease"
   ./gradlew :mobile:assembleRelease --no-daemon

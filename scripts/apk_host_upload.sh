@@ -73,6 +73,7 @@ if [[ -f "$ENV_FILE" ]]; then
   set +a
 fi
 
+# tools/apk-host/.env often sets BASE_URL only (carlink stack).
 BASE_URL="${APK_HOST_BASE_URL:-${BASE_URL:-}}"
 USERNAME="${APK_HOST_USERNAME:-${ADMIN_USERNAME:-admin}}"
 PASSWORD="${APK_HOST_PASSWORD:-${ADMIN_PASSWORD:-}}"
