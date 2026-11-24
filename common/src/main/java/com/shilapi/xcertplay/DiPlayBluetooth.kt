@@ -7,6 +7,9 @@ import android.provider.Settings
 
 internal object DiPlayBluetooth {
     fun localAddress(context: Context): String? {
+        if (com.shilapi.xcertplay.fyt.FytPlatform.isFytUis8581a()) {
+            com.shilapi.xcertplay.fyt.FytWirelessPrefsReader.headUnitMac(context)?.let { return it }
+        }
         val adapter = runCatching { (context.getSystemService(BluetoothManager::class.java)?.adapter ?: BluetoothAdapter.getDefaultAdapter())?.address }.getOrNull()
         val setting = runCatching { Settings.Secure.getString(context.contentResolver, "bluetooth_address") }.getOrNull()
         return listOfNotNull(adapter, setting).firstOrNull {

@@ -24,6 +24,9 @@ Thumbs.db
 *.log
 /.idea
 
+# Local APK Host credentials
+tools/apk-host/.env
+
 # Local beta credentials and release signing (never commit)
 .private/
 *.jks
@@ -42,3 +45,5 @@ release-signing.properties
 
 # Written by scripts/download_count.py when the site is deployed
 site/assets/downloads.json
+diplay-report.txt
+diplay-settings.json

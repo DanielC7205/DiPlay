@@ -1086,4 +1086,16 @@
     <string name="settings_wifi_direct_unavailable">사용할 수 없음</string>
     <string name="settings_wifi_direct_unsupported_help">연결 설정에서 차량 내장 핫스팟 또는 기존 Wi-Fi / 동일 LAN을 선택한 뒤 다시 시도하세요.</string>
     <string name="wired_teardown_pending">USB 정리가 아직 진행 중입니다. iPhone을 분리하고 기다린 후 ‘%1$s’ 버튼을 누르세요.</string>
+    <string name="settings_fyt_bluetooth_title">FYT head unit compatibility</string>
+    <string name="settings_fyt_bluetooth_section_description">Some FYT units pair over the vendor Bluetooth module while Android RFCOMM cannot reach the iPhone. Turn on the bypass and pick a transport to complete wireless CarPlay Phase 1 iAP2.</string>
+    <string name="settings_fyt_bluetooth_bypass">Use external Bluetooth link for wireless CarPlay</string>
+    <string name="settings_fyt_bluetooth_bypass_description">Skips Android RFCOMM and uses the TCP bridge or FYT MainServer transport below. Applies at the next connection.</string>
+    <string name="settings_fyt_bluetooth_backend">Bluetooth transport</string>
+    <string name="settings_fyt_backend_tcp">TCP bridge</string>
+    <string name="settings_fyt_backend_aidl">FYT MainServer (AIDL)</string>
+    <string name="settings_fyt_head_unit_mac">Head unit Bluetooth address</string>
+    <string name="settings_fyt_tcp_endpoint">TCP bridge endpoint</string>
+    <string name="settings_fyt_phone_mac_hint">AA:BB:CC:DD:EE:FF</string>
+    <string name="settings_fyt_choose_iphone_manual">Enter iPhone Bluetooth address</string>
+    <string name="settings_fyt_choose_iphone_manual_description">Android may list no paired iPhones on FYT firmware. Enter the iPhone Bluetooth address from Settings → Bluetooth → (i) on the phone.</string>
 </resources>

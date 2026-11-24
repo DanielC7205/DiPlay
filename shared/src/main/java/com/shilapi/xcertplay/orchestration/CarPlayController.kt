@@ -64,6 +64,10 @@ import com.shilapi.xcertplay.network.WirelessStartupException
 import com.shilapi.xcertplay.network.WirelessStartupFailure
 import com.shilapi.xcertplay.network.WirelessStartupDiagnostics
 import com.shilapi.xcertplay.transport.BlockingDuplexByteStream
+import com.shilapi.xcertplay.fyt.FytPlatform
+import com.shilapi.xcertplay.fyt.FytWirelessPrefsReader
+import com.shilapi.xcertplay.fyt.WirelessBluetoothLinkProvider
+import com.shilapi.xcertplay.fyt.WirelessBluetoothLinks
 import com.shilapi.xcertplay.transport.BluetoothAdapterProof
 import com.shilapi.xcertplay.transport.BluetoothLinkCheck
 import com.shilapi.xcertplay.transport.BluetoothRadioCheck
@@ -1569,7 +1573,9 @@ class CarPlayController(
             if (!bluetoothRecoveryComplete) throw IOException("Bluetooth recovery did not complete before the handshake")
             val device = selectWirelessBluetoothDevice(adapter)
             wirelessIphoneAddress = device.address
-            val hostBluetoothMac = accessoryBluetoothMac(adapter)
+            val fytLink = WirelessBluetoothLinks.active(appContext)
+            val hostBluetoothMac = fytLink?.localAddress()?.takeIf { it.isNotBlank() }
+                ?: accessoryBluetoothMac(adapter)
             debugLog(
                 "wireless selected Bluetooth target name=${device.name ?: "unknown"} " +
                     "address=${device.address} localBt=$hostBluetoothMac",
@@ -1666,44 +1672,66 @@ class CarPlayController(
                 "wireless RFCOMM connecting address=${device.address} " +
                     "uuid=$IAP2_IPHONE_UUID",
             )
-            val socket = synchronized(wirelessResourceLock) {
-                if (isStaleWirelessRun(generation)) return
-                device.createRfcommSocketToServiceRecord(UUID.fromString(IAP2_IPHONE_UUID))
-                    .also { bluetoothSocket = it }
-            }
-            logBluetoothConnectionSnapshot(device, "before-connect")
+            val bluetoothAdapterKey = BluetoothAdapterProof.key(Build.BOARD, hostBluetoothMac)
             val bluetoothStarted = System.nanoTime()
             val bluetoothConnectMillis: Long
-            try {
-                connectBluetoothSocket(socket, device.address)
-                bluetoothConnectMillis = elapsedMillis(bluetoothStarted)
-                connectionDiagnostic("Bluetooth connect completed elapsedMs=$bluetoothConnectMillis " +
-                    "socketReportedConnected=${runCatching { socket.isConnected }.getOrNull() ?: "unknown"}")
-            } catch (error: Throwable) {
-                connectionDiagnostic(
-                    "Bluetooth connect failed elapsedMs=${elapsedMillis(bluetoothStarted)} " +
-                        "failureClass=${diagnosticFailureClass(error)}",
-                )
-                logBluetoothConnectionSnapshot(device, "after-failure")
-                throw error
-            }
-            debugLog("wireless RFCOMM connected address=${device.address}")
-            logBluetoothConnectionSnapshot(device, "after-connect")
-            if (isStaleWirelessRun(generation)) {
-                return
-            }
-            val bluetoothAdapterKey = BluetoothAdapterProof.key(Build.BOARD, hostBluetoothMac)
             val stream = synchronized(wirelessResourceLock) {
                 if (isStaleWirelessRun(generation)) return
+                val fytProvider = fytLink
+                if (fytProvider != null) {
+                    debugLog(
+                        "wireless FYT link backend=${FytWirelessPrefsReader.backend(appContext)} " +
+                            "address=${device.address} uuid=$IAP2_IPHONE_UUID",
+                    )
+                    val phone = WirelessBluetoothLinkProvider.Phone(device.address, device.name)
+                    val link = try {
+                        fytProvider.openRfcomm(phone, UUID.fromString(IAP2_IPHONE_UUID))
+                    } catch (error: Throwable) {
+                        connectionDiagnostic(
+                            "FYT Bluetooth link failed elapsedMs=${elapsedMillis(bluetoothStarted)} " +
+                                "failureClass=${diagnosticFailureClass(error)}",
+                        )
+                        throw error
+                    }
+                    bluetoothConnectMillis = elapsedMillis(bluetoothStarted)
+                    connectionDiagnostic("FYT Bluetooth link opened elapsedMs=$bluetoothConnectMillis address=${device.address}")
+                    return@synchronized BluetoothRfcommDuplexStream(
+                        link.input,
+                        link.output,
+                        link.close,
+                        ::connectionDiagnostic,
+                    ) {
+                        recordBluetoothAdapterProof(bluetoothAdapterKey)
+                    }.also { bluetoothStream = it }
+                }
+                val socket = device.createRfcommSocketToServiceRecord(UUID.fromString(IAP2_IPHONE_UUID))
+                    .also { bluetoothSocket = it }
+                logBluetoothConnectionSnapshot(device, "before-connect")
+                try {
+                    connectBluetoothSocket(socket, device.address)
+                    bluetoothConnectMillis = elapsedMillis(bluetoothStarted)
+                    connectionDiagnostic("Bluetooth connect completed elapsedMs=$bluetoothConnectMillis " +
+                        "socketReportedConnected=${runCatching { socket.isConnected }.getOrNull() ?: "unknown"}")
+                } catch (error: Throwable) {
+                    connectionDiagnostic(
+                        "Bluetooth connect failed elapsedMs=${elapsedMillis(bluetoothStarted)} " +
+                            "failureClass=${diagnosticFailureClass(error)}",
+                    )
+                    logBluetoothConnectionSnapshot(device, "after-failure")
+                    throw error
+                }
+                debugLog("wireless RFCOMM connected address=${device.address}")
+                logBluetoothConnectionSnapshot(device, "after-connect")
                 try {
                     BluetoothRfcommDuplexStream(socket, ::connectionDiagnostic) {
                         recordBluetoothAdapterProof(bluetoothAdapterKey)
                     }.also { bluetoothStream = it }
                 } finally {
-                    // The stream owns the connected socket and also closes it if stream getters
-                    // fail. Do not retain a second socket owner in bootstrap teardown.
                     if (bluetoothSocket === socket) bluetoothSocket = null
                 }
+            }
+            if (isStaleWirelessRun(generation)) {
+                return
             }
             if (BluetoothLinkCheck.looksUnreal(bluetoothConnectMillis, 0L)) {
                 InstantBluetoothLink(generation, device, stream, bluetoothConnectMillis, bluetoothAdapterKey).also {
@@ -3002,9 +3030,12 @@ class CarPlayController(
         config.wirelessBluetoothDeviceAddress?.let { selected ->
             val saved = bonded.firstOrNull { it.address.equals(selected, ignoreCase = true) }
             connectionDiagnostic(ConnectionDiagnosticLines.savedBluetoothIphone(bonded.size, saved != null))
-            return saved
-                ?: throw ConnectionFailureException(ConnectionFailureCause.CHOSEN_IPHONE_NOT_PAIRED,
-                    "The selected iPhone is no longer paired. Choose it again in DiPlay.")
+            if (saved != null) return saved
+            if (FytPlatform.isFytUis8581a() && FytWirelessPrefsReader.bypassEnabled(appContext)) {
+                return adapter.getRemoteDevice(selected)
+            }
+            throw ConnectionFailureException(ConnectionFailureCause.CHOSEN_IPHONE_NOT_PAIRED,
+                "The selected iPhone is no longer paired. Choose it again in DiPlay.")
         }
         val iPhones = bonded.filter { device ->
             device.name?.contains("iPhone", ignoreCase = true) == true

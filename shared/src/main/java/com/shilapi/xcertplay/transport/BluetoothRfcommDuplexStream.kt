@@ -49,6 +49,22 @@ class BluetoothRfcommDuplexStream internal constructor(
         onFirstByte,
     )
 
+    constructor(
+        input: InputStream,
+        output: OutputStream,
+        close: () -> Unit,
+        onDiagnostic: (String) -> Unit = {},
+        onFirstByte: () -> Unit = {},
+    ) : this(
+        object : BluetoothRfcommSocketAccess {
+            override fun inputStream(): InputStream = input
+            override fun outputStream(): OutputStream = output
+            override fun close() = close()
+        },
+        onDiagnostic,
+        onFirstByte,
+    )
+
     private val lock = Object()
     private val sendLock = Object()
     private val pending = ArrayDeque<ByteArray>()

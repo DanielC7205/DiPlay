@@ -121,6 +121,7 @@ internal enum class SettingsSection {
     CONNECTION_SETUP,
     DIAGNOSTICS,
     AUTOMATIC_CONNECTION,
+    FYT_BLUETOOTH,
     USB_CONNECTION,
     BYD_ADB,
     DISPLAY_AND_PERFORMANCE,
@@ -146,6 +147,7 @@ internal object SettingsInformationArchitecture {
         SettingsCategory.CONNECTION to setOf(
             SettingsSection.CONNECTION_SETUP,
             SettingsSection.AUTOMATIC_CONNECTION,
+            SettingsSection.FYT_BLUETOOTH,
             SettingsSection.USB_CONNECTION,
             SettingsSection.BYD_ADB,
             SettingsSection.PERMISSIONS_AND_HELP,
@@ -394,6 +396,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         // before showing anything, so the cluster is not left on DiPlay's last frame.
         GeelyClusterProjection.releaseStale(applicationContext)
         PhoneAudioRoute.attach(applicationContext)
+        com.shilapi.xcertplay.fyt.WirelessBluetoothLinks.warmUp(applicationContext)
+        com.shilapi.xcertplay.fyt.FytWirelessPrefs.applyPlatformDefaults(applicationContext)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         if (Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply {
@@ -1781,6 +1785,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             card.addView(label(destination + getString(R.string.nothing_is_sent_automatically_protocol_payloads_and_creden), 14, MUTED).apply { setPadding(0, dp(12), 0, 0) })
             toggle(card, getString(R.string.settings_fps_counter), getString(R.string.settings_fps_counter_description),
                 AirPlayPersistence.loadFpsCounter(this)) { AirPlayPersistence.saveFpsCounter(this, it) }
+        }
+        if (com.shilapi.xcertplay.fyt.FytPlatform.isFytUis8581a()) {
+            filteredSection(content, SettingsSection.FYT_BLUETOOTH,
+                getString(R.string.settings_fyt_bluetooth_title), R.drawable.ic_dp_connection, ::fytWirelessBluetoothSettings)
         }
         filteredSection(content, SettingsSection.AUTOMATIC_CONNECTION,
             getString(R.string.automatic_connection), R.drawable.ic_dp_automation) { card ->
@@ -5982,6 +5990,128 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
     private fun openProjection() {
         OwnScreenStart.start(this, CarPlayScreen.intent(this).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
     }
+    private fun fytWirelessBluetoothSettings(card: LinearLayout) {
+        val backends = listOf(
+            com.shilapi.xcertplay.fyt.FytWirelessPrefsReader.BACKEND_TCP,
+            com.shilapi.xcertplay.fyt.FytWirelessPrefsReader.BACKEND_AIDL,
+        )
+        val backendLabels = listOf(getString(R.string.settings_fyt_backend_tcp), getString(R.string.settings_fyt_backend_aidl))
+        card.addView(label(getString(R.string.settings_fyt_bluetooth_section_description), 16, MUTED))
+        toggle(
+            card,
+            getString(R.string.settings_fyt_bluetooth_bypass),
+            getString(R.string.settings_fyt_bluetooth_bypass_description),
+            com.shilapi.xcertplay.fyt.FytWirelessPrefs.bypassEnabled(this),
+        ) {
+            com.shilapi.xcertplay.fyt.FytWirelessPrefs.saveBypass(this, it)
+            markReconnectNeeded()
+        }
+        val backendIndex = backends.indexOf(com.shilapi.xcertplay.fyt.FytWirelessPrefs.backend(this)).coerceAtLeast(0)
+        choice(card, getString(R.string.settings_fyt_bluetooth_backend), backendLabels, backendIndex) { index ->
+            com.shilapi.xcertplay.fyt.FytWirelessPrefs.saveBackend(this, backends[index])
+            markReconnectNeeded()
+        }
+        val headMac = com.shilapi.xcertplay.fyt.FytWirelessPrefs.headUnitMac(this) ?: getString(R.string.paired_device)
+        card.addView(button("${getString(R.string.settings_fyt_head_unit_mac)} · $headMac", false) {
+            fytEditMac(getString(R.string.settings_fyt_head_unit_mac), com.shilapi.xcertplay.fyt.FytWirelessPrefs.headUnitMac(this)) { mac ->
+                com.shilapi.xcertplay.fyt.FytWirelessPrefs.saveHeadUnitMac(this, mac)
+                markReconnectNeeded()
+                render()
+            }
+        }, settingsButtonLayout())
+        val endpoint = "${com.shilapi.xcertplay.fyt.FytWirelessPrefs.tcpHost(this)}:" +
+            com.shilapi.xcertplay.fyt.FytWirelessPrefs.tcpPort(this)
+        card.addView(button("${getString(R.string.settings_fyt_tcp_endpoint)} · $endpoint", false) { fytEditTcpEndpoint() },
+            settingsButtonLayout())
+        val phoneMac = DiPlayPreferences.phoneAddress(this)?.takeLast(8) ?: getString(R.string.paired_device)
+        card.addView(button("${getString(R.string.choose_your_iphone)} · $phoneMac", false) { choosePhone() },
+            settingsButtonLayout())
+    }
+
+    private fun fytEditMac(title: String, current: String?, onSave: (String) -> Unit) {
+        val field = EditText(this).apply {
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+            setText(current)
+        }
+        appDialogBuilder().setTitle(title).setView(field)
+            .setPositiveButton(getString(R.string.save)) { _, _ ->
+                val mac = field.text?.toString()?.trim().orEmpty()
+                if (!mac.matches(Regex("(?i)([0-9a-f]{2}:){5}[0-9a-f]{2}"))) {
+                    toast(getString(R.string.settings_fyt_phone_mac_hint))
+                    return@setPositiveButton
+                }
+                onSave(mac.uppercase())
+            }
+            .setNegativeButton(getString(R.string.cancel), null).show()
+    }
+
+    private fun fytEditTcpEndpoint() {
+        val field = EditText(this).apply {
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+            setText("${com.shilapi.xcertplay.fyt.FytWirelessPrefs.tcpHost(this@DiPlayActivity)}:" +
+                com.shilapi.xcertplay.fyt.FytWirelessPrefs.tcpPort(this@DiPlayActivity))
+        }
+        appDialogBuilder().setTitle(getString(R.string.settings_fyt_tcp_endpoint)).setView(field)
+            .setPositiveButton(getString(R.string.save)) { _, _ ->
+                val text = field.text?.toString()?.trim().orEmpty()
+                val host: String
+                val port: Int
+                if (":" in text) {
+                    val parts = text.split(":", limit = 2)
+                    host = parts[0].ifEmpty { com.shilapi.xcertplay.fyt.FytWirelessPrefsReader.DEFAULT_TCP_HOST }
+                    port = parts.getOrNull(1)?.toIntOrNull()
+                        ?: com.shilapi.xcertplay.fyt.FytWirelessPrefsReader.DEFAULT_TCP_PORT
+                } else {
+                    host = text.ifEmpty { com.shilapi.xcertplay.fyt.FytWirelessPrefsReader.DEFAULT_TCP_HOST }
+                    port = com.shilapi.xcertplay.fyt.FytWirelessPrefs.tcpPort(this)
+                }
+                com.shilapi.xcertplay.fyt.FytWirelessPrefs.saveTcpHost(this, host)
+                com.shilapi.xcertplay.fyt.FytWirelessPrefs.saveTcpPort(this, port)
+                markReconnectNeeded()
+                render()
+            }
+            .setNegativeButton(getString(R.string.cancel), null).show()
+    }
+
+    private fun fytChoosePhoneManually() {
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            val pad = dp(20)
+            setPadding(pad, pad, pad, 0)
+        }
+        val macField = EditText(this).apply {
+            hint = getString(R.string.settings_fyt_phone_mac_hint)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+            setText(com.shilapi.xcertplay.fyt.FytWirelessPrefs.phoneMac(this@DiPlayActivity) ?: DiPlayPreferences.phoneAddress(this@DiPlayActivity))
+        }
+        val nameField = EditText(this).apply {
+            hint = getString(R.string.paired_device)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+            setText("iPhone")
+        }
+        layout.addView(macField)
+        layout.addView(nameField)
+        appDialogBuilder()
+            .setTitle(getString(R.string.settings_fyt_choose_iphone_manual))
+            .setMessage(getString(R.string.settings_fyt_choose_iphone_manual_description))
+            .setView(layout)
+            .setPositiveButton(getString(R.string.save)) { _, _ ->
+                val mac = macField.text?.toString()?.trim().orEmpty()
+                if (!mac.matches(Regex("(?i)([0-9a-f]{2}:){5}[0-9a-f]{2}"))) {
+                    toast(getString(R.string.settings_fyt_phone_mac_hint))
+                    return@setPositiveButton
+                }
+                val name = nameField.text?.toString()?.trim().orEmpty().ifEmpty { "iPhone" }
+                com.shilapi.xcertplay.fyt.FytWirelessPrefs.savePhone(this, mac, name)
+                val start = pendingWireless
+                pendingWireless = false
+                render()
+                if (start) connect(true)
+            }
+            .setNegativeButton(getString(R.string.cancel)) { _, _ -> pendingWireless = false }
+            .show()
+    }
+
     private fun choosePhone() {
         if (Build.VERSION.SDK_INT >= 31 && checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
             bluetoothPermission.launch(Manifest.permission.BLUETOOTH_CONNECT); return
@@ -6008,6 +6138,27 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         }
         val devices = runCatching { adapter.bondedDevices.sortedBy { it.name ?: "" } }.getOrDefault(emptyList())
         if (devices.isEmpty()) {
+            if (com.shilapi.xcertplay.fyt.FytPlatform.isFytUis8581a() &&
+                com.shilapi.xcertplay.fyt.FytWirelessPrefs.bypassEnabled(this)
+            ) {
+                val configured = com.shilapi.xcertplay.fyt.WirelessBluetoothLinks.active(this)?.bondedPhones().orEmpty()
+                if (configured.isNotEmpty()) {
+                    appDialogBuilder().setTitle(getString(R.string.choose_your_iphone))
+                        .setItems(configured.map { it.name ?: it.address }.toTypedArray()) { _, index ->
+                            val phone = configured[index]
+                            com.shilapi.xcertplay.fyt.FytWirelessPrefs.savePhone(this, phone.address, phone.name ?: "iPhone")
+                            val start = pendingWireless
+                            pendingWireless = false
+                            render()
+                            if (start) connect(true)
+                        }
+                        .setNeutralButton(getString(R.string.settings_fyt_choose_iphone_manual)) { _, _ -> fytChoosePhoneManually() }
+                        .setNegativeButton(getString(R.string.cancel)) { _, _ -> pendingWireless = false }
+                        .show()
+                    return
+                }
+                fytChoosePhoneManually(); return
+            }
             appDialogBuilder().setTitle(getString(R.string.pair_your_iphone))
                 .setMessage(getString(R.string.on_your_iphone_open_settings_bluetooth_and_pair_with_the_c))
                 .setPositiveButton(getString(R.string.open_bluetooth)) { _, _ -> openBluetoothSettings() }

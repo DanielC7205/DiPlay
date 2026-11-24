@@ -19,6 +19,17 @@ Stock FYT **launcher21** still owns the bottom dock; DiPlay sets the PiP rectang
 
 MFi credentials are **never** committed; use `DIPLAY_AUTH_ASSETS_DIR` locally (see upstream README).
 
+## Wireless CarPlay on UIS8581A (RFCOMM bypass)
+
+On many FYT boards, Android reports Bluetooth as on but `BluetoothSocket.connect()` cannot reach the iPhone because pairing runs on `com.syu.ms` / `com.syu.bt`.
+
+1. Open **Settings → Connection → FYT head unit compatibility**.
+2. Turn on **Use external Bluetooth link for wireless CarPlay**.
+3. Set the **head unit** and **iPhone** Bluetooth MAC addresses (manual iPhone entry when Android lists no bonded devices).
+4. For testing, choose **TCP bridge** and point a relay at `127.0.0.1:15555` (default), or scaffold **FYT MainServer (AIDL)** when firmware exposes FinalBt.
+
+Takes effect at the next wireless connection.
+
 ## Build (release)
 
 ```bash
@@ -32,14 +43,31 @@ export DIPLAY_AUTH_ASSETS_DIR=/path/to/offline-mfi   # if using local MFi
 # APK: mobile/build/outputs/apk/release/mobile-release.apk
 ```
 
+Sideload debug (same package when not using debug suffix — use release id `com.shihab.diplay`):
+
+```bash
+export DIPLAY_AUTH_ASSETS_DIR=/path/to/offline-mfi
+./gradlew :mobile:assembleStandaloneDebug
+# mobile/build/outputs/apk/debug/mobile-debug.apk  (hudtest suffix in default debug)
+```
+
+## APK Host upload (this repo)
+
+```bash
+cp tools/apk-host/.env.example tools/apk-host/.env   # fill APK_HOST_BASE_URL and password
+./scripts/build_and_upload_diplay_fyt.sh
+```
+
+Defaults: `APK_HOST_APP_ID=10`, slug `diplay-fyt`. Override with env vars; see `scripts/apk_host_upload.sh`.
+
 ## Carlink workspace integration
 
-From the **carlink improved** repo:
+From the **carlink improved** repo (batch upload with other mods):
 
 ```bash
 export DIPLAY_ROOT=~/Documents/GitHub/DiPlay
 ./scripts/32_build_diplay_fyt.sh
-./scripts/29_upload_all_apks.sh   # slug: diplay-fyt
+APK_HOST_APP_ID=10 ./scripts/29_upload_all_apks.sh   # slug: diplay-fyt
 ```
 
 ## Not yet ported from FYT CarLink mod
