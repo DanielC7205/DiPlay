@@ -4,8 +4,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Base64
 import android.util.Log
+import com.shilapi.xcertplay.compat.Base64Compat
 import com.shilapi.xcertplay.iap2.body.Iap2BodyReader
 import com.shilapi.xcertplay.iap2.wire.Iap2Frame
+import com.shilapi.xcertplay.telecom.PhoneAudioRoute
 import java.lang.reflect.InvocationTargetException
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledFuture
@@ -89,7 +91,9 @@ class CarPlayCallState(private val clock: () -> Long = System::currentTimeMillis
         const val MAX_NAME_BYTES = 60
 
         fun nameBytes(name: String): ByteArray {
-            var end = name.length
+            // At most cap / 2 code units fit. Start two past that so the loop still checks for
+            // a split surrogate at the cut, without recopying the prefix for every character.
+            var end = minOf(name.length, MAX_NAME_BYTES / 2 + 2)
             while (name.substring(0, end).toByteArray(Charsets.UTF_16LE).size > MAX_NAME_BYTES) {
                 end--
                 if (end > 0 && Character.isLowSurrogate(name[end])) end--
@@ -130,6 +134,7 @@ object BydCarPlayCall {
 
     fun attach(appContext: Context) {
         context = appContext.applicationContext
+        PhoneAudioRoute.attach(appContext)
     }
 
     /**
@@ -151,6 +156,7 @@ object BydCarPlayCall {
             state.current()
         }
         Log.i(TAG, "CarPlay call ${card?.phase ?: "ended"}")
+        PhoneAudioRoute.carPlayCall(card != null)
         val app = context ?: return
         if (BydOutputSettings.carPlayCalls(app)) writer.execute { apply(app, card); if (card == null) arm(app) }
     }
@@ -169,6 +175,7 @@ object BydCarPlayCall {
     /** The session ended: forget the calls and end the one DiPlay showed. */
     fun end() {
         sessionActive = false
+        PhoneAudioRoute.carPlayCall(false)
         synchronized(state) { state.clear() }
         val app = context ?: return
         writer.execute { resetRetry(null); apply(app, null); disarm(app) }
@@ -296,12 +303,11 @@ object BydCarPlayCall {
         val appPid = android.os.Process.myPid().toString()
         if (watcherRunning && probe(app, token, appPid)) return true
         watcherRunning = false
-        val apk = app.applicationInfo.sourceDir
-        val tool = "CLASSPATH=$apk app_process /system/bin ${BydCarPlayCallTool::class.java.name} watch $token ${app.packageName} $appPid"
+        val tool = toolCommand(app, "watch $token ${app.packageName} $appPid")
         // adbd's legacy shell: stream kills its process group when the command returns, which
         // takes a plain nohup child with it before it initializes; setsid moves it out of that
         // group. The parent reply/exit status says nothing about child initialization.
-        shell.run(app, "setsid nohup sh -c '$tool' >/dev/null 2>&1 </dev/null &")
+        shell.run(app, "setsid nohup sh -c ${shellQuote(tool)} >/dev/null 2>&1 </dev/null &")
         // The child is a fresh app_process that initializes BYD's vehicle API before it reports ready;
         // on DiLink 3 that took up to several seconds while CarPlay streamed, longer than three probes.
         val deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(watcherReadyMillis)
@@ -314,17 +320,19 @@ object BydCarPlayCall {
         return false
     }
 
+    private fun toolCommand(app: Context, args: String) =
+        "CLASSPATH=${shellQuote(app.applicationInfo.sourceDir.orEmpty())} app_process /system/bin ${BydCarPlayCallTool::class.java.name} $args"
+
+    private fun shellQuote(value: String) = "'" + value.replace("'", "'\"'\"'") + "'"
+
     private fun probe(app: Context, token: String, appPid: String): Boolean {
-        val apk = app.applicationInfo.sourceDir
-        val output = shell.run(app, "CLASSPATH=$apk app_process /system/bin ${BydCarPlayCallTool::class.java.name} probe - $token $appPid") ?: return false
+        val output = shell.run(app, toolCommand(app, "probe - $token $appPid")) ?: return false
         val lines = output.lineSequence().map { it.trim() }.toList()
         return "watch=0" in lines && lines.none { it.startsWith("watch=") && it != "watch=0" }
     }
 
     private fun run(app: Context, args: String): Boolean {
-        val apk = app.applicationInfo.sourceDir
-        val output = shell.run(app, "CLASSPATH=$apk app_process /system/bin ${BydCarPlayCallTool::class.java.name} $args")
-            ?: return false
+        val output = shell.run(app, toolCommand(app, args)) ?: return false
         // Missing features remain optional. Only the tool's explicit completion confirms a
         // show/end; empty or partial replies leave recovery ownership pending.
         val failed = output.lineSequence().map { it.trim() }.filter { it.contains('=') }
@@ -410,7 +418,7 @@ object BydCarPlayCallTool {
             else -> throw IllegalArgumentException("unknown phase $phase")
         }
         val name = encodedName?.takeIf { it != "-" }
-            ?.let { String(java.util.Base64.getDecoder().decode(it), Charsets.UTF_8) }.orEmpty()
+            ?.let { String(Base64Compat.decode(it), Charsets.UTF_8) }.orEmpty()
         // No AUDIO_CARPLAY_CALL_STATUS in-call write: it switches the amplifier to the stock CarPlay call
         // channel, while BYD's AudioService reclassifies DiPlay's voice stream as music, so callers go silent.
         val writes = listOf(
