@@ -2298,8 +2298,18 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     com.shilapi.xcertplay.clusterweb.ClusterWebViewer.setEnabled(this, it)
                     render()
                 }
-                com.shilapi.xcertplay.clusterweb.ClusterWebViewer.urls(this).firstOrNull()?.let {
-                    card.addView(label(getString(R.string.settings_cluster_web_address, it), 14, MUTED))
+                com.shilapi.xcertplay.clusterweb.ClusterWebViewer.urls(this).firstOrNull()?.let { url ->
+                    card.addView(label(getString(R.string.settings_cluster_web_address, url), 14, MUTED))
+                    val side = dp(200)
+                    card.addView(ImageView(this).apply {
+                        setImageBitmap(SettingsQrCode.encode(url, side))
+                        scaleType = ImageView.ScaleType.FIT_CENTER
+                        adjustViewBounds = true
+                        maxWidth = side
+                    }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                        topMargin = dp(SETTINGS_BLOCK_GAP_DP)
+                        gravity = android.view.Gravity.CENTER_HORIZONTAL
+                    })
                 }
                 val physicalCluster = clusterDisplay != null || adbCluster || diLink3
                 val player = com.shilapi.xcertplay.airplay.ClusterPlayerSettings.selected(this)
