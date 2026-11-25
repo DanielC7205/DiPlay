@@ -49,3 +49,6 @@ release-signing.properties
 site/assets/downloads.json
 diplay-report.txt
 diplay-settings.json
+
+# Copy of AllAppUpdate.bin for FYT
+flashing_files/

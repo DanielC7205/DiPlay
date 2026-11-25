@@ -2505,14 +2505,18 @@ class CarPlayController(
      * session left wired CarPlay waiting for minutes (#335). Without an attach the iPhone is looked at again,
      * which uses the mode it already offers, as before the request.
      */
-    private fun watchReenumeration(device: UsbDevice) = lookForReenumeratedIphone(device, REENUMERATION_WAIT_MILLIS)
+    private fun watchReenumeration(device: UsbDevice) = lookForReenumeratedIphone(
+        device,
+        if (wiredStartOnFyt) com.shilapi.xcertplay.fyt.FytUsbReenumeration.POLL_MILLIS else REENUMERATION_WAIT_MILLIS,
+        System.nanoTime(),
+    )
 
     /**
      * Some head units never broadcast the attach of the iPhone back in CarPlay mode, which left wired CarPlay
      * on "Getting CarPlay ready" for 20 minutes (#1220). An iPhone listed under a new name is taken up as if
      * its attach had arrived, and one still off the bus is looked for again until it returns or attaches.
      */
-    private fun lookForReenumeratedIphone(device: UsbDevice, delayMillis: Long) {
+    private fun lookForReenumeratedIphone(device: UsbDevice, delayMillis: Long, startedAtNanos: Long = System.nanoTime()) {
         val attempt = reenumerationAttempts
         val generation = availabilityPollGeneration.get()
         mainHandler.postDelayed({
@@ -2522,6 +2526,17 @@ class CarPlayController(
             val listed = iphones.firstOrNull { it.deviceName == device.deviceName }
             val returned = iphones.firstOrNull()
             when {
+                com.shilapi.xcertplay.fyt.FytUsbReenumeration.keepPolling(
+                    isFyt = wiredStartOnFyt,
+                    oldDeviceListed = listed != null,
+                    anyIphoneListed = returned != null,
+                    elapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedAtNanos),
+                    fallbackMillis = REENUMERATION_WAIT_MILLIS,
+                ) -> lookForReenumeratedIphone(
+                    device,
+                    com.shilapi.xcertplay.fyt.FytUsbReenumeration.POLL_MILLIS,
+                    startedAtNanos,
+                )
                 listed != null -> {
                     connectionDiagnostic(
                         "USB transition unanswered after ${REENUMERATION_WAIT_MILLIS}ms count=$attempt; checking the iPhone again",

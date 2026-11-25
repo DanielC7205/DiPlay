@@ -12,9 +12,8 @@ class FytWirelessReadinessTest {
         assertNull(FytWirelessReadiness.blocker(isFyt = false, bypassEnabled = false, backend = "aidl"))
     }
 
-    @Test fun fytWithoutAWorkingBypassStopsWithItsCause() {
-        assertEquals(FytWirelessReadiness.BYPASS_OFF,
-            FytWirelessReadiness.blocker(isFyt = true, bypassEnabled = false, backend = "tcp"))
+    @Test fun fytUsesAndroidBluetoothWithoutTheBypassAndStopsOnlyForTheUnfinishedBackend() {
+        assertNull(FytWirelessReadiness.blocker(isFyt = true, bypassEnabled = false, backend = "tcp"))
         assertEquals(FytWirelessReadiness.AIDL_NOT_READY,
             FytWirelessReadiness.blocker(isFyt = true, bypassEnabled = true, backend = FytWirelessPrefsReader.BACKEND_AIDL))
         assertNull(FytWirelessReadiness.blocker(isFyt = true, bypassEnabled = true, backend = FytWirelessPrefsReader.BACKEND_TCP))
