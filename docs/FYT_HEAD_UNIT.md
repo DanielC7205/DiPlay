@@ -104,3 +104,14 @@ APK_HOST_APP_ID=10 ./scripts/29_upload_all_apks.sh   # slug: diplay-fyt
 - USB vendor ID fast-path in `UsbScanner` — DiPlay has its own USB attach flow
 
 Contributions welcome for MS steering-wheel keys and NAS APK sync parity.
+
+## Dashboard map in a web browser
+
+Settings → Advanced → CarPlay map on instrument cluster → **Dashboard map in a web browser (experimental)**.
+With the dashboard map on, DiPlay serves CarPlay's cluster stream at `http://<head unit IP>:8890/c/<token>/`
+(the address is shown under the toggle). Any browser on the same network can open it.
+A mirror decoder runs only while a browser has the page open.
+
+Code: `common/.../clusterweb/ClusterWebViewer.kt`. Upstream hooks: one `ensure()` call in
+`DiPlayActivity` and `CarPlayHostActivity`, the toggle in the dashboard map card, and the web
+mirror key excluded in `MapMirrors.launcherShowsMap`.

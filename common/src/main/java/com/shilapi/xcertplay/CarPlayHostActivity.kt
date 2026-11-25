@@ -945,6 +945,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         CarPlayCallKeys.install(applicationContext)
         CenterMapOverlay.requestShow = ::showCenterMap
         MapMirrors.sink = mirrorSink
+        com.shilapi.xcertplay.clusterweb.ClusterWebViewer.ensure(applicationContext)
         MapMirrors.onChanged = mirrorsChanged
         observeClusterPlayerSettings()
         languagePreferenceAtCreate = AppLocale.preference(this)

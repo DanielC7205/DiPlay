@@ -1013,4 +1013,7 @@
     <string name="settings_full_device_log_granted">Полный журнал устройства разрешён</string>
     <string name="settings_full_device_log_failed">Не удалось разрешить полный журнал. Проверьте, что DiPlay разрешён доступ root или ADB.</string>
     <string name="settings_full_device_log_active">Полный журнал включён: журнал на странице телефона содержит строки системы и USB.</string>
+    <string name="settings_cluster_web">Карта приборной панели в браузере (экспериментально)</string>
+    <string name="settings_cluster_web_description">Показывает карту приборной панели CarPlay на телефоне, планшете или ноутбуке в сети головного устройства. Работает, только пока страница открыта в браузере.</string>
+    <string name="settings_cluster_web_address">Откройте %1$s в браузере в той же сети.</string>
 </resources>

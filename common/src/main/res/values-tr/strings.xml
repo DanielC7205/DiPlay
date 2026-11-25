@@ -1101,4 +1101,7 @@
     <string name="settings_full_device_log_granted">Tam cihaz günlüğüne izin verildi</string>
     <string name="settings_full_device_log_failed">Tam cihaz günlüğüne izin verilemedi. DiPlay\'in root veya ADB erişimi olduğunu kontrol edin.</string>
     <string name="settings_full_device_log_active">Tam cihaz günlüğü açık: telefon sayfasındaki günlük sistem ve USB satırlarını içerir.</string>
+    <string name="settings_cluster_web">Gösterge haritası web tarayıcısında (deneysel)</string>
+    <string name="settings_cluster_web_description">CarPlay gösterge haritasını ana ünitenin ağındaki bir telefon, tablet veya dizüstü bilgisayarda gösterir. Yalnızca sayfa bir tarayıcıda açıkken çalışır.</string>
+    <string name="settings_cluster_web_address">Aynı ağdaki bir tarayıcıda %1$s adresini açın.</string>
 </resources>

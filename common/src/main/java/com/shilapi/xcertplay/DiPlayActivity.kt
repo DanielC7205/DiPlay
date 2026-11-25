@@ -399,6 +399,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         GeelyClusterProjection.releaseStale(applicationContext)
         PhoneAudioRoute.attach(applicationContext)
         com.shilapi.xcertplay.fyt.WirelessBluetoothLinks.warmUp(applicationContext)
+        com.shilapi.xcertplay.clusterweb.ClusterWebViewer.ensure(applicationContext)
         com.shilapi.xcertplay.fyt.FytWirelessPrefs.applyPlatformDefaults(applicationContext)
         if (com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesceEnabled(applicationContext)) {
             com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesce(applicationContext)
@@ -2292,6 +2293,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 render()
             }
             if (clusterMapEnabled) {
+                toggle(card, getString(R.string.settings_cluster_web), getString(R.string.settings_cluster_web_description),
+                    com.shilapi.xcertplay.clusterweb.ClusterWebViewer.enabled(this)) {
+                    com.shilapi.xcertplay.clusterweb.ClusterWebViewer.setEnabled(this, it)
+                    render()
+                }
+                com.shilapi.xcertplay.clusterweb.ClusterWebViewer.urls(this).firstOrNull()?.let {
+                    card.addView(label(getString(R.string.settings_cluster_web_address, it), 14, MUTED))
+                }
                 val physicalCluster = clusterDisplay != null || adbCluster || diLink3
                 val player = com.shilapi.xcertplay.airplay.ClusterPlayerSettings.selected(this)
                 if (physicalCluster || player) {

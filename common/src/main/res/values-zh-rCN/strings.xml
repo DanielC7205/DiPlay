@@ -1073,4 +1073,7 @@
     <string name="settings_full_device_log_granted">已允许完整设备日志</string>
     <string name="settings_full_device_log_failed">无法允许完整设备日志。请确认 DiPlay 已获得 root 或 ADB 权限。</string>
     <string name="settings_full_device_log_active">完整设备日志已开启：手机页面上的设备日志包含系统和 USB 记录。</string>
+    <string name="settings_cluster_web">在网页浏览器中显示仪表地图（实验性）</string>
+    <string name="settings_cluster_web_description">在车机网络中的手机、平板或电脑上显示 CarPlay 仪表地图。仅在浏览器打开该页面时运行。</string>
+    <string name="settings_cluster_web_address">在同一网络的浏览器中打开 %1$s。</string>
 </resources>

@@ -1109,4 +1109,7 @@
     <string name="settings_full_device_log_granted">전체 기기 로그가 허용되었습니다</string>
     <string name="settings_full_device_log_failed">전체 기기 로그를 허용하지 못했습니다. DiPlay에 루트 또는 ADB 접근이 허용되어 있는지 확인하세요.</string>
     <string name="settings_full_device_log_active">전체 기기 로그가 켜져 있습니다. 휴대전화 페이지의 기기 로그에 시스템 및 USB 줄이 포함됩니다.</string>
+    <string name="settings_cluster_web">웹 브라우저에서 계기판 지도 (실험 기능)</string>
+    <string name="settings_cluster_web_description">헤드 유닛 네트워크에 연결된 휴대전화, 태블릿 또는 노트북에 CarPlay 계기판 지도를 표시합니다. 브라우저에서 페이지를 열어 둔 동안에만 작동합니다.</string>
+    <string name="settings_cluster_web_address">같은 네트워크의 브라우저에서 %1$s 을(를) 여세요.</string>
 </resources>

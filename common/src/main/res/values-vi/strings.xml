@@ -1116,4 +1116,7 @@
     <string name="settings_full_device_log_granted">Đã cho phép nhật ký thiết bị đầy đủ</string>
     <string name="settings_full_device_log_failed">Không thể cho phép nhật ký đầy đủ. Kiểm tra rằng DiPlay được phép dùng root hoặc ADB.</string>
     <string name="settings_full_device_log_active">Nhật ký đầy đủ đang bật: nhật ký trên trang điện thoại có cả dòng hệ thống và USB.</string>
+    <string name="settings_cluster_web">Bản đồ bảng đồng hồ trên trình duyệt web (thử nghiệm)</string>
+    <string name="settings_cluster_web_description">Hiển thị bản đồ bảng đồng hồ CarPlay trên điện thoại, máy tính bảng hoặc máy tính trong mạng của đầu xe. Chỉ chạy khi trang đang mở trên trình duyệt.</string>
+    <string name="settings_cluster_web_address">Mở %1$s trong trình duyệt trên cùng mạng.</string>
 </resources>

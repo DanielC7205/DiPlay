@@ -1103,4 +1103,7 @@
     <string name="settings_full_device_log_granted">Log completo del dispositivo consentito</string>
     <string name="settings_full_device_log_failed">Impossibile consentire il log completo. Verifica che DiPlay abbia accesso root o ADB.</string>
     <string name="settings_full_device_log_active">Il log completo è attivo: il log nella pagina del telefono include le righe di sistema e USB.</string>
+    <string name="settings_cluster_web">Mappa del cruscotto in un browser web (sperimentale)</string>
+    <string name="settings_cluster_web_description">Mostra la mappa del cruscotto CarPlay su un telefono, tablet o computer collegato alla rete della head unit. Funziona solo mentre un browser ha la pagina aperta.</string>
+    <string name="settings_cluster_web_address">Apri %1$s in un browser sulla stessa rete.</string>
 </resources>

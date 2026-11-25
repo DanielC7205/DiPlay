@@ -1013,4 +1013,7 @@
     <string name="settings_full_device_log_granted">Registro completo del dispositivo permitido</string>
     <string name="settings_full_device_log_failed">No se pudo permitir el registro completo. Comprueba que DiPlay tenga acceso root o ADB.</string>
     <string name="settings_full_device_log_active">El registro completo está activado: el registro de la página del teléfono incluye líneas del sistema y de USB.</string>
+    <string name="settings_cluster_web">Mapa del cuadro en un navegador web (experimental)</string>
+    <string name="settings_cluster_web_description">Muestra el mapa del cuadro de CarPlay en un teléfono, tableta u ordenador conectado a la red de la unidad. Solo funciona mientras un navegador tiene la página abierta.</string>
+    <string name="settings_cluster_web_address">Abre %1$s en un navegador de la misma red.</string>
 </resources>

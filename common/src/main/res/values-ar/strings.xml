@@ -1062,4 +1062,7 @@
     <string name="settings_full_device_log_granted">تم السماح بسجل الجهاز الكامل</string>
     <string name="settings_full_device_log_failed">تعذّر السماح بسجل الجهاز الكامل. تحقق من السماح لـ DiPlay بصلاحيات الجذر أو ADB.</string>
     <string name="settings_full_device_log_active">سجل الجهاز الكامل مفعّل: يتضمن سجل الجهاز في صفحة الهاتف أسطر النظام وUSB.</string>
+    <string name="settings_cluster_web">خريطة لوحة العدادات في متصفح ويب (تجريبي)</string>
+    <string name="settings_cluster_web_description">يعرض خريطة لوحة عدادات CarPlay على هاتف أو جهاز لوحي أو حاسوب على شبكة الوحدة. يعمل فقط عندما تكون الصفحة مفتوحة في متصفح.</string>
+    <string name="settings_cluster_web_address">افتح %1$s في متصفح على الشبكة نفسها.</string>
 </resources>

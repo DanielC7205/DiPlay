@@ -1079,4 +1079,7 @@
     <string name="preferred_iphone_badge">偏好</string>
     <string name="fyt_embedded_carplay_applied">已更新 FYT 啟動器嵌入區域</string>
     <string name="settings_full_device_log_active">完整裝置記錄已開啟：手機頁面上的裝置記錄包含系統和 USB 記錄。</string>
+    <string name="settings_cluster_web">在網頁瀏覽器中顯示儀表地圖（實驗性）</string>
+    <string name="settings_cluster_web_description">在車機網路中的手機、平板或電腦上顯示 CarPlay 儀表地圖。僅在瀏覽器開啟該頁面時執行。</string>
+    <string name="settings_cluster_web_address">在同一網路的瀏覽器中開啟 %1$s。</string>
 </resources>

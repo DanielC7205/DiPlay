@@ -65,7 +65,7 @@ internal object MapMirrors {
     val any: Boolean get() = surfaces.isNotEmpty()
 
     /** Whether a launcher shows the map (see [MapEmbedService]), so the centre card is not needed. */
-    val launcherShowsMap: Boolean get() = surfaces.keys.any { it != CARD }
+    val launcherShowsMap: Boolean get() = surfaces.keys.any { it != CARD && it != com.shilapi.xcertplay.clusterweb.ClusterWebViewer.MIRROR_KEY }
 
     fun setStreamActive(active: Boolean) {
         main.post {

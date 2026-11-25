@@ -1110,4 +1110,7 @@
     <string name="settings_full_device_log_granted">Journal complet de l’appareil autorisé</string>
     <string name="settings_full_device_log_failed">Impossible d’autoriser le journal complet. Vérifiez que DiPlay a accès à root ou à ADB.</string>
     <string name="settings_full_device_log_active">Le journal complet est activé : le journal de la page du téléphone inclut les lignes système et USB.</string>
+    <string name="settings_cluster_web">Carte du tableau de bord dans un navigateur (expérimental)</string>
+    <string name="settings_cluster_web_description">Affiche la carte du tableau de bord CarPlay sur un téléphone, une tablette ou un ordinateur connecté au réseau de l’autoradio. Ne fonctionne que lorsqu’un navigateur a la page ouverte.</string>
+    <string name="settings_cluster_web_address">Ouvrez %1$s dans un navigateur sur le même réseau.</string>
 </resources>
