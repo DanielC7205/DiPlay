@@ -39,6 +39,8 @@ class SettingsBackupServer(
     private val import: (ByteArray) -> SettingsImportOutcome,
     /** The diagnostic report as text, or null when the page has none to offer. */
     private val report: (() -> ByteArray)? = null,
+    /** The device log (logcat) as text, or null when the page has none to offer. */
+    private val logcat: (() -> ByteArray)? = null,
     /** The page that asks for the typed code, or null when the address cannot be typed. */
     private val codePage: ByteArray? = null,
 ) {
@@ -253,6 +255,15 @@ class SettingsBackupServer(
                 ),
                 report(),
             )
+            route == "logcat" && request.method == "GET" && logcat != null -> Triple(
+                200,
+                mapOf(
+                    "Content-Type" to "text/plain; charset=utf-8",
+                    "Content-Disposition" to "attachment; filename=\"$LOGCAT_FILE\"",
+                    "Cache-Control" to "no-store",
+                ),
+                logcat(),
+            )
             route == "import" && request.method == "POST" -> {
                 val outcome = import(request.body)
                 onImported?.invoke(outcome)
@@ -297,6 +308,7 @@ class SettingsBackupServer(
         private const val MAX_REQUEST = 2 shl 20
         const val EXPORT_FILE = "diplay-settings.json"
         const val REPORT_FILE = "diplay-report.txt"
+        const val LOGCAT_FILE = "diplay-logcat.txt"
         const val CODE_DIGITS = 6
         private const val CODE_SPACE = 1_000_000
         /** Five tries in a million codes: one page opening is guessed about once in 200,000. */

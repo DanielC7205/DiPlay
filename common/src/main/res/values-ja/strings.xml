@@ -1110,4 +1110,14 @@
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>
     <string name="settings_fyt_connection_modes_title">FYT connection modes</string>
+    <string name="settings_full_device_log">デバイスの完全なログを許可</string>
+    <string name="settings_full_device_log_description">root（Magisk）または ADB を使い、Android ログ全体を読み取る権限を DiPlay に付与します。スマートフォンのページのデバイスログにシステムと USB の行が含まれるようになります。</string>
+    <string name="settings_full_device_log_granted">デバイスの完全なログを許可しました</string>
+    <string name="settings_full_device_log_failed">完全なログを許可できませんでした。DiPlay に root または ADB のアクセスが許可されているか確認してください。</string>
+    <string name="saved_iphones_title">保存済みの iPhone</string>
+    <string name="saved_iphones_hint">スマートフォンをタップすると優先に設定されます。「接続」をタップするまで CarPlay は接続されません。</string>
+    <string name="strict_preferred_iphone_title">優先 iPhone にのみ接続</string>
+    <string name="strict_preferred_iphone_subtitle">ペアリング済みの他のスマートフォンではワイヤレス CarPlay が開始されません。</string>
+    <string name="preferred_iphone_badge">優先</string>
+    <string name="fyt_embedded_carplay_applied">FYT ランチャーの埋め込み領域を更新しました</string>
 </resources>

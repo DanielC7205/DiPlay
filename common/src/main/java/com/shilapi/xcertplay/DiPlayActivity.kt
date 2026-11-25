@@ -54,6 +54,8 @@ import com.shilapi.xcertplay.airplay.CarPlayDisplayScale
 import com.shilapi.xcertplay.airplay.CarPlayMediaButton
 import com.shilapi.xcertplay.airplay.ClusterSpeedometerOverlay
 import com.shilapi.xcertplay.airplay.ClusterTurnCardOverlay
+import com.shilapi.xcertplay.adb.PrivilegedShell
+import com.shilapi.xcertplay.backup.DeviceLogcat
 import com.shilapi.xcertplay.backup.SettingsBackupCodec
 import com.shilapi.xcertplay.backup.SettingsBackupEndpoint
 import com.shilapi.xcertplay.backup.SettingsBackupServer
@@ -1784,6 +1786,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             card.addView(exportButton, settingsButtonLayout())
             card.addView(button(getString(R.string.choose_save_location), false) { chooseReportDestination() }, settingsButtonLayout())
             card.addView(button(getString(R.string.settings_report_on_phone), false) { openBackup(SettingsCategory.DIAGNOSTICS) }, settingsButtonLayout())
+            if (checkSelfPermission(READ_LOGS_PERMISSION) != PackageManager.PERMISSION_GRANTED) {
+                card.addView(button(getString(R.string.settings_full_device_log), false) { grantReadLogs() }, settingsButtonLayout())
+                card.addView(label(getString(R.string.settings_full_device_log_description), 14, MUTED))
+            }
             val destination = getString(R.string.reports_save_to_downloads_diplay)
             card.addView(label(destination + getString(R.string.nothing_is_sent_automatically_protocol_payloads_and_creden), 14, MUTED).apply { setPadding(0, dp(12), 0, 0) })
             toggle(card, getString(R.string.settings_fps_counter), getString(R.string.settings_fps_counter_description),
@@ -2661,6 +2667,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 export = { SettingsBackupCodec.export(this, version()) },
                 import = { SettingsBackupCodec.import(this, it) },
                 report = { diagnosticReportText(applicationContext).toByteArray(Charsets.UTF_8) },
+                logcat = { DeviceLogcat.dump() },
                 codePage = assets.open("settings-code.html").use { it.readBytes() },
             )
             created.onCodeEntryClosed = {
@@ -2737,6 +2744,19 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         backupServer = null
         backupEndpoint = null
         backupSummary = null
+    }
+
+    private fun grantReadLogs() {
+        Thread({
+            PrivilegedShell.run(applicationContext, "pm grant $packageName $READ_LOGS_PERMISSION")
+            val granted = checkSelfPermission(READ_LOGS_PERMISSION) == PackageManager.PERMISSION_GRANTED
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                toast(getString(if (granted) R.string.settings_full_device_log_granted
+                    else R.string.settings_full_device_log_failed))
+                render()
+            }
+        }, "diplay-grant-read-logs").start()
     }
 
     private fun backupPageHtml(): ByteArray = assets.open("settings-backup.html").use { it.readBytes() }
@@ -7454,6 +7474,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         private const val APPEARANCE_POLL_MILLIS = 2_000L
         private const val APPEARANCE_BUTTON_TAG = "app_appearance_button"
         private const val SETTINGS_SEARCH_BUTTON_TAG = "settings_search_button"
+        private const val READ_LOGS_PERMISSION = "android.permission.READ_LOGS"
         private const val SETTINGS_HEADER_COMPACT_GAP_DP = 8
         private const val SETTINGS_HEADER_GAP_DP = 12
         private const val SETTINGS_SEARCH_RESULTS_GAP_DP = 6

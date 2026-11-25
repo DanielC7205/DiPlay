@@ -1117,4 +1117,8 @@
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>
     <string name="settings_fyt_connection_modes_title">FYT connection modes</string>
+    <string name="settings_full_device_log">Allow full device log</string>
+    <string name="settings_full_device_log_description">Grants DiPlay permission to read the whole Android log, using root (Magisk) or ADB. The device log on the phone page then includes system and USB lines.</string>
+    <string name="settings_full_device_log_granted">Full device log allowed</string>
+    <string name="settings_full_device_log_failed">Could not allow the full device log. Check that root or ADB access is allowed for DiPlay.</string>
 </resources>

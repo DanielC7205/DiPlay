@@ -1057,4 +1057,8 @@
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>
     <string name="settings_fyt_connection_modes_title">FYT connection modes</string>
+    <string name="settings_full_device_log">السماح بسجل الجهاز الكامل</string>
+    <string name="settings_full_device_log_description">يمنح DiPlay إذن قراءة سجل Android كاملاً عبر الجذر (Magisk) أو ADB. عندها يتضمن سجل الجهاز في صفحة الهاتف أسطر النظام وUSB.</string>
+    <string name="settings_full_device_log_granted">تم السماح بسجل الجهاز الكامل</string>
+    <string name="settings_full_device_log_failed">تعذّر السماح بسجل الجهاز الكامل. تحقق من السماح لـ DiPlay بصلاحيات الجذر أو ADB.</string>
 </resources>

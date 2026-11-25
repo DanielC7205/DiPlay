@@ -1068,4 +1068,14 @@
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>
     <string name="settings_fyt_connection_modes_title">FYT connection modes</string>
+    <string name="settings_full_device_log">允許完整裝置記錄</string>
+    <string name="settings_full_device_log_description">透過 root（Magisk）或 ADB 授予 DiPlay 讀取完整 Android 記錄的權限。之後手機頁面上的裝置記錄會包含系統和 USB 記錄。</string>
+    <string name="settings_full_device_log_granted">已允許完整裝置記錄</string>
+    <string name="settings_full_device_log_failed">無法允許完整裝置記錄。請確認 DiPlay 已獲得 root 或 ADB 權限。</string>
+    <string name="saved_iphones_title">已儲存的 iPhone</string>
+    <string name="saved_iphones_hint">點一下手機即可設為偏好裝置。點一下「連線」前，CarPlay 不會連線。</string>
+    <string name="strict_preferred_iphone_title">只連線到偏好的 iPhone</string>
+    <string name="strict_preferred_iphone_subtitle">其他已配對的手機不會啟動無線 CarPlay。</string>
+    <string name="preferred_iphone_badge">偏好</string>
+    <string name="fyt_embedded_carplay_applied">已更新 FYT 啟動器嵌入區域</string>
 </resources>

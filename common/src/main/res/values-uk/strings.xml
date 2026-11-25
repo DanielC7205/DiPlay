@@ -1020,4 +1020,8 @@
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>
     <string name="settings_fyt_connection_modes_title">FYT connection modes</string>
+    <string name="settings_full_device_log">Дозволити повний журнал пристрою</string>
+    <string name="settings_full_device_log_description">Надає DiPlay дозвіл читати весь журнал Android через root (Magisk) або ADB. Тоді журнал на сторінці телефона міститиме рядки системи та USB.</string>
+    <string name="settings_full_device_log_granted">Повний журнал пристрою дозволено</string>
+    <string name="settings_full_device_log_failed">Не вдалося дозволити повний журнал. Перевірте, що DiPlay має доступ root або ADB.</string>
 </resources>

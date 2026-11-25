@@ -3,8 +3,7 @@ package com.shilapi.xcertplay.fyt
 import android.app.ActivityManager
 import android.content.Context
 import android.util.Log
-import com.shilapi.xcertplay.adb.AdbKeys
-import com.shilapi.xcertplay.adb.LocalAdb
+import com.shilapi.xcertplay.adb.PrivilegedShell
 
 /**
  * Stops stock and modded CarLink (`com.syu.carlink`) so DiPlay can own USB and wireless CarPlay.
@@ -91,22 +90,7 @@ object FytCarLinkQuiesce {
         }.getOrDefault(false)
     }
 
-    private fun runShell(context: Context, command: String): Boolean {
-        if (runSu(command)) return true
-        return runCatching {
-            LocalAdb(AdbKeys.load(context)).use { adb ->
-                if (adb.connect(mayAsk = false) != LocalAdb.Access.READY) return@runCatching false
-                adb.shell(command) != null
-            }
-        }.getOrDefault(false)
-    }
-
-    private fun runSu(command: String): Boolean =
-        runCatching {
-            val process = Runtime.getRuntime().exec(arrayOf("su", "-c", command))
-            process.waitFor()
-            process.exitValue() == 0
-        }.getOrDefault(false)
+    private fun runShell(context: Context, command: String): Boolean = PrivilegedShell.run(context, command)
 
     enum class QuiesceOutcome { SKIPPED, APPLIED, FAILED }
 

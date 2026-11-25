@@ -33,6 +33,7 @@ class SettingsBackupServerTest {
                 outcome
             },
             report = { "DiPlay diagnostic report\n診斷".toByteArray(Charsets.UTF_8) },
+            logcat = { "11-24 15:58:41.300 I DiPlay: log".toByteArray(Charsets.UTF_8) },
         )
         val started = server.start()
         assertNotNull(started)
@@ -106,6 +107,15 @@ class SettingsBackupServerTest {
         val (status, body) = get("/b/${endpoint.token}/export")
         assertEquals(200, status)
         assertEquals("{\"exported\":true}", body)
+    }
+
+    @Test
+    fun logcatReturnsTheLogOnlyUnderTheTokenPath() {
+        val (status, body) = get("/b/${endpoint.token}/logcat")
+        assertEquals(200, status)
+        assertEquals("11-24 15:58:41.300 I DiPlay: log", body)
+        assertEquals(404, get("/logcat").first)
+        assertEquals(404, get("/b/wrong-token/logcat").first)
     }
 
     @Test

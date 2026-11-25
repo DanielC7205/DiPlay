@@ -1111,4 +1111,8 @@
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>
     <string name="settings_fyt_connection_modes_title">FYT connection modes</string>
+    <string name="settings_full_device_log">Cho phép nhật ký thiết bị đầy đủ</string>
+    <string name="settings_full_device_log_description">Cấp cho DiPlay quyền đọc toàn bộ nhật ký Android bằng root (Magisk) hoặc ADB. Khi đó nhật ký thiết bị trên trang điện thoại sẽ có cả dòng hệ thống và USB.</string>
+    <string name="settings_full_device_log_granted">Đã cho phép nhật ký thiết bị đầy đủ</string>
+    <string name="settings_full_device_log_failed">Không thể cho phép nhật ký đầy đủ. Kiểm tra rằng DiPlay được phép dùng root hoặc ADB.</string>
 </resources>

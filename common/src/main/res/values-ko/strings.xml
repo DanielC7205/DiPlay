@@ -1104,4 +1104,8 @@
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>
     <string name="settings_fyt_connection_modes_title">FYT connection modes</string>
+    <string name="settings_full_device_log">전체 기기 로그 허용</string>
+    <string name="settings_full_device_log_description">루트(Magisk) 또는 ADB를 사용해 DiPlay에 전체 Android 로그 읽기 권한을 부여합니다. 그러면 휴대전화 페이지의 기기 로그에 시스템 및 USB 줄이 포함됩니다.</string>
+    <string name="settings_full_device_log_granted">전체 기기 로그가 허용되었습니다</string>
+    <string name="settings_full_device_log_failed">전체 기기 로그를 허용하지 못했습니다. DiPlay에 루트 또는 ADB 접근이 허용되어 있는지 확인하세요.</string>
 </resources>
