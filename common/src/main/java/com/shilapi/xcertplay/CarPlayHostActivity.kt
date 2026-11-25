@@ -2069,6 +2069,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         CarPlayScreen.destroyed(this)
         runCatching { unregisterReceiver(bluetoothOnReceiver) }
         runCatching { unregisterReceiver(usbDetachReceiver) }
+        com.shilapi.xcertplay.fyt.FytCarPlayPresence.set(this, false)
         mainHandler.removeCallbacks(usbUnplugged)
         mainHandler.removeCallbacks(hideTemporarySystemBars)
         dropHeldTouch()
@@ -5545,6 +5546,7 @@ open class CarPlayHostActivity : ComponentActivity() {
                         requestedSmallWindowForStream != smallWindowActive()) {
                         reconnectAfterLoss("Cluster small-window navi ${if (smallWindowActive()) "on" else "off"}")
                     }
+                    com.shilapi.xcertplay.fyt.FytCarPlayPresence.set(this@CarPlayHostActivity, true)
                     if (menuOpen) return@runOnUiThread
                     appendLog("AirPlay session active")
                 }
@@ -5575,6 +5577,7 @@ open class CarPlayHostActivity : ComponentActivity() {
                         appendLog("Non-active AirPlay connection ended; keeping the live session")
                         return@runOnUiThread
                     }
+                    com.shilapi.xcertplay.fyt.FytCarPlayPresence.set(this@CarPlayHostActivity, false)
                     if (controllerGeneration != restartGeneration || startupRetryStopped) return@runOnUiThread
                     startupRetryBudget.disconnected()
                     activeAirPlaySession = null

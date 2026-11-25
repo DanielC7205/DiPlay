@@ -92,6 +92,7 @@ internal object CarPlayMediaKeys {
         // Read once per connection, as the session's audio setup reads it.
         carBluetoothAudio = AirPlayPersistence.loadCarBluetoothAudio(context.applicationContext)
         GeelyWheelKeys.start(context)
+        com.shilapi.xcertplay.fyt.FytWheelKeys.start(context) { synchronized(this) { controller } }
         com.shilapi.xcertplay.media.AmbientMusicController.claimPlaybackOwner(next)
         next.playbackListener = { playing ->
             com.shilapi.xcertplay.media.AmbientMusicController.phonePlaybackChanged(next, playing)
@@ -114,6 +115,7 @@ internal object CarPlayMediaKeys {
         expected.artworkListener = null
         controller = null
         GeelyWheelKeys.stop()
+        com.shilapi.xcertplay.fyt.FytWheelKeys.stop()
         releaseLocked()
     }
 
@@ -464,6 +466,10 @@ internal object CarPlayMediaKeys {
     }
 
     private fun send(index: Int, source: String) {
+        if (com.shilapi.xcertplay.fyt.FytWheelKeys.onMediaKey(index, synchronized(this) { controller })) {
+            WheelKeyLog.note("media key $source -> FYT wheel navigation $index")
+            return
+        }
         // While the car's video player is on screen the wheel drives it: a CarPlay play/pause would
         // make the iPhone end the video session.
         if (CarPlayVideo.onMediaKey(index)) {

@@ -1125,4 +1125,8 @@
     <string name="settings_cluster_web">Dashboard map in a web browser (experimental)</string>
     <string name="settings_cluster_web_description">Shows the CarPlay dashboard map on a phone, tablet or laptop on the head unit\'s network. Runs only while a browser has the page open.</string>
     <string name="settings_cluster_web_address">Open %1$s in a browser on the same network.</string>
+    <string name="settings_fyt_wheel_navigation">Wheel navigation (experimental)</string>
+    <string name="settings_fyt_wheel_navigation_description">FYT head units: press play/pause twice quickly on the steering wheel to move through CarPlay with the wheel keys. Next and previous move the selection, play/pause selects, a double press goes back. It turns off after 8 seconds without a key. Assign a wheel button to play/pause in the FYT steering-wheel app.</string>
+    <string name="settings_fyt_wheel_navigation_on">Wheel navigation on</string>
+    <string name="settings_fyt_wheel_navigation_off">Wheel navigation off</string>
 </resources>

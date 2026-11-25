@@ -1124,4 +1124,8 @@
     <string name="settings_cluster_web">ウェブブラウザでメーターのマップ（実験的機能）</string>
     <string name="settings_cluster_web_description">車載端末のネットワーク上のスマートフォン、タブレット、パソコンに CarPlay のメーター用マップを表示します。ブラウザでページを開いている間だけ動作します。</string>
     <string name="settings_cluster_web_address">同じネットワークのブラウザで %1$s を開いてください。</string>
+    <string name="settings_fyt_wheel_navigation">ハンドル操作ナビゲーション（実験的機能）</string>
+    <string name="settings_fyt_wheel_navigation_description">FYTヘッドユニット：ハンドルの再生/一時停止を素早く2回押すと、ハンドルのキーでCarPlayを操作できます。次へ・前へで選択を移動、再生/一時停止で決定、2回押しで戻ります。8秒間キー操作がないとオフになります。FYTのステアリング学習アプリでボタンを再生/一時停止に割り当ててください。</string>
+    <string name="settings_fyt_wheel_navigation_on">ハンドル操作ナビゲーション オン</string>
+    <string name="settings_fyt_wheel_navigation_off">ハンドル操作ナビゲーション オフ</string>
 </resources>

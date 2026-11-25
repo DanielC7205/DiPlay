@@ -1082,4 +1082,8 @@
     <string name="settings_cluster_web">在網頁瀏覽器中顯示儀表地圖（實驗性）</string>
     <string name="settings_cluster_web_description">在車機網路中的手機、平板或電腦上顯示 CarPlay 儀表地圖。僅在瀏覽器開啟該頁面時執行。</string>
     <string name="settings_cluster_web_address">在同一網路的瀏覽器中開啟 %1$s。</string>
+    <string name="settings_fyt_wheel_navigation">方向盤導覽（實驗性）</string>
+    <string name="settings_fyt_wheel_navigation_description">FYT 車機：在方向盤上快速按兩次播放/暫停，即可用方向盤按鍵操作 CarPlay。下一首/上一首移動選取，播放/暫停確認，連按兩次返回。8 秒無按鍵後自動關閉。請在 FYT 方向盤學習 App 中將一個按鍵設為播放/暫停。</string>
+    <string name="settings_fyt_wheel_navigation_on">方向盤導覽已開啟</string>
+    <string name="settings_fyt_wheel_navigation_off">方向盤導覽已關閉</string>
 </resources>

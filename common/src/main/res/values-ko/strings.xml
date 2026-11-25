@@ -1112,4 +1112,8 @@
     <string name="settings_cluster_web">웹 브라우저에서 계기판 지도 (실험 기능)</string>
     <string name="settings_cluster_web_description">헤드 유닛 네트워크에 연결된 휴대전화, 태블릿 또는 노트북에 CarPlay 계기판 지도를 표시합니다. 브라우저에서 페이지를 열어 둔 동안에만 작동합니다.</string>
     <string name="settings_cluster_web_address">같은 네트워크의 브라우저에서 %1$s 을(를) 여세요.</string>
+    <string name="settings_fyt_wheel_navigation">스티어링 휠 탐색 (실험 기능)</string>
+    <string name="settings_fyt_wheel_navigation_description">FYT 헤드 유닛: 스티어링 휠의 재생/일시정지를 빠르게 두 번 누르면 휠 버튼으로 CarPlay를 탐색합니다. 다음/이전은 선택 이동, 재생/일시정지는 선택, 두 번 누르면 뒤로 갑니다. 8초 동안 입력이 없으면 꺼집니다. FYT 스티어링 휠 앱에서 버튼을 재생/일시정지로 지정하세요.</string>
+    <string name="settings_fyt_wheel_navigation_on">스티어링 휠 탐색 켜짐</string>
+    <string name="settings_fyt_wheel_navigation_off">스티어링 휠 탐색 꺼짐</string>
 </resources>

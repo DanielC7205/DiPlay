@@ -1113,4 +1113,8 @@
     <string name="settings_cluster_web">Carte du tableau de bord dans un navigateur (expérimental)</string>
     <string name="settings_cluster_web_description">Affiche la carte du tableau de bord CarPlay sur un téléphone, une tablette ou un ordinateur connecté au réseau de l’autoradio. Ne fonctionne que lorsqu’un navigateur a la page ouverte.</string>
     <string name="settings_cluster_web_address">Ouvrez %1$s dans un navigateur sur le même réseau.</string>
+    <string name="settings_fyt_wheel_navigation">Navigation au volant (expérimental)</string>
+    <string name="settings_fyt_wheel_navigation_description">Autoradios FYT : appuyez deux fois vite sur lecture/pause au volant pour parcourir CarPlay avec les touches du volant. Suivant et précédent déplacent la sélection, lecture/pause valide, un double appui revient en arrière. Elle s’arrête après 8 secondes sans touche. Attribuez une touche à lecture/pause dans l’app volant FYT.</string>
+    <string name="settings_fyt_wheel_navigation_on">Navigation au volant activée</string>
+    <string name="settings_fyt_wheel_navigation_off">Navigation au volant désactivée</string>
 </resources>

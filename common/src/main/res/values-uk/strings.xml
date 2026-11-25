@@ -1028,4 +1028,8 @@
     <string name="settings_cluster_web">Карта приладової панелі в браузері (експериментально)</string>
     <string name="settings_cluster_web_description">Показує карту приладової панелі CarPlay на телефоні, планшеті або ноутбуці в мережі головного пристрою. Працює, лише поки сторінку відкрито в браузері.</string>
     <string name="settings_cluster_web_address">Відкрийте %1$s у браузері в тій самій мережі.</string>
+    <string name="settings_fyt_wheel_navigation">Навігація кнопками керма (експериментально)</string>
+    <string name="settings_fyt_wheel_navigation_description">Головні пристрої FYT: двічі швидко натисніть відтворення/паузу на кермі, щоб переміщатися CarPlay кнопками керма. «Далі» й «назад» рухають виділення, відтворення/пауза вибирає, подвійне натискання повертає назад. Вимикається через 8 секунд без натискань. Призначте кнопку на відтворення/паузу в застосунку керма FYT.</string>
+    <string name="settings_fyt_wheel_navigation_on">Навігацію кнопками керма увімкнено</string>
+    <string name="settings_fyt_wheel_navigation_off">Навігацію кнопками керма вимкнено</string>
 </resources>

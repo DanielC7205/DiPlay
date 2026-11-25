@@ -1016,4 +1016,8 @@
     <string name="settings_cluster_web">Mapa del cuadro en un navegador web (experimental)</string>
     <string name="settings_cluster_web_description">Muestra el mapa del cuadro de CarPlay en un teléfono, tableta u ordenador conectado a la red de la unidad. Solo funciona mientras un navegador tiene la página abierta.</string>
     <string name="settings_cluster_web_address">Abre %1$s en un navegador de la misma red.</string>
+    <string name="settings_fyt_wheel_navigation">Navegación con el volante (experimental)</string>
+    <string name="settings_fyt_wheel_navigation_description">Unidades FYT: pulsa reproducir/pausa dos veces rápido en el volante para moverte por CarPlay con sus botones. Siguiente y anterior mueven la selección, reproducir/pausa selecciona y una doble pulsación vuelve atrás. Se apaga tras 8 segundos sin pulsar. Asigna un botón a reproducir/pausa en la app de volante de FYT.</string>
+    <string name="settings_fyt_wheel_navigation_on">Navegación con el volante activada</string>
+    <string name="settings_fyt_wheel_navigation_off">Navegación con el volante desactivada</string>
 </resources>

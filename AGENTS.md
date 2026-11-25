@@ -69,6 +69,15 @@ Each locale MUST use its existing form: `(تجريبي)`, `(experimental)`, `(sp
 Overview holds the connection status, links to the categories, quick settings, About and Language.
 Do not add a new setting to Overview. Add it to its category. Then promote it to quick settings only if drivers change it often.
 
+## FYT head units (fork-only code)
+
+This fork adds FYT UIS8581A support. Keep it mergeable with upstream:
+
+1. Put FYT code in `shared/.../fyt/` or `common/.../fyt/`. Upstream files get only a one-line hook, gated by `FytPlatform.isFytUis8581a()`.
+2. FYT system services (`com.syu.ms`) are reached with raw binder calls (`com.syu.ipc.IRemoteToolkit`, `IRemoteModule`, `IModuleCallback`); see `FytWheelKeys`. Codes come from the decompiled FYT apps in `flashing_files/decomped`.
+3. DiPlay MUST NOT drop FYT's own Bluetooth link to the iPhone: drivers use it for Siri and calls.
+4. Document FYT behavior in `docs/FYT_HEAD_UNIT.md`.
+
 ## Settings layout
 
 Spacing, size and shape in the Settings screen MUST come from one place.

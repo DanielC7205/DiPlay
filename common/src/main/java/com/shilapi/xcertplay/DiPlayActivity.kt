@@ -2129,6 +2129,13 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     markReconnectNeeded()
                 }
             }
+            if (com.shilapi.xcertplay.fyt.FytPlatform.isFytUis8581a()) {
+                toggle(card, getString(R.string.settings_fyt_wheel_navigation),
+                    getString(R.string.settings_fyt_wheel_navigation_description),
+                    com.shilapi.xcertplay.fyt.FytWheelKeys.navigationEnabled(this)) {
+                    com.shilapi.xcertplay.fyt.FytWheelKeys.saveNavigationEnabled(this, it)
+                }
+            }
             // Geely's input service may reconnect during CarPlay and reads this preference live.
             // Wait for explicit consent before changing it or its key routing can diverge from the session.
             reconnectingToggle(card, getString(R.string.settings_car_bluetooth_audio), getString(R.string.settings_car_bluetooth_audio_description),

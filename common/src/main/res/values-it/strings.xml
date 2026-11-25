@@ -1106,4 +1106,8 @@
     <string name="settings_cluster_web">Mappa del cruscotto in un browser web (sperimentale)</string>
     <string name="settings_cluster_web_description">Mostra la mappa del cruscotto CarPlay su un telefono, tablet o computer collegato alla rete della head unit. Funziona solo mentre un browser ha la pagina aperta.</string>
     <string name="settings_cluster_web_address">Apri %1$s in un browser sulla stessa rete.</string>
+    <string name="settings_fyt_wheel_navigation">Navigazione dal volante (sperimentale)</string>
+    <string name="settings_fyt_wheel_navigation_description">Unità FYT: premi due volte rapidamente play/pausa sul volante per muoverti in CarPlay con i tasti del volante. Successivo e precedente spostano la selezione, play/pausa seleziona, una doppia pressione torna indietro. Si disattiva dopo 8 secondi senza tasti. Assegna un tasto a play/pausa nell’app volante FYT.</string>
+    <string name="settings_fyt_wheel_navigation_on">Navigazione dal volante attiva</string>
+    <string name="settings_fyt_wheel_navigation_off">Navigazione dal volante disattivata</string>
 </resources>

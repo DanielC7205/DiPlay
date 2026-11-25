@@ -1119,4 +1119,8 @@
     <string name="settings_cluster_web">Bản đồ bảng đồng hồ trên trình duyệt web (thử nghiệm)</string>
     <string name="settings_cluster_web_description">Hiển thị bản đồ bảng đồng hồ CarPlay trên điện thoại, máy tính bảng hoặc máy tính trong mạng của đầu xe. Chỉ chạy khi trang đang mở trên trình duyệt.</string>
     <string name="settings_cluster_web_address">Mở %1$s trong trình duyệt trên cùng mạng.</string>
+    <string name="settings_fyt_wheel_navigation">Điều hướng bằng vô lăng (thử nghiệm)</string>
+    <string name="settings_fyt_wheel_navigation_description">Đầu FYT: nhấn phát/tạm dừng hai lần nhanh trên vô lăng để di chuyển trong CarPlay bằng phím vô lăng. Tiếp và trước di chuyển lựa chọn, phát/tạm dừng để chọn, nhấn đúp để quay lại. Tự tắt sau 8 giây không bấm. Gán một phím thành phát/tạm dừng trong ứng dụng vô lăng FYT.</string>
+    <string name="settings_fyt_wheel_navigation_on">Đã bật điều hướng bằng vô lăng</string>
+    <string name="settings_fyt_wheel_navigation_off">Đã tắt điều hướng bằng vô lăng</string>
 </resources>
