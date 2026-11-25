@@ -1102,4 +1102,5 @@
     <string name="settings_full_device_log_description">Concede a DiPlay il permesso di leggere tutto il log Android tramite root (Magisk) o ADB. Il log nella pagina del telefono includerà allora le righe di sistema e USB.</string>
     <string name="settings_full_device_log_granted">Log completo del dispositivo consentito</string>
     <string name="settings_full_device_log_failed">Impossibile consentire il log completo. Verifica che DiPlay abbia accesso root o ADB.</string>
+    <string name="settings_full_device_log_active">Il log completo è attivo: il log nella pagina del telefono include le righe di sistema e USB.</string>
 </resources>

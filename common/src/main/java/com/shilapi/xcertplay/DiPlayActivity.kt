@@ -1786,7 +1786,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             card.addView(exportButton, settingsButtonLayout())
             card.addView(button(getString(R.string.choose_save_location), false) { chooseReportDestination() }, settingsButtonLayout())
             card.addView(button(getString(R.string.settings_report_on_phone), false) { openBackup(SettingsCategory.DIAGNOSTICS) }, settingsButtonLayout())
-            if (checkSelfPermission(READ_LOGS_PERMISSION) != PackageManager.PERMISSION_GRANTED) {
+            if (DeviceLogcat.fullAccess(this)) {
+                card.addView(label(getString(R.string.settings_full_device_log_active), 14, MUTED))
+            } else {
                 card.addView(button(getString(R.string.settings_full_device_log), false) { grantReadLogs() }, settingsButtonLayout())
                 card.addView(label(getString(R.string.settings_full_device_log_description), 14, MUTED))
             }
@@ -2667,7 +2669,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 export = { SettingsBackupCodec.export(this, version()) },
                 import = { SettingsBackupCodec.import(this, it) },
                 report = { diagnosticReportText(applicationContext).toByteArray(Charsets.UTF_8) },
-                logcat = { DeviceLogcat.dump() },
+                logcat = { DeviceLogcat.dump(applicationContext) },
+                logcatScope = { DeviceLogcat.scope(applicationContext) },
                 codePage = assets.open("settings-code.html").use { it.readBytes() },
             )
             created.onCodeEntryClosed = {
@@ -2748,8 +2751,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     private fun grantReadLogs() {
         Thread({
-            PrivilegedShell.run(applicationContext, "pm grant $packageName $READ_LOGS_PERMISSION")
-            val granted = checkSelfPermission(READ_LOGS_PERMISSION) == PackageManager.PERMISSION_GRANTED
+            PrivilegedShell.run(applicationContext, "pm grant $packageName ${DeviceLogcat.READ_LOGS}")
+            val granted = DeviceLogcat.fullAccess(this)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 toast(getString(if (granted) R.string.settings_full_device_log_granted
@@ -7474,7 +7477,6 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         private const val APPEARANCE_POLL_MILLIS = 2_000L
         private const val APPEARANCE_BUTTON_TAG = "app_appearance_button"
         private const val SETTINGS_SEARCH_BUTTON_TAG = "settings_search_button"
-        private const val READ_LOGS_PERMISSION = "android.permission.READ_LOGS"
         private const val SETTINGS_HEADER_COMPACT_GAP_DP = 8
         private const val SETTINGS_HEADER_GAP_DP = 12
         private const val SETTINGS_SEARCH_RESULTS_GAP_DP = 6

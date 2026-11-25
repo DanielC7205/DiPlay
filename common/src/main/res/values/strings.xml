@@ -1121,4 +1121,5 @@
     <string name="settings_full_device_log_description">Grants DiPlay permission to read the whole Android log, using root (Magisk) or ADB. The device log on the phone page then includes system and USB lines.</string>
     <string name="settings_full_device_log_granted">Full device log allowed</string>
     <string name="settings_full_device_log_failed">Could not allow the full device log. Check that root or ADB access is allowed for DiPlay.</string>
+    <string name="settings_full_device_log_active">Full device log is on: the phone page\'s device log includes system and USB lines.</string>
 </resources>

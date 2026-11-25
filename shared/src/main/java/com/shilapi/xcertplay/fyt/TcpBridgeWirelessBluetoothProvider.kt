@@ -2,6 +2,7 @@ package com.shilapi.xcertplay.fyt
 
 import android.content.Context
 import java.io.IOException
+import java.net.ConnectException
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.util.UUID
@@ -36,6 +37,9 @@ class TcpBridgeWirelessBluetoothProvider : WirelessBluetoothLinkProvider {
         try {
             socket.tcpNoDelay = true
             socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
+        } catch (error: ConnectException) {
+            runCatching { socket.close() }
+            throw FytWirelessReadiness.failure("FYT TCP Bluetooth bridge is not running on $host:$port", error)
         } catch (error: IOException) {
             runCatching { socket.close() }
             throw IOException("FYT TCP bridge could not connect to $host:$port for ${phone.address}", error)

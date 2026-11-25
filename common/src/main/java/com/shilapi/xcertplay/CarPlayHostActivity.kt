@@ -662,6 +662,39 @@ open class CarPlayHostActivity : ComponentActivity() {
     // turning on then runs it at once, instead of after a back-off of up to 30 s.
     private var pendingReconnect: Runnable? = null
     private var reconnectWaitsForBluetooth = false
+    /**
+     * An iPhone on the cable wins over wireless for as long as it stays plugged in; the saved wireless
+     * setting is kept, so unplugging returns to wireless.
+     */
+    private var usbOverride = false
+    private val usbUnplugged = Runnable { returnToWirelessIfUnplugged() }
+    private val usbDetachReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action != UsbManager.ACTION_USB_DEVICE_DETACHED || !usbOverride) return
+            val device = androidx.core.content.IntentCompat.getParcelableExtra(intent, UsbManager.EXTRA_DEVICE, UsbDevice::class.java)
+            if (device?.vendorId != IphoneUsbMatcher.APPLE_VENDOR_ID) return
+            // The iPhone also leaves and returns when it switches to its CarPlay USB mode.
+            mainHandler.removeCallbacks(usbUnplugged)
+            mainHandler.postDelayed(usbUnplugged, USB_UNPLUG_SETTLE_MILLIS)
+        }
+    }
+
+    private fun iphoneOnUsb(): Boolean = runCatching {
+        (getSystemService(Context.USB_SERVICE) as UsbManager).deviceList.values
+            .any { it.vendorId == IphoneUsbMatcher.APPLE_VENDOR_ID }
+    }.getOrDefault(false)
+
+    private fun returnToWirelessIfUnplugged() {
+        if (!usbOverride || iphoneOnUsb() || isFinishing || isDestroyed) return
+        usbOverride = false
+        if (!AirPlayPersistence.loadWirelessEnabled(this)) return
+        appendLog("iPhone unplugged; returning to wireless")
+        if (menuOpen) cancelSettingsEdits()
+        wirelessEnabled = true
+        wirelessPermissionsReady = hasRequiredWirelessPermissions()
+        if (controller != null) restartCarPlay("returning to wireless") else requestStartupPrerequisites()
+    }
+
     private val bluetoothOnReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR) != BluetoothAdapter.STATE_ON) return
@@ -902,6 +935,12 @@ open class CarPlayHostActivity : ComponentActivity() {
         } else {
             registerReceiver(bluetoothOnReceiver, bluetoothState)
         }
+        val usbDetach = IntentFilter(UsbManager.ACTION_USB_DEVICE_DETACHED)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(usbDetachReceiver, usbDetach, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(usbDetachReceiver, usbDetach)
+        }
         NavigationWidgetUpdater.attach(applicationContext)
         CarPlayCallKeys.install(applicationContext)
         CenterMapOverlay.requestShow = ::showCenterMap
@@ -1026,7 +1065,8 @@ open class CarPlayHostActivity : ComponentActivity() {
      */
     private fun loadConnectionSettings() {
         hideBydCallPopup = AirPlayPersistence.loadHideBydCallPopup(this)
-        wirelessEnabled = AirPlayPersistence.loadWirelessEnabled(this)
+        if (!usbOverride && iphoneOnUsb()) usbOverride = true
+        wirelessEnabled = AirPlayPersistence.loadWirelessEnabled(this) && !usbOverride
         mfiTarget = AirPlayPersistence.loadMfiTarget(this)
         mfiI2cPath = AirPlayPersistence.loadMfiI2cPath(this)
         remoteMfiServer = AirPlayPersistence.loadRemoteMfiServer(this)
@@ -1208,9 +1248,10 @@ open class CarPlayHostActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         if (isIphoneUsbAttachment(intent)) {
+            mainHandler.removeCallbacks(usbUnplugged)
             if (wirelessEnabled) {
                 if (menuOpen) cancelSettingsEdits()
-                AirPlayPersistence.saveWirelessEnabled(this, false)
+                usbOverride = true
                 wirelessEnabled = false
                 wirelessPermissionsReady = true
                 if (controller != null) {
@@ -2026,6 +2067,8 @@ open class CarPlayHostActivity : ComponentActivity() {
         }
         CarPlayScreen.destroyed(this)
         runCatching { unregisterReceiver(bluetoothOnReceiver) }
+        runCatching { unregisterReceiver(usbDetachReceiver) }
+        mainHandler.removeCallbacks(usbUnplugged)
         mainHandler.removeCallbacks(hideTemporarySystemBars)
         dropHeldTouch()
         discardLastPicture()
@@ -7216,6 +7259,8 @@ open class CarPlayHostActivity : ComponentActivity() {
         const val VIDEO_PLAYER_SETTLE_MILLIS = 1_500L
         const val CONFIGURATION_POLL_INTERVAL_MILLIS = 2_000L
         const val RECONNECT_DELAY_MILLIS = 2_000L
+        /** Longer than the iPhone's switch to its CarPlay USB mode (about 10 s in reports). */
+        const val USB_UNPLUG_SETTLE_MILLIS = 20_000L
         const val IAP_TUNNEL_RECONNECT_DELAY_MILLIS = 15_000L
         const val CONTROLLER_CLOSE_TIMEOUT_MILLIS = 4_000L
         const val WIRED_RESTART_CLOSE_TIMEOUT_MILLIS = 20_000L

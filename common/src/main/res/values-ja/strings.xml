@@ -1120,4 +1120,5 @@
     <string name="strict_preferred_iphone_subtitle">ペアリング済みの他のスマートフォンではワイヤレス CarPlay が開始されません。</string>
     <string name="preferred_iphone_badge">優先</string>
     <string name="fyt_embedded_carplay_applied">FYT ランチャーの埋め込み領域を更新しました</string>
+    <string name="settings_full_device_log_active">デバイスの完全なログが有効です。スマートフォンのページのログにシステムと USB の行が含まれます。</string>
 </resources>

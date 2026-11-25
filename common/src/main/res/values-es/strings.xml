@@ -1012,4 +1012,5 @@
     <string name="settings_full_device_log_description">Concede a DiPlay permiso para leer todo el registro de Android mediante root (Magisk) o ADB. El registro de la página del teléfono incluirá entonces líneas del sistema y de USB.</string>
     <string name="settings_full_device_log_granted">Registro completo del dispositivo permitido</string>
     <string name="settings_full_device_log_failed">No se pudo permitir el registro completo. Comprueba que DiPlay tenga acceso root o ADB.</string>
+    <string name="settings_full_device_log_active">El registro completo está activado: el registro de la página del teléfono incluye líneas del sistema y de USB.</string>
 </resources>

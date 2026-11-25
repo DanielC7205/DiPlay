@@ -925,12 +925,23 @@ class CarPlayHostSettingsTest {
         val intent = Intent(UsbManager.ACTION_USB_DEVICE_ATTACHED).putExtra(UsbManager.EXTRA_DEVICE, device)
         activity.javaClass.getDeclaredMethod("onNewIntent", Intent::class.java)
             .apply { isAccessible = true }.invoke(activity, intent)
-        assertFalse(AirPlayPersistence.loadWirelessEnabled(activity))
+        assertTrue(AirPlayPersistence.loadWirelessEnabled(activity))
+        assertTrue(field("usbOverride") as Boolean)
         assertFalse(field("wirelessEnabled") as Boolean)
         assertTrue(field("vpnReady") as Boolean)
         assertFalse((field("shuttingDown") as AtomicBoolean).get())
         assertFalse(activity.isFinishing)
         assertNull(shadowOf(activity).nextStartedActivity)
+    }
+
+    @Test fun unpluggingTheIphoneReturnsToWireless() {
+        org.robolectric.shadows.ShadowVpnService.setPrepareResult(null)
+        AirPlayPersistence.saveWirelessEnabled(activity, true)
+        setField("usbOverride", true)
+        setField("wirelessEnabled", false)
+        invoke("returnToWirelessIfUnplugged")
+        assertFalse(field("usbOverride") as Boolean)
+        assertTrue(field("wirelessEnabled") as Boolean)
     }
 
     @Test fun switchingToUsbRequestsVpnConsentAndDoesNotRepeatPendingConsent() {

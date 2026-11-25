@@ -1109,4 +1109,5 @@
     <string name="settings_full_device_log_description">Accorde à DiPlay l’autorisation de lire tout le journal Android, via root (Magisk) ou ADB. Le journal de la page du téléphone inclut alors les lignes système et USB.</string>
     <string name="settings_full_device_log_granted">Journal complet de l’appareil autorisé</string>
     <string name="settings_full_device_log_failed">Impossible d’autoriser le journal complet. Vérifiez que DiPlay a accès à root ou à ADB.</string>
+    <string name="settings_full_device_log_active">Le journal complet est activé : le journal de la page du téléphone inclut les lignes système et USB.</string>
 </resources>

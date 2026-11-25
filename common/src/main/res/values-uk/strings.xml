@@ -1024,4 +1024,5 @@
     <string name="settings_full_device_log_description">Надає DiPlay дозвіл читати весь журнал Android через root (Magisk) або ADB. Тоді журнал на сторінці телефона міститиме рядки системи та USB.</string>
     <string name="settings_full_device_log_granted">Повний журнал пристрою дозволено</string>
     <string name="settings_full_device_log_failed">Не вдалося дозволити повний журнал. Перевірте, що DiPlay має доступ root або ADB.</string>
+    <string name="settings_full_device_log_active">Повний журнал увімкнено: журнал на сторінці телефона містить рядки системи та USB.</string>
 </resources>

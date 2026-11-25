@@ -41,6 +41,8 @@ class SettingsBackupServer(
     private val report: (() -> ByteArray)? = null,
     /** The device log (logcat) as text, or null when the page has none to offer. */
     private val logcat: (() -> ByteArray)? = null,
+    /** "full" when the device log covers the whole device, "app" when only DiPlay's own lines. */
+    private val logcatScope: (() -> String)? = null,
     /** The page that asks for the typed code, or null when the address cannot be typed. */
     private val codePage: ByteArray? = null,
 ) {
@@ -263,6 +265,11 @@ class SettingsBackupServer(
                     "Cache-Control" to "no-store",
                 ),
                 logcat(),
+            )
+            route == "logcat-scope" && request.method == "GET" && logcatScope != null -> Triple(
+                200,
+                mapOf("Content-Type" to "text/plain; charset=utf-8", "Cache-Control" to "no-store"),
+                logcatScope().toByteArray(Charsets.UTF_8),
             )
             route == "import" && request.method == "POST" -> {
                 val outcome = import(request.body)

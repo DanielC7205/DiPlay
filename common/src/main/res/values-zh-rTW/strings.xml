@@ -1078,4 +1078,5 @@
     <string name="strict_preferred_iphone_subtitle">其他已配對的手機不會啟動無線 CarPlay。</string>
     <string name="preferred_iphone_badge">偏好</string>
     <string name="fyt_embedded_carplay_applied">已更新 FYT 啟動器嵌入區域</string>
+    <string name="settings_full_device_log_active">完整裝置記錄已開啟：手機頁面上的裝置記錄包含系統和 USB 記錄。</string>
 </resources>

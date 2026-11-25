@@ -1072,4 +1072,5 @@
     <string name="settings_full_device_log_description">通过 root（Magisk）或 ADB 授予 DiPlay 读取完整 Android 日志的权限。之后手机页面上的设备日志会包含系统和 USB 记录。</string>
     <string name="settings_full_device_log_granted">已允许完整设备日志</string>
     <string name="settings_full_device_log_failed">无法允许完整设备日志。请确认 DiPlay 已获得 root 或 ADB 权限。</string>
+    <string name="settings_full_device_log_active">完整设备日志已开启：手机页面上的设备日志包含系统和 USB 记录。</string>
 </resources>

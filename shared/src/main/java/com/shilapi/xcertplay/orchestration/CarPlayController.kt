@@ -67,6 +67,7 @@ import com.shilapi.xcertplay.transport.BlockingDuplexByteStream
 import com.shilapi.xcertplay.fyt.FytConnectionModes
 import com.shilapi.xcertplay.fyt.FytPlatform
 import com.shilapi.xcertplay.fyt.FytWirelessPrefsReader
+import com.shilapi.xcertplay.fyt.FytWirelessReadiness
 import com.shilapi.xcertplay.fyt.WirelessBluetoothLinkProvider
 import com.shilapi.xcertplay.fyt.WirelessBluetoothLinks
 import com.shilapi.xcertplay.transport.BluetoothAdapterProof
@@ -1490,6 +1491,7 @@ class CarPlayController(
                 state = activeAdapter?.state,
                 pausedByDiPlay = BydBluetoothSuspend.isSuspendedByUs(appContext),
             )?.let { throw BluetoothRadioCheck.failure(it) }
+            FytWirelessReadiness.check(appContext)
             val hotspotInfo = startWirelessHotspot(generation)
             if (isStaleWirelessRun(generation)) {
                 return

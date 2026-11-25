@@ -1115,4 +1115,5 @@
     <string name="settings_full_device_log_description">Cấp cho DiPlay quyền đọc toàn bộ nhật ký Android bằng root (Magisk) hoặc ADB. Khi đó nhật ký thiết bị trên trang điện thoại sẽ có cả dòng hệ thống và USB.</string>
     <string name="settings_full_device_log_granted">Đã cho phép nhật ký thiết bị đầy đủ</string>
     <string name="settings_full_device_log_failed">Không thể cho phép nhật ký đầy đủ. Kiểm tra rằng DiPlay được phép dùng root hoặc ADB.</string>
+    <string name="settings_full_device_log_active">Nhật ký đầy đủ đang bật: nhật ký trên trang điện thoại có cả dòng hệ thống và USB.</string>
 </resources>

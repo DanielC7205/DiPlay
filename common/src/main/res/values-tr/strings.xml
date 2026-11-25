@@ -1100,4 +1100,5 @@
     <string name="settings_full_device_log_description">Root (Magisk) veya ADB kullanarak DiPlay\'e tüm Android günlüğünü okuma izni verir. Telefon sayfasındaki cihaz günlüğü bundan sonra sistem ve USB satırlarını da içerir.</string>
     <string name="settings_full_device_log_granted">Tam cihaz günlüğüne izin verildi</string>
     <string name="settings_full_device_log_failed">Tam cihaz günlüğüne izin verilemedi. DiPlay\'in root veya ADB erişimi olduğunu kontrol edin.</string>
+    <string name="settings_full_device_log_active">Tam cihaz günlüğü açık: telefon sayfasındaki günlük sistem ve USB satırlarını içerir.</string>
 </resources>

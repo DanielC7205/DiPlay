@@ -34,6 +34,7 @@ class SettingsBackupServerTest {
             },
             report = { "DiPlay diagnostic report\n診斷".toByteArray(Charsets.UTF_8) },
             logcat = { "11-24 15:58:41.300 I DiPlay: log".toByteArray(Charsets.UTF_8) },
+            logcatScope = { "full" },
         )
         val started = server.start()
         assertNotNull(started)
@@ -116,6 +117,8 @@ class SettingsBackupServerTest {
         assertEquals("11-24 15:58:41.300 I DiPlay: log", body)
         assertEquals(404, get("/logcat").first)
         assertEquals(404, get("/b/wrong-token/logcat").first)
+        assertEquals(200 to "full", get("/b/${endpoint.token}/logcat-scope"))
+        assertEquals(404, get("/b/wrong-token/logcat-scope").first)
     }
 
     @Test
