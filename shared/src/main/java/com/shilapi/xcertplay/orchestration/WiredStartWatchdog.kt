@@ -17,7 +17,8 @@ internal class WiredStartWatchdog(
     private val onTimeout: () -> Unit,
     private val secondRequestCanStillGoOut: () -> Boolean = { false },
     private val onHold: () -> Unit = {},
-    private val timeoutMillis: Long = TIMEOUT_MILLIS,
+    val timeoutMillis: Long = TIMEOUT_MILLIS,
+    val heldTimeoutMillis: Long = HELD_TIMEOUT_MILLIS,
 ) {
     private var armed = false
     private var finished = false
@@ -62,7 +63,7 @@ internal class WiredStartWatchdog(
             if (finished || armedGeneration != generation) return
             if (!held && !rearmed && secondRequestCanStillGoOut()) {
                 held = true
-                arm(HELD_TIMEOUT_MILLIS - timeoutMillis)
+                arm((heldTimeoutMillis - timeoutMillis).coerceAtLeast(0L))
                 true
             } else {
                 finished = true
@@ -84,5 +85,12 @@ internal class WiredStartWatchdog(
 
         /** Well past the latest USB network seen (30.2 s, #335) plus [WiredStartAgain.QUIET_MILLIS]. */
         const val HELD_TIMEOUT_MILLIS = 45_000L
+
+        /**
+         * FYT UIS8581A head units: the iPhone re-announced CarPlay and connected 29.5 s after the request, just
+         * inside [TIMEOUT_MILLIS], and attempts that reached it with the link still closed failed.
+         */
+        const val FYT_TIMEOUT_MILLIS = 60_000L
+        const val FYT_HELD_TIMEOUT_MILLIS = 75_000L
     }
 }

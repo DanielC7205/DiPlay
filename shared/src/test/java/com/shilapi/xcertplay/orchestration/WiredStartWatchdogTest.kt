@@ -26,7 +26,11 @@ class WiredStartWatchdogTest {
     private val holdsAt = mutableListOf<Long>()
     private val timeoutsAt = mutableListOf<Long>()
 
-    private fun timedWatchdog(secondRequestCanStillGoOut: () -> Boolean) = WiredStartWatchdog(
+    private fun timedWatchdog(
+        secondRequestCanStillGoOut: () -> Boolean,
+        timeoutMillis: Long = WiredStartWatchdog.TIMEOUT_MILLIS,
+        heldTimeoutMillis: Long = WiredStartWatchdog.HELD_TIMEOUT_MILLIS,
+    ) = WiredStartWatchdog(
         schedule = { delayMillis, action ->
             pending += nowMillis + delayMillis to action
             val cancelDoesNotStopTheTimer: () -> Unit = {}
@@ -35,7 +39,23 @@ class WiredStartWatchdogTest {
         onTimeout = { timeoutsAt += nowMillis },
         secondRequestCanStillGoOut = secondRequestCanStillGoOut,
         onHold = { holdsAt += nowMillis },
+        timeoutMillis = timeoutMillis,
+        heldTimeoutMillis = heldTimeoutMillis,
     )
+
+    @Test fun fytLimitsLetALateIphoneThroughAndStillEndTheAttempt() {
+        val watch = timedWatchdog(
+            secondRequestCanStillGoOut = { true },
+            timeoutMillis = WiredStartWatchdog.FYT_TIMEOUT_MILLIS,
+            heldTimeoutMillis = WiredStartWatchdog.FYT_HELD_TIMEOUT_MILLIS,
+        )
+        watch.startSessionSent()
+        advanceTo(31_000)
+        assertEquals(emptyList<Long>(), timeoutsAt)
+        advanceTo(200_000)
+        assertEquals(listOf(WiredStartWatchdog.FYT_TIMEOUT_MILLIS), holdsAt)
+        assertEquals(listOf(WiredStartWatchdog.FYT_HELD_TIMEOUT_MILLIS), timeoutsAt)
+    }
 
     private fun advanceTo(millis: Long) {
         while (true) {

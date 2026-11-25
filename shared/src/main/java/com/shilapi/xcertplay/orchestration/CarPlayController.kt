@@ -330,6 +330,11 @@ class CarPlayController(
     @Volatile private var bluetoothLinkCheckNanos: () -> Long = { System.nanoTime() }
     @Volatile private var firstTcpWatchdog: FirstTcpWatchdog? = null
     @Volatile private var wiredStartWatchdog: WiredStartWatchdog? = null
+    private val wiredStartOnFyt by lazy { com.shilapi.xcertplay.fyt.FytPlatform.isFytUis8581a() }
+    private val wiredStartTimeoutMillis: Long
+        get() = if (wiredStartOnFyt) WiredStartWatchdog.FYT_TIMEOUT_MILLIS else WiredStartWatchdog.TIMEOUT_MILLIS
+    private val wiredStartHeldTimeoutMillis: Long
+        get() = if (wiredStartOnFyt) WiredStartWatchdog.FYT_HELD_TIMEOUT_MILLIS else WiredStartWatchdog.HELD_TIMEOUT_MILLIS
     @Volatile private var wiredSessionActive = false
     @Volatile private var wiredStartSentAtNanos: Long? = null
     @Volatile private var wirelessPublishedAddress: InetAddress? = null
@@ -2792,13 +2797,15 @@ class CarPlayController(
                 secondRequestCanStillGoOut = { startAgain() != Iap2WiredControlClient.StartAgain.DONE },
                 onHold = {
                     debugLog(
-                        "wired start: no AirPlay session ${WiredStartWatchdog.TIMEOUT_MILLIS / 1000} s " +
+                        "wired start: no AirPlay session ${wiredStartTimeoutMillis / 1000} s " +
                             "after carplay-start-session; holding the limit until " +
-                            "${WiredStartWatchdog.HELD_TIMEOUT_MILLIS / 1000} s for the second request; " +
+                            "${wiredStartHeldTimeoutMillis / 1000} s for the second request; " +
                             "NCM ${ncm.trafficSummary(endpoint.airPlayPort)}",
                     )
                     logConnectionAttempts()
                 },
+                timeoutMillis = wiredStartTimeoutMillis,
+                heldTimeoutMillis = wiredStartHeldTimeoutMillis,
             )
             wiredStartWatchdog = startWatchdog
             debugLog(
