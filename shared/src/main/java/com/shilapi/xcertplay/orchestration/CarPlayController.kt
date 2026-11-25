@@ -2758,13 +2758,22 @@ class CarPlayController(
             wiredStartSentAtNanos = null
             fun startAgain(): Iap2WiredControlClient.StartAgain {
                 val opened = ncm.linkOpenedAtNanos
-                return WiredStartAgain.decide(
-                    nowNanos = System.nanoTime(),
-                    startSentAtNanos = wiredStartSentAtNanos ?: System.nanoTime(),
+                val now = System.nanoTime()
+                val sentAt = wiredStartSentAtNanos ?: now
+                val upstream = WiredStartAgain.decide(
+                    nowNanos = now,
+                    startSentAtNanos = sentAt,
                     linkOpenedAtNanos = opened,
                     sessionActive = wiredSessionActive,
                     connectionAttemptSinceLinkOpened =
                         opened != null && ncm.connectionAttemptSince(endpoint.airPlayPort, opened),
+                )
+                if (!wiredStartOnFyt) return upstream
+                return com.shilapi.xcertplay.fyt.FytWiredStartNudge.decide(
+                    upstream = upstream,
+                    elapsedMillis = TimeUnit.NANOSECONDS.toMillis(now - sentAt),
+                    sessionActive = wiredSessionActive,
+                    connectionAttempted = ncm.connectionAttemptSince(endpoint.airPlayPort, sentAt),
                 )
             }
             // #1338: SYNs reached DiPlay but no session followed. Name where they went and what DiPlay answered.
