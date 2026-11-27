@@ -2396,7 +2396,8 @@ class CarPlayController(
                     Phase.REENUMERATION, Phase.IPHONE -> {
                         val configuration = IphoneCarPlayConfiguration.find(result.device)
                         val carPlayMode = configuration?.let(IphoneCarPlayConfiguration::isCarPlayMode) == true
-                        val sessionAlreadyStarted = WiredSessionMemory.startedOn(result.device.deviceName)
+                        // FYT: the forced re-transition never re-enumerates there; reuse config 6 at once.
+                        val sessionAlreadyStarted = !wiredStartOnFyt && WiredSessionMemory.startedOn(result.device.deviceName)
                         val action = WiredConfigurationAction.choose(
                             found = configuration != null,
                             carPlayMode = carPlayMode,
