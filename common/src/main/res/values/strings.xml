@@ -1140,4 +1140,7 @@
     <string name="settings_report_upload_paired">Connected to APK Host</string>
     <string name="settings_report_upload_forget">Disconnect</string>
     <string name="settings_report_upload_send">Send report to APK Host</string>
+    <string name="settings_clear_diagnostic_log">Clear debug log</string>
+    <string name="settings_clear_diagnostic_log_confirm">This removes the saved session log and the last connection error. The next report starts fresh. Settings and crash history are kept.</string>
+    <string name="settings_clear_diagnostic_log_done">Debug log cleared</string>
 </resources>

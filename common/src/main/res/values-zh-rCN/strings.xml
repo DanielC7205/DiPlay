@@ -1091,4 +1091,7 @@
     <string name="settings_report_upload_paired">已连接 APK Host</string>
     <string name="settings_report_upload_forget">断开连接</string>
     <string name="settings_report_upload_send">发送报告到 APK Host</string>
+    <string name="settings_clear_diagnostic_log">清除调试日志</string>
+    <string name="settings_clear_diagnostic_log_confirm">删除已保存的会话日志和上次连接错误。下一份报告将从头开始。设置和崩溃记录会保留。</string>
+    <string name="settings_clear_diagnostic_log_done">已清除调试日志</string>
 </resources>

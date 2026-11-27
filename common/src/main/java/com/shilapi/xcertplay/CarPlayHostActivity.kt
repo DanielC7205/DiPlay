@@ -695,6 +695,13 @@ open class CarPlayHostActivity : ComponentActivity() {
         if (controller != null) restartCarPlay("returning to wireless") else requestStartupPrerequisites()
     }
 
+    private val diagnosticLogClearReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action != DiagnosticLogClear.ACTION) return
+            runOnUiThread { applyDiagnosticLogClearFromSettings() }
+        }
+    }
+
     private val bluetoothOnReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR) != BluetoothAdapter.STATE_ON) return
@@ -940,6 +947,12 @@ open class CarPlayHostActivity : ComponentActivity() {
             registerReceiver(usbDetachReceiver, usbDetach, Context.RECEIVER_NOT_EXPORTED)
         } else {
             registerReceiver(usbDetachReceiver, usbDetach)
+        }
+        val clearLog = IntentFilter(DiagnosticLogClear.ACTION)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(diagnosticLogClearReceiver, clearLog, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(diagnosticLogClearReceiver, clearLog)
         }
         NavigationWidgetUpdater.attach(applicationContext)
         CarPlayCallKeys.install(applicationContext)
@@ -2072,6 +2085,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         CarPlayScreen.destroyed(this)
         runCatching { unregisterReceiver(bluetoothOnReceiver) }
         runCatching { unregisterReceiver(usbDetachReceiver) }
+        runCatching { unregisterReceiver(diagnosticLogClearReceiver) }
         com.shilapi.xcertplay.fyt.FytCarPlayPresence.set(this, false)
         mainHandler.removeCallbacks(usbUnplugged)
         mainHandler.removeCallbacks(hideTemporarySystemBars)
@@ -7104,6 +7118,17 @@ open class CarPlayHostActivity : ComponentActivity() {
 
     private fun formattedLogLine(message: String, nowMillis: Long): String =
         "${SimpleDateFormat("HH:mm:ss.SSS", Locale.US).format(Date(nowMillis))}  $message"
+
+    private fun applyDiagnosticLogClearFromSettings() {
+        logLines.clear()
+        statusView?.text = ""
+        sessionLog?.close()
+        sessionLog = null
+        phoneAudioDiagnostics = null
+        com.shilapi.xcertplay.telecom.PhoneAudioRoute.diagnostics = null
+        initializeSessionLog()
+        appendLog("Diagnostic log cleared from settings")
+    }
 
     private fun initializeSessionLog() {
         val logFile = File(File(filesDir, "logs"), "diplay.log")

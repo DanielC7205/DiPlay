@@ -1127,4 +1127,7 @@
     <string name="settings_report_upload_paired">APK Host에 연결됨</string>
     <string name="settings_report_upload_forget">연결 해제</string>
     <string name="settings_report_upload_send">APK Host로 리포트 보내기</string>
+    <string name="settings_clear_diagnostic_log">디버그 로그 지우기</string>
+    <string name="settings_clear_diagnostic_log_confirm">저장된 세션 로그와 마지막 연결 오류를 제거합니다. 다음 리포트는 새로 시작합니다. 설정과 충돌 기록은 유지됩니다.</string>
+    <string name="settings_clear_diagnostic_log_done">디버그 로그를 지웠습니다</string>
 </resources>

@@ -1139,4 +1139,7 @@
     <string name="settings_report_upload_paired">APK Host に接続済み</string>
     <string name="settings_report_upload_forget">接続を解除</string>
     <string name="settings_report_upload_send">APK Host にレポートを送信</string>
+    <string name="settings_clear_diagnostic_log">デバッグログを消去</string>
+    <string name="settings_clear_diagnostic_log_confirm">保存されたセッションログと直近の接続エラーを削除します。次のレポートは新規から始まります。設定とクラッシュ履歴は残ります。</string>
+    <string name="settings_clear_diagnostic_log_done">デバッグログを消去しました</string>
 </resources>

@@ -1043,4 +1043,7 @@
     <string name="settings_report_upload_paired">Підключено до APK Host</string>
     <string name="settings_report_upload_forget">Відключити</string>
     <string name="settings_report_upload_send">Надіслати звіт до APK Host</string>
+    <string name="settings_clear_diagnostic_log">Очистити журнал налагодження</string>
+    <string name="settings_clear_diagnostic_log_confirm">Видаляє збережений журнал сесії й останню помилку з’єднання. Наступний звіт почнеться з чистого аркуша. Налаштування та історію збоїв зберігає.</string>
+    <string name="settings_clear_diagnostic_log_done">Журнал налагодження очищено</string>
 </resources>

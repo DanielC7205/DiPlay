@@ -1119,4 +1119,7 @@
     <string name="settings_report_upload_paired">APK Host’a bağlı</string>
     <string name="settings_report_upload_forget">Bağlantıyı kes</string>
     <string name="settings_report_upload_send">Raporu APK Host’a gönder</string>
+    <string name="settings_clear_diagnostic_log">Hata ayıklama günlüğünü temizle</string>
+    <string name="settings_clear_diagnostic_log_confirm">Kayıtlı oturum günlüğünü ve son bağlantı hatasını kaldırır. Sonraki rapor temiz başlar. Ayarlar ve çökme geçmişi kalır.</string>
+    <string name="settings_clear_diagnostic_log_done">Hata ayıklama günlüğü temizlendi</string>
 </resources>

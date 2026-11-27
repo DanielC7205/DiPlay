@@ -1134,4 +1134,7 @@
     <string name="settings_report_upload_paired">Đã kết nối APK Host</string>
     <string name="settings_report_upload_forget">Ngắt kết nối</string>
     <string name="settings_report_upload_send">Gửi báo cáo tới APK Host</string>
+    <string name="settings_clear_diagnostic_log">Xóa nhật ký gỡ lỗi</string>
+    <string name="settings_clear_diagnostic_log_confirm">Xóa nhật ký phiên đã lưu và lỗi kết nối gần nhất. Báo cáo tiếp theo bắt đầu mới. Giữ nguyên cài đặt và lịch sử sự cố.</string>
+    <string name="settings_clear_diagnostic_log_done">Đã xóa nhật ký gỡ lỗi</string>
 </resources>

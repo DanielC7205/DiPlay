@@ -1080,4 +1080,7 @@
     <string name="settings_report_upload_paired">متصل بـ APK Host</string>
     <string name="settings_report_upload_forget">قطع الاتصال</string>
     <string name="settings_report_upload_send">إرسال التقرير إلى APK Host</string>
+    <string name="settings_clear_diagnostic_log">مسح سجل التصحيح</string>
+    <string name="settings_clear_diagnostic_log_confirm">يزيل سجل الجلسة المحفوظ وآخر خطأ اتصال. يبدأ التقرير التالي من جديد. تبقى الإعدادات وسجل التعطل.</string>
+    <string name="settings_clear_diagnostic_log_done">تم مسح سجل التصحيح</string>
 </resources>

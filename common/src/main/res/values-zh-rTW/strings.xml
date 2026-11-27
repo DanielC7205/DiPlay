@@ -1097,4 +1097,7 @@
     <string name="settings_report_upload_paired">已連線 APK Host</string>
     <string name="settings_report_upload_forget">中斷連線</string>
     <string name="settings_report_upload_send">傳送報告到 APK Host</string>
+    <string name="settings_clear_diagnostic_log">清除除錯記錄</string>
+    <string name="settings_clear_diagnostic_log_confirm">刪除已儲存的階段記錄與上次連線錯誤。下一份報告將重新開始。設定與當機記錄會保留。</string>
+    <string name="settings_clear_diagnostic_log_done">已清除除錯記錄</string>
 </resources>

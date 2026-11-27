@@ -1031,4 +1031,7 @@
     <string name="settings_report_upload_paired">Подключено к APK Host</string>
     <string name="settings_report_upload_forget">Отключить</string>
     <string name="settings_report_upload_send">Отправить отчёт в APK Host</string>
+    <string name="settings_clear_diagnostic_log">Очистить журнал отладки</string>
+    <string name="settings_clear_diagnostic_log_confirm">Удаляет сохранённый журнал сессии и последнюю ошибку подключения. Следующий отчёт начнётся с чистого листа. Настройки и история сбоев сохраняются.</string>
+    <string name="settings_clear_diagnostic_log_done">Журнал отладки очищен</string>
 </resources>

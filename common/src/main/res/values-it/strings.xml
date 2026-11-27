@@ -1121,4 +1121,7 @@
     <string name="settings_report_upload_paired">Connesso ad APK Host</string>
     <string name="settings_report_upload_forget">Disconnetti</string>
     <string name="settings_report_upload_send">Invia report ad APK Host</string>
+    <string name="settings_clear_diagnostic_log">Cancella registro di debug</string>
+    <string name="settings_clear_diagnostic_log_confirm">Rimuove il registro di sessione salvato e l’ultimo errore di connessione. Il prossimo report riparte pulito. Impostazioni e storico crash restano.</string>
+    <string name="settings_clear_diagnostic_log_done">Registro di debug cancellato</string>
 </resources>

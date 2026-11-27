@@ -1785,6 +1785,17 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 saveReportToDownloads()
             }.apply { isEnabled = !exportInProgress }
             card.addView(exportButton, settingsButtonLayout())
+            card.addView(button(getString(R.string.settings_clear_diagnostic_log), false) {
+                appDialogBuilder()
+                    .setTitle(R.string.settings_clear_diagnostic_log)
+                    .setMessage(R.string.settings_clear_diagnostic_log_confirm)
+                    .setPositiveButton(R.string.settings_clear_diagnostic_log) { _, _ ->
+                        DiagnosticLogClear.clear(applicationContext)
+                        toast(getString(R.string.settings_clear_diagnostic_log_done))
+                    }
+                    .setNegativeButton(getString(R.string.cancel), null)
+                    .show()
+            }, settingsButtonLayout())
             card.addView(button(getString(R.string.choose_save_location), false) { chooseReportDestination() }, settingsButtonLayout())
             card.addView(button(getString(R.string.settings_report_on_phone), false) { openBackup(SettingsCategory.DIAGNOSTICS) }, settingsButtonLayout())
             com.shilapi.xcertplay.backup.ReportUpload.addControls(this, { text, action ->

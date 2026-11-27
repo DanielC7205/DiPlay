@@ -1128,4 +1128,7 @@
     <string name="settings_report_upload_paired">Connecté à APK Host</string>
     <string name="settings_report_upload_forget">Déconnecter</string>
     <string name="settings_report_upload_send">Envoyer le rapport à APK Host</string>
+    <string name="settings_clear_diagnostic_log">Effacer le journal de débogage</string>
+    <string name="settings_clear_diagnostic_log_confirm">Supprime le journal de session enregistré et la dernière erreur de connexion. Le prochain rapport repart à zéro. Les réglages et l’historique des plantages sont conservés.</string>
+    <string name="settings_clear_diagnostic_log_done">Journal de débogage effacé</string>
 </resources>

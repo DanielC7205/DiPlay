@@ -1031,4 +1031,7 @@
     <string name="settings_report_upload_paired">Conectado a APK Host</string>
     <string name="settings_report_upload_forget">Desconectar</string>
     <string name="settings_report_upload_send">Enviar informe a APK Host</string>
+    <string name="settings_clear_diagnostic_log">Borrar registro de depuración</string>
+    <string name="settings_clear_diagnostic_log_confirm">Elimina el registro de sesión guardado y el último error de conexión. El próximo informe empieza limpio. Se conservan ajustes e historial de fallos.</string>
+    <string name="settings_clear_diagnostic_log_done">Registro de depuración borrado</string>
 </resources>
