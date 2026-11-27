@@ -1116,4 +1116,15 @@
     <string name="settings_fyt_wheel_navigation_description">FYT 헤드 유닛: 스티어링 휠의 재생/일시정지를 빠르게 두 번 누르면 휠 버튼으로 CarPlay를 탐색합니다. 다음/이전은 선택 이동, 재생/일시정지는 선택, 두 번 누르면 뒤로 갑니다. 8초 동안 입력이 없으면 꺼집니다. FYT 스티어링 휠 앱에서 버튼을 재생/일시정지로 지정하세요.</string>
     <string name="settings_fyt_wheel_navigation_on">스티어링 휠 탐색 켜짐</string>
     <string name="settings_fyt_wheel_navigation_off">스티어링 휠 탐색 꺼짐</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">연결 안 됨</string>
+    <string name="settings_report_upload_url_hint">APK Host 주소 (https://…)</string>
+    <string name="settings_report_upload_connect">연결</string>
+    <string name="settings_report_upload_code">APK Host 관리 화면에서 Quick connect를 열고 코드 %1$s를 입력하세요. 기다리는 중…</string>
+    <string name="settings_report_upload_sending">보내는 중…</string>
+    <string name="settings_report_upload_sent">리포트를 보냈습니다. 휴대폰에서 이 링크를 여세요(14일 보관):</string>
+    <string name="settings_report_upload_failed">보낼 수 없음: %1$s</string>
+    <string name="settings_report_upload_paired">APK Host에 연결됨</string>
+    <string name="settings_report_upload_forget">연결 해제</string>
+    <string name="settings_report_upload_send">APK Host로 리포트 보내기</string>
 </resources>

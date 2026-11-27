@@ -1032,4 +1032,15 @@
     <string name="settings_fyt_wheel_navigation_description">Головні пристрої FYT: двічі швидко натисніть відтворення/паузу на кермі, щоб переміщатися CarPlay кнопками керма. «Далі» й «назад» рухають виділення, відтворення/пауза вибирає, подвійне натискання повертає назад. Вимикається через 8 секунд без натискань. Призначте кнопку на відтворення/паузу в застосунку керма FYT.</string>
     <string name="settings_fyt_wheel_navigation_on">Навігацію кнопками керма увімкнено</string>
     <string name="settings_fyt_wheel_navigation_off">Навігацію кнопками керма вимкнено</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">Не підключено</string>
+    <string name="settings_report_upload_url_hint">Адреса APK Host (https://…)</string>
+    <string name="settings_report_upload_connect">Підключити</string>
+    <string name="settings_report_upload_code">Відкрийте адмінку APK Host, виберіть Quick connect і введіть код %1$s. Очікування…</string>
+    <string name="settings_report_upload_sending">Надсилання…</string>
+    <string name="settings_report_upload_sent">Звіт надіслано. Відкрийте це посилання на телефоні (зберігається 14 днів):</string>
+    <string name="settings_report_upload_failed">Не вдалося надіслати: %1$s</string>
+    <string name="settings_report_upload_paired">Підключено до APK Host</string>
+    <string name="settings_report_upload_forget">Відключити</string>
+    <string name="settings_report_upload_send">Надіслати звіт до APK Host</string>
 </resources>

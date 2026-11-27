@@ -1069,4 +1069,15 @@
     <string name="settings_fyt_wheel_navigation_description">لوحدات FYT: اضغط تشغيل/إيقاف مؤقت مرتين بسرعة على المقود للتنقل في CarPlay بأزرار المقود. التالي والسابق ينقلان التحديد، وتشغيل/إيقاف مؤقت يختار، والضغط المزدوج يعود. يتوقف بعد 8 ثوانٍ دون ضغط. خصّص زرًا للتشغيل/الإيقاف المؤقت في تطبيق مقود FYT.</string>
     <string name="settings_fyt_wheel_navigation_on">التنقل بالمقود مفعّل</string>
     <string name="settings_fyt_wheel_navigation_off">التنقل بالمقود متوقف</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">غير متصل</string>
+    <string name="settings_report_upload_url_hint">عنوان APK Host (https://…)</string>
+    <string name="settings_report_upload_connect">اتصال</string>
+    <string name="settings_report_upload_code">افتح إدارة APK Host واختر Quick connect وأدخل الرمز %1$s. جارٍ الانتظار…</string>
+    <string name="settings_report_upload_sending">جارٍ الإرسال…</string>
+    <string name="settings_report_upload_sent">تم إرسال التقرير. افتح هذا الرابط على هاتفك (يُحفظ 14 يومًا):</string>
+    <string name="settings_report_upload_failed">تعذّر الإرسال: %1$s</string>
+    <string name="settings_report_upload_paired">متصل بـ APK Host</string>
+    <string name="settings_report_upload_forget">قطع الاتصال</string>
+    <string name="settings_report_upload_send">إرسال التقرير إلى APK Host</string>
 </resources>

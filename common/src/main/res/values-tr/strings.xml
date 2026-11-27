@@ -1108,4 +1108,15 @@
     <string name="settings_fyt_wheel_navigation_description">FYT ana üniteleri: direksiyon tuşlarıyla CarPlay’de gezinmek için oynat/duraklat tuşuna hızlıca iki kez basın. Sonraki ve önceki seçimi taşır, oynat/duraklat seçer, çift basış geri gider. 8 saniye tuşa basılmazsa kapanır. FYT direksiyon uygulamasında bir tuşu oynat/duraklat olarak atayın.</string>
     <string name="settings_fyt_wheel_navigation_on">Direksiyonla gezinme açık</string>
     <string name="settings_fyt_wheel_navigation_off">Direksiyonla gezinme kapalı</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">Bağlı değil</string>
+    <string name="settings_report_upload_url_hint">APK Host adresi (https://…)</string>
+    <string name="settings_report_upload_connect">Bağlan</string>
+    <string name="settings_report_upload_code">APK Host yönetimini açın, Quick connect’i seçin ve %1$s kodunu girin. Bekleniyor…</string>
+    <string name="settings_report_upload_sending">Gönderiliyor…</string>
+    <string name="settings_report_upload_sent">Rapor gönderildi. Bu bağlantıyı telefonunuzda açın (14 gün saklanır):</string>
+    <string name="settings_report_upload_failed">Gönderilemedi: %1$s</string>
+    <string name="settings_report_upload_paired">APK Host’a bağlı</string>
+    <string name="settings_report_upload_forget">Bağlantıyı kes</string>
+    <string name="settings_report_upload_send">Raporu APK Host’a gönder</string>
 </resources>

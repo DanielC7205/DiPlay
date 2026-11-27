@@ -1787,6 +1787,19 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             card.addView(exportButton, settingsButtonLayout())
             card.addView(button(getString(R.string.choose_save_location), false) { chooseReportDestination() }, settingsButtonLayout())
             card.addView(button(getString(R.string.settings_report_on_phone), false) { openBackup(SettingsCategory.DIAGNOSTICS) }, settingsButtonLayout())
+            com.shilapi.xcertplay.backup.ReportUpload.addControls(this, { text, action ->
+                button(text, false) { action() }.also { card.addView(it, settingsButtonLayout()) }
+            }, {
+                listOf(
+                    com.shilapi.xcertplay.backup.ReportUpload.Report("diplay-report.txt") {
+                        diagnosticReportText(applicationContext).toByteArray(Charsets.UTF_8)
+                    },
+                    com.shilapi.xcertplay.backup.ReportUpload.Report("diplay-logcat.txt") { DeviceLogcat.dump(applicationContext) },
+                    com.shilapi.xcertplay.backup.ReportUpload.Report("diplay-settings.json") {
+                        SettingsBackupCodec.export(this, version())
+                    },
+                )
+            }) { render() }
             if (DeviceLogcat.fullAccess(this)) {
                 card.addView(label(getString(R.string.settings_full_device_log_active), 14, MUTED))
             } else {

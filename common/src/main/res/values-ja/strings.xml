@@ -1128,4 +1128,15 @@
     <string name="settings_fyt_wheel_navigation_description">FYTヘッドユニット：ハンドルの再生/一時停止を素早く2回押すと、ハンドルのキーでCarPlayを操作できます。次へ・前へで選択を移動、再生/一時停止で決定、2回押しで戻ります。8秒間キー操作がないとオフになります。FYTのステアリング学習アプリでボタンを再生/一時停止に割り当ててください。</string>
     <string name="settings_fyt_wheel_navigation_on">ハンドル操作ナビゲーション オン</string>
     <string name="settings_fyt_wheel_navigation_off">ハンドル操作ナビゲーション オフ</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">未接続</string>
+    <string name="settings_report_upload_url_hint">APK Host のアドレス (https://…)</string>
+    <string name="settings_report_upload_connect">接続</string>
+    <string name="settings_report_upload_code">APK Host の管理画面で Quick connect を開き、コード %1$s を入力してください。待機中…</string>
+    <string name="settings_report_upload_sending">送信中…</string>
+    <string name="settings_report_upload_sent">レポートを送信しました。このリンクをスマートフォンで開いてください（14日間保存）：</string>
+    <string name="settings_report_upload_failed">送信できませんでした：%1$s</string>
+    <string name="settings_report_upload_paired">APK Host に接続済み</string>
+    <string name="settings_report_upload_forget">接続を解除</string>
+    <string name="settings_report_upload_send">APK Host にレポートを送信</string>
 </resources>

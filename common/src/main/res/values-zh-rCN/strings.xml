@@ -1080,4 +1080,15 @@
     <string name="settings_fyt_wheel_navigation_description">FYT 车机：在方向盘上快速按两次播放/暂停，即可用方向盘按键操作 CarPlay。下一首/上一首移动选择，播放/暂停确认，连按两次返回。8 秒无按键后自动关闭。请在 FYT 方向盘学习应用中将一个按键设为播放/暂停。</string>
     <string name="settings_fyt_wheel_navigation_on">方向盘导航已开启</string>
     <string name="settings_fyt_wheel_navigation_off">方向盘导航已关闭</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">未连接</string>
+    <string name="settings_report_upload_url_hint">APK Host 地址 (https://…)</string>
+    <string name="settings_report_upload_connect">连接</string>
+    <string name="settings_report_upload_code">打开 APK Host 管理页面，选择 Quick connect 并输入代码 %1$s。等待中…</string>
+    <string name="settings_report_upload_sending">正在发送…</string>
+    <string name="settings_report_upload_sent">报告已发送。请在手机上打开此链接（保留 14 天）：</string>
+    <string name="settings_report_upload_failed">无法发送：%1$s</string>
+    <string name="settings_report_upload_paired">已连接 APK Host</string>
+    <string name="settings_report_upload_forget">断开连接</string>
+    <string name="settings_report_upload_send">发送报告到 APK Host</string>
 </resources>

@@ -1129,4 +1129,15 @@
     <string name="settings_fyt_wheel_navigation_description">FYT head units: press play/pause twice quickly on the steering wheel to move through CarPlay with the wheel keys. Next and previous move the selection, play/pause selects, a double press goes back. It turns off after 8 seconds without a key. Assign a wheel button to play/pause in the FYT steering-wheel app.</string>
     <string name="settings_fyt_wheel_navigation_on">Wheel navigation on</string>
     <string name="settings_fyt_wheel_navigation_off">Wheel navigation off</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">Not connected</string>
+    <string name="settings_report_upload_url_hint">APK Host address (https://…)</string>
+    <string name="settings_report_upload_connect">Connect</string>
+    <string name="settings_report_upload_code">Open APK Host admin, choose Quick connect and enter code %1$s. Waiting…</string>
+    <string name="settings_report_upload_sending">Sending…</string>
+    <string name="settings_report_upload_sent">Report sent. Open this link on your phone (kept for 14 days):</string>
+    <string name="settings_report_upload_failed">Could not send: %1$s</string>
+    <string name="settings_report_upload_paired">Connected to APK Host</string>
+    <string name="settings_report_upload_forget">Disconnect</string>
+    <string name="settings_report_upload_send">Send report to APK Host</string>
 </resources>

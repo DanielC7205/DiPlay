@@ -1020,4 +1020,15 @@
     <string name="settings_fyt_wheel_navigation_description">Unidades FYT: pulsa reproducir/pausa dos veces rápido en el volante para moverte por CarPlay con sus botones. Siguiente y anterior mueven la selección, reproducir/pausa selecciona y una doble pulsación vuelve atrás. Se apaga tras 8 segundos sin pulsar. Asigna un botón a reproducir/pausa en la app de volante de FYT.</string>
     <string name="settings_fyt_wheel_navigation_on">Navegación con el volante activada</string>
     <string name="settings_fyt_wheel_navigation_off">Navegación con el volante desactivada</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">Sin conectar</string>
+    <string name="settings_report_upload_url_hint">Dirección de APK Host (https://…)</string>
+    <string name="settings_report_upload_connect">Conectar</string>
+    <string name="settings_report_upload_code">Abre la administración de APK Host, elige Quick connect e introduce el código %1$s. Esperando…</string>
+    <string name="settings_report_upload_sending">Enviando…</string>
+    <string name="settings_report_upload_sent">Informe enviado. Abre este enlace en tu teléfono (se guarda 14 días):</string>
+    <string name="settings_report_upload_failed">No se pudo enviar: %1$s</string>
+    <string name="settings_report_upload_paired">Conectado a APK Host</string>
+    <string name="settings_report_upload_forget">Desconectar</string>
+    <string name="settings_report_upload_send">Enviar informe a APK Host</string>
 </resources>

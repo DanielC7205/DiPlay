@@ -1123,4 +1123,15 @@
     <string name="settings_fyt_wheel_navigation_description">Đầu FYT: nhấn phát/tạm dừng hai lần nhanh trên vô lăng để di chuyển trong CarPlay bằng phím vô lăng. Tiếp và trước di chuyển lựa chọn, phát/tạm dừng để chọn, nhấn đúp để quay lại. Tự tắt sau 8 giây không bấm. Gán một phím thành phát/tạm dừng trong ứng dụng vô lăng FYT.</string>
     <string name="settings_fyt_wheel_navigation_on">Đã bật điều hướng bằng vô lăng</string>
     <string name="settings_fyt_wheel_navigation_off">Đã tắt điều hướng bằng vô lăng</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">Chưa kết nối</string>
+    <string name="settings_report_upload_url_hint">Địa chỉ APK Host (https://…)</string>
+    <string name="settings_report_upload_connect">Kết nối</string>
+    <string name="settings_report_upload_code">Mở trang quản trị APK Host, chọn Quick connect và nhập mã %1$s. Đang chờ…</string>
+    <string name="settings_report_upload_sending">Đang gửi…</string>
+    <string name="settings_report_upload_sent">Đã gửi báo cáo. Mở liên kết này trên điện thoại (lưu 14 ngày):</string>
+    <string name="settings_report_upload_failed">Không gửi được: %1$s</string>
+    <string name="settings_report_upload_paired">Đã kết nối APK Host</string>
+    <string name="settings_report_upload_forget">Ngắt kết nối</string>
+    <string name="settings_report_upload_send">Gửi báo cáo tới APK Host</string>
 </resources>

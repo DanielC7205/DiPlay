@@ -1117,4 +1117,15 @@
     <string name="settings_fyt_wheel_navigation_description">Autoradios FYT : appuyez deux fois vite sur lecture/pause au volant pour parcourir CarPlay avec les touches du volant. Suivant et précédent déplacent la sélection, lecture/pause valide, un double appui revient en arrière. Elle s’arrête après 8 secondes sans touche. Attribuez une touche à lecture/pause dans l’app volant FYT.</string>
     <string name="settings_fyt_wheel_navigation_on">Navigation au volant activée</string>
     <string name="settings_fyt_wheel_navigation_off">Navigation au volant désactivée</string>
+    <string name="settings_report_upload_server">APK Host</string>
+    <string name="settings_report_upload_not_connected">Non connecté</string>
+    <string name="settings_report_upload_url_hint">Adresse d’APK Host (https://…)</string>
+    <string name="settings_report_upload_connect">Connecter</string>
+    <string name="settings_report_upload_code">Ouvrez l’administration d’APK Host, choisissez Quick connect et saisissez le code %1$s. En attente…</string>
+    <string name="settings_report_upload_sending">Envoi…</string>
+    <string name="settings_report_upload_sent">Rapport envoyé. Ouvrez ce lien sur votre téléphone (conservé 14 jours) :</string>
+    <string name="settings_report_upload_failed">Envoi impossible : %1$s</string>
+    <string name="settings_report_upload_paired">Connecté à APK Host</string>
+    <string name="settings_report_upload_forget">Déconnecter</string>
+    <string name="settings_report_upload_send">Envoyer le rapport à APK Host</string>
 </resources>
