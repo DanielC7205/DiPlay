@@ -44,6 +44,7 @@ internal object FytWheelKeys {
     private const val MODULE_MAIN = 0
 
     const val U_DIRECTION_KEY = 60
+    const val U_LAMPLET = 4
     // Main-module updates stock CarLink follows; logged only, to name the codes the wheel produces.
     private val LOGGED_CODES = intArrayOf(0, 1, 4, 43, 50, 133, 138, 166, 167, 168, 186, 197)
 
@@ -181,10 +182,17 @@ internal object FytWheelKeys {
         }
     }
 
+    /** Headlights on (night) or off, from main-module update [U_LAMPLET], as stock CarLink themes CarPlay. */
+    @Volatile var onHeadlights: ((Boolean) -> Unit)? = null
+
     private fun onUpdate(code: Int, ints: IntArray?, strs: Array<String>?) {
         val first = synchronized(this) { primed.add(code) }
         note("fyt wheel: ms update code=$code ints=${ints?.contentToString()} strs=${strs?.contentToString()}" +
             if (first) " (current value)" else "")
+        if (code == U_LAMPLET) {
+            ints?.firstOrNull()?.let { lamp -> onHeadlights?.invoke(lamp != 0) }
+            return
+        }
         if (first || code != U_DIRECTION_KEY) return
         val key = ints?.firstOrNull() ?: return
         val active = controller?.invoke() ?: return

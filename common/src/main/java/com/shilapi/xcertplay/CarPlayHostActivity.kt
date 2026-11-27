@@ -945,6 +945,9 @@ open class CarPlayHostActivity : ComponentActivity() {
         CarPlayCallKeys.install(applicationContext)
         CenterMapOverlay.requestShow = ::showCenterMap
         MapMirrors.sink = mirrorSink
+        com.shilapi.xcertplay.fyt.FytWheelKeys.onHeadlights = { night ->
+            runOnUiThread { if (!isDestroyed) nightModeController.systemChanged(night) }
+        }
         com.shilapi.xcertplay.clusterweb.ClusterWebViewer.ensure(applicationContext)
         MapMirrors.onChanged = mirrorsChanged
         observeClusterPlayerSettings()

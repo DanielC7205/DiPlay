@@ -14,6 +14,8 @@ import java.util.concurrent.Executors
 object FytCarPlayPresence {
     private const val TAG = "DiPlay-FYT-Presence"
     const val PROPERTY = "sys.fyt.carplay"
+    // com.syu.ms shows its Bluetooth app full screen on a call event (Siri over FYT Bluetooth too) unless this is set.
+    const val BT_PIP_PROPERTY = "syu.bt.show.pip"
     private const val VOICE_PACKAGE = "com.syu.voice"
     private const val FORBID_VOICE_ACTION = "com.syu.voice.forbidvoice"
 
@@ -26,7 +28,8 @@ object FytCarPlayPresence {
         announced = active
         val app = context.applicationContext
         executor.execute {
-            val propertySet = PrivilegedShell.run(app, "setprop $PROPERTY ${if (active) 1 else 0}")
+            val flag = if (active) 1 else 0
+            val propertySet = PrivilegedShell.run(app, "setprop $PROPERTY $flag; setprop $BT_PIP_PROPERTY $flag")
             val voice = runCatching {
                 app.startService(Intent(FORBID_VOICE_ACTION).setPackage(VOICE_PACKAGE).putExtra("show", active))
             }
