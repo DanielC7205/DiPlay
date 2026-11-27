@@ -122,9 +122,15 @@ if [[ -z "$PKG" || -z "$VC" || -z "$VN" ]]; then
 fi
 
 echo "[apk-host] login $BASE_URL as $USERNAME"
-curl -fsS -c "$COOKIE_JAR" -X POST "$BASE_URL/api/admin/login" \
+LOGIN_JSON="$(U="$USERNAME" P="$PASSWORD" python3 -c 'import json, os; print(json.dumps({"username": os.environ["U"], "password": os.environ["P"]}))')"
+LOGIN_CODE="$(curl -sS -c "$COOKIE_JAR" -o "$RESP_FILE" -w "%{http_code}" -X POST "$BASE_URL/api/admin/login" \
   -H "Content-Type: application/json" \
-  -d "{\"username\":\"$USERNAME\",\"password\":\"$PASSWORD\"}" >/dev/null
+  -d "$LOGIN_JSON")"
+if [[ "$LOGIN_CODE" != "200" ]]; then
+  echo "[apk-host] login failed (HTTP $LOGIN_CODE): $(cat "$RESP_FILE")" >&2
+  echo "[apk-host] Check ADMIN_PASSWORD / APK_HOST_PASSWORD in tools/apk-host/.env matches the server." >&2
+  exit 1
+fi
 
 if [[ -z "$APP_ID" ]]; then
   echo "[apk-host] resolve app slug=$SLUG package=$PKG"
