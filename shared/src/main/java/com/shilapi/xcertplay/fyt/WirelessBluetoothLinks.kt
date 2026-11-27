@@ -15,7 +15,8 @@ object WirelessBluetoothLinks {
     fun active(context: Context): WirelessBluetoothLinkProvider? {
         if (!FytPlatform.isFytUis8581a() || !FytWirelessPrefsReader.bypassEnabled(context)) return null
         val provider = when (FytWirelessPrefsReader.backend(context)) {
-            FytWirelessPrefsReader.BACKEND_AIDL -> aidl
+            // The com.syu.ms backend is unfinished: fall back to Android Bluetooth, as stock CarLink does.
+            FytWirelessPrefsReader.BACKEND_AIDL -> return null
             else -> tcp
         }
         return provider.takeIf { it.isAvailable() }
