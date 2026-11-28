@@ -15,7 +15,15 @@ class TcpBridgeWirelessBluetoothProvider : WirelessBluetoothLinkProvider {
         appContext = context.applicationContext
     }
 
-    override fun isAvailable(): Boolean = appContext != null
+    /** Only when a bridge is listening; otherwise wireless falls back to Android Bluetooth, as stock CarLink does. */
+    override fun isAvailable(): Boolean {
+        val ctx = appContext ?: return false
+        return runCatching {
+            Socket().use {
+                it.connect(InetSocketAddress(FytWirelessPrefsReader.tcpHost(ctx), FytWirelessPrefsReader.tcpPort(ctx)), PROBE_TIMEOUT_MS)
+            }
+        }.isSuccess
+    }
 
     override fun localAddress(): String? {
         val ctx = appContext ?: return null
@@ -57,5 +65,6 @@ class TcpBridgeWirelessBluetoothProvider : WirelessBluetoothLinkProvider {
 
     private companion object {
         private const val CONNECT_TIMEOUT_MS = 8_000
+        private const val PROBE_TIMEOUT_MS = 300
     }
 }
