@@ -955,6 +955,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             registerReceiver(diagnosticLogClearReceiver, clearLog)
         }
         NavigationWidgetUpdater.attach(applicationContext)
+        com.shilapi.xcertplay.fyt.FytAccOff.install(applicationContext)
         CarPlayCallKeys.install(applicationContext)
         CenterMapOverlay.requestShow = ::showCenterMap
         MapMirrors.sink = mirrorSink

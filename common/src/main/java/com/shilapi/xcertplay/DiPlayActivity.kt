@@ -401,6 +401,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         com.shilapi.xcertplay.fyt.WirelessBluetoothLinks.warmUp(applicationContext)
         com.shilapi.xcertplay.clusterweb.ClusterWebViewer.ensure(applicationContext)
         com.shilapi.xcertplay.fyt.FytWirelessPrefs.applyPlatformDefaults(applicationContext)
+        com.shilapi.xcertplay.fyt.FytAccOff.install(applicationContext)
         if (com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesceEnabled(applicationContext)) {
             com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesce(applicationContext)
         }
@@ -6120,6 +6121,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         val phoneMac = DiPlayPreferences.phoneAddress(this)?.takeLast(8) ?: getString(R.string.paired_device)
         card.addView(button("${getString(R.string.choose_your_iphone)} · $phoneMac", false) { choosePhone() },
             settingsButtonLayout())
+        toggle(
+            card,
+            getString(R.string.settings_fyt_acc_off),
+            getString(R.string.settings_fyt_acc_off_description),
+            com.shilapi.xcertplay.fyt.FytAccOff.enabled(this),
+        ) { com.shilapi.xcertplay.fyt.FytAccOff.saveEnabled(this, it) }
         toggle(
             card,
             getString(R.string.settings_fyt_carlink_quiesce),

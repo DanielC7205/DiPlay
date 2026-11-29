@@ -33,6 +33,10 @@ The TCP bridge setting still overrides this. A relay on another host is a raw by
 
 Takes effect at the next wireless connection.
 
+## ACC off
+
+FYT broadcasts `com.fyt.boot.ACCOFF` or `com.glsx.boot.ACCOFF` when the car turns off. In **Settings → Connection → FYT head unit compatibility**, **Disconnect when the car turns off** closes the CarPlay session on that broadcast. A session left open through sleep often stays stuck after the head unit wakes. The listener is registered while DiPlay is running.
+
 ## Connection modes on UIS8581A
 
 | Mode | Typical FYT behavior |
