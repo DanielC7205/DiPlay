@@ -9,7 +9,7 @@ import com.shilapi.xcertplay.transport.Iap2WiredControlClient.StartAgain
  * opened, so here the second request goes out after [NUDGE_MILLIS] without a connection attempt.
  */
 object FytWiredStartNudge {
-    const val NUDGE_MILLIS = 20_000L
+    const val NUDGE_MILLIS = 5_000L
 
     fun decide(
         upstream: StartAgain,
