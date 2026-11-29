@@ -5,13 +5,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FytAccOffTest {
-    @Test fun bothFytSleepBroadcastsCount() {
-        assertTrue(FytAccOff.handles("com.fyt.boot.ACCOFF"))
-        assertTrue(FytAccOff.handles("com.glsx.boot.ACCOFF"))
-    }
-
-    @Test fun otherBroadcastsDoNot() {
-        assertFalse(FytAccOff.handles("com.fyt.boot.ACCON"))
-        assertFalse(FytAccOff.handles(null))
+    @Test fun theReceiverNamesAreTheFytPair() {
+        assertTrue(FytWakeCooldown.isOff(FytWakeCooldown.ACTION_FYT_OFF))
+        assertTrue(FytWakeCooldown.isOff(FytWakeCooldown.ACTION_GLSX_OFF))
+        assertTrue(FytWakeCooldown.isOn(FytWakeCooldown.ACTION_FYT_ON))
+        assertTrue(FytWakeCooldown.isOn(FytWakeCooldown.ACTION_GLSX_ON))
+        assertFalse(FytWakeCooldown.isOff(FytWakeCooldown.ACTION_FYT_ON))
     }
 }

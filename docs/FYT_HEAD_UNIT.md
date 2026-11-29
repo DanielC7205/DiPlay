@@ -35,7 +35,7 @@ Takes effect at the next wireless connection.
 
 ## ACC off
 
-FYT broadcasts `com.fyt.boot.ACCOFF` or `com.glsx.boot.ACCOFF` when the car turns off. In **Settings → Connection → FYT head unit compatibility**, **Disconnect when the car turns off** closes the CarPlay session on that broadcast. A session left open through sleep often stays stuck after the head unit wakes. The listener is registered while DiPlay is running.
+FYT sends `com.glsx.boot.ACCOFF` then `com.fyt.boot.ACCOFF` on sleep, and the same pair with `ACCON` on wake. **Disconnect when the car turns off** is on by default. The listener stays registered on the application context, so a short stop still hears the wake. The first off closes CarPlay; the copy does not tear down again. Each on replaces the wake time, and the next connection waits **Wake cooldown** (default 3500 ms) from that time.
 
 ## Connection modes on UIS8581A
 

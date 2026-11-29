@@ -331,6 +331,7 @@ class CarPlayController(
     @Volatile private var firstTcpWatchdog: FirstTcpWatchdog? = null
     @Volatile private var wiredStartWatchdog: WiredStartWatchdog? = null
     private val wiredStartOnFyt by lazy { com.shilapi.xcertplay.fyt.FytPlatform.isFytUis8581a() }
+    private var fytWakeStart: Runnable? = null
     private val wiredStartTimeoutMillis: Long
         get() = if (wiredStartOnFyt) WiredStartWatchdog.FYT_TIMEOUT_MILLIS else WiredStartWatchdog.TIMEOUT_MILLIS
     private val wiredStartHeldTimeoutMillis: Long
@@ -576,6 +577,16 @@ class CarPlayController(
     fun start() {
         synchronized(this) {
             if (closed) return
+        }
+        fytWakeStart?.let { mainHandler.removeCallbacks(it) }
+        fytWakeStart = null
+        val wakeWait = com.shilapi.xcertplay.fyt.FytWakeCooldown.remainingMillis(appContext)
+        if (wakeWait > 0) {
+            debugLog("FYT wake cooldown ${wakeWait}ms")
+            val retry = Runnable { start() }
+            fytWakeStart = retry
+            mainHandler.postDelayed(retry, wakeWait)
+            return
         }
         connectionDiagnostic("start transport=${config.transport}")
         if (!hasRequiredUsbService()) return
@@ -837,6 +848,8 @@ class CarPlayController(
             }
         }
 
+        fytWakeStart?.let { mainHandler.removeCallbacks(it) }
+        fytWakeStart = null
         closeSetupStep("TCP watchdog") { firstTcpWatchdog?.terminate() }
         closeSetupStep("wired startup watchdog") { wiredStartWatchdog?.terminate() }
         closeSetupStep("setup keep-alive") { cancelSetupKeepAlive() }

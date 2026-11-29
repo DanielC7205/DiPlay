@@ -1064,6 +1064,8 @@
     <string name="settings_fyt_choose_iphone_manual_description">Android may list no paired iPhones on FYT firmware. Enter the iPhone Bluetooth address from Settings → Bluetooth → (i) on the phone.</string>
     <string name="settings_fyt_acc_off">车辆熄火时断开连接</string>
     <string name="settings_fyt_acc_off_description">车机发出 com.fyt.boot.ACCOFF 或 com.glsx.boot.ACCOFF 时关闭 CarPlay。休眠期间未断开的会话在唤醒后可能一直卡住。</string>
+    <string name="settings_fyt_wake_cooldown">唤醒后等待</string>
+    <string name="settings_fyt_wake_cooldown_description">车机唤醒后，DiPlay 会等待这段时间再启动 CarPlay，让屏幕和 Wi-Fi 先恢复。</string>
     <string name="settings_fyt_carlink_quiesce">Pause CarLink while DiPlay runs</string>
     <string name="settings_fyt_carlink_quiesce_description">Force-stops and disables com.syu.carlink (including mod builds with the same package name) before connecting so CarPlay USB and wireless are not contested. Requires Magisk root or approved local ADB. Turn off to run pm enable and restore CarLink.</string>
     <string name="settings_fyt_carlink_quiesce_failed">Could not pause CarLink (need root or local ADB on port 5555).</string>

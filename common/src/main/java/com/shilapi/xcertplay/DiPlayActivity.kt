@@ -6127,6 +6127,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             getString(R.string.settings_fyt_acc_off_description),
             com.shilapi.xcertplay.fyt.FytAccOff.enabled(this),
         ) { com.shilapi.xcertplay.fyt.FytAccOff.saveEnabled(this, it) }
+        val wakeCooldown = com.shilapi.xcertplay.fyt.FytWakeCooldown.cooldownMillis(this)
+        card.addView(button("${getString(R.string.settings_fyt_wake_cooldown)} · ${wakeCooldown} ms", false) {
+            fytEditWakeCooldown()
+        }, settingsButtonLayout())
         toggle(
             card,
             getString(R.string.settings_fyt_carlink_quiesce),
@@ -6149,6 +6153,22 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             ) { fytEditCarLinkExtras() },
             settingsButtonLayout(),
         )
+    }
+
+    private fun fytEditWakeCooldown() {
+        val field = EditText(this).apply {
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER
+            setText(com.shilapi.xcertplay.fyt.FytWakeCooldown.cooldownMillis(this@DiPlayActivity).toString())
+        }
+        appDialogBuilder().setTitle(getString(R.string.settings_fyt_wake_cooldown))
+            .setMessage(getString(R.string.settings_fyt_wake_cooldown_description))
+            .setView(field)
+            .setPositiveButton(getString(R.string.save)) { _, _ ->
+                val millis = field.text?.toString()?.toLongOrNull() ?: return@setPositiveButton
+                com.shilapi.xcertplay.fyt.FytWakeCooldown.saveCooldownMillis(this, millis)
+                render()
+            }
+            .setNegativeButton(getString(R.string.cancel), null).show()
     }
 
     private fun fytEditCarLinkExtras() {
