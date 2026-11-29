@@ -1580,6 +1580,7 @@ class CarPlayController(
             val device = selectWirelessBluetoothDevice(adapter)
             wirelessIphoneAddress = device.address
             val fytLink = WirelessBluetoothLinks.active(appContext)
+            if (wiredStartOnFyt) debugLog("wireless FYT root helper ${com.shilapi.xcertplay.fyt.FytRootBluetoothBridgeLauncher.status}")
             val hostBluetoothMac = fytLink?.localAddress()?.takeIf { it.isNotBlank() }
                 ?: accessoryBluetoothMac(adapter)
             debugLog(

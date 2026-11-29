@@ -21,12 +21,15 @@ MFi credentials are **never** committed; use `DIPLAY_AUTH_ASSETS_DIR` locally (s
 
 ## Wireless CarPlay on UIS8581A (RFCOMM bypass)
 
-On many FYT boards, Android reports Bluetooth as on but `BluetoothSocket.connect()` cannot reach the iPhone because pairing runs on `com.syu.ms` / `com.syu.bt`.
+`BluetoothSocket.connect()` from DiPlay fails in about 10 ms on these units. Stock CarLink makes the same call, but its package runs as `android.uid.systemui`.
 
-1. Open **Settings → Connection → FYT head unit compatibility**.
-2. Turn on **Use external Bluetooth link for wireless CarPlay**.
-3. Set the **head unit** and **iPhone** Bluetooth MAC addresses (manual iPhone entry when Android lists no bonded devices).
-4. For testing, choose **TCP bridge** and point a relay at `127.0.0.1:15555` (default), or scaffold **FYT MainServer (AIDL)** when firmware exposes FinalBt.
+DiPlay starts a root helper for this. On a wireless attempt it runs, through Magisk `su`, as the system user:
+
+`CLASSPATH=<DiPlay apk> app_process /system/bin com.shilapi.xcertplay.fyt.FytRootBluetoothBridge 15555`
+
+The helper listens on `127.0.0.1:15555`, opens the iPhone iAP2 RFCOMM socket, and copies bytes to DiPlay. DiPlay sends one line first, `DIPLAY-BT1 <iphone-mac> <uuid>`, and continues only after the helper replies `OK`. Its log is `/data/local/tmp/diplay-bt-bridge.log`.
+
+The TCP bridge setting still overrides this. A relay on another host is a raw byte pipe, with no handshake. The `com.syu.ms` backend is not implemented; choosing it uses Android Bluetooth instead.
 
 Takes effect at the next wireless connection.
 

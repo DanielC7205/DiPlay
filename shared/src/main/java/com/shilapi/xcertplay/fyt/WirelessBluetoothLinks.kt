@@ -13,12 +13,13 @@ object WirelessBluetoothLinks {
     }
 
     fun active(context: Context): WirelessBluetoothLinkProvider? {
-        if (!FytPlatform.isFytUis8581a() || !FytWirelessPrefsReader.bypassEnabled(context)) return null
-        val provider = when (FytWirelessPrefsReader.backend(context)) {
-            // The com.syu.ms backend is unfinished: fall back to Android Bluetooth, as stock CarLink does.
-            FytWirelessPrefsReader.BACKEND_AIDL -> return null
-            else -> tcp
+        if (!FytPlatform.isFytUis8581a()) return null
+        val host = FytWirelessPrefsReader.tcpHost(context)
+        // The com.syu.ms backend is unfinished, so a loopback endpoint starts the root helper either way.
+        if (FytRootBluetoothBridgeLauncher.isLoopback(host)) {
+            FytRootBluetoothBridgeLauncher.ensure(context, FytWirelessPrefsReader.tcpPort(context))
         }
-        return provider.takeIf { it.isAvailable() }
+        tcp.attach(context)
+        return tcp.takeIf { it.isAvailable() }
     }
 }

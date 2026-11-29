@@ -1,6 +1,7 @@
 package com.shilapi.xcertplay.fyt
 
 import android.content.Context
+import com.shilapi.xcertplay.network.WirelessStartupException
 import java.io.IOException
 import java.net.ConnectException
 import java.net.InetSocketAddress
@@ -58,13 +59,43 @@ class TcpBridgeWirelessBluetoothProvider : WirelessBluetoothLinkProvider {
                 runCatching { socket.close() }
             }
         }
+        if (FytRootBluetoothBridgeLauncher.isLoopback(host)) {
+            try {
+                handshake(socket, phone, serviceUuid)
+            } catch (error: Throwable) {
+                runCatching { socket.close() }
+                throw error
+            }
+        }
         val input = socket.getInputStream()
         val output = socket.getOutputStream()
         return WirelessBluetoothLinkProvider.LinkStreams(input, output, ::closeOnce)
     }
 
+    /** The built-in root helper speaks one request line, then raw iAP2. A relay on another host stays a raw pipe. */
+    private fun handshake(socket: Socket, phone: WirelessBluetoothLinkProvider.Phone, serviceUuid: UUID) {
+        socket.soTimeout = HANDSHAKE_TIMEOUT_MS
+        try {
+            socket.getOutputStream().apply {
+                write(FytBtBridgeProtocol.request(phone.address, serviceUuid.toString()).toByteArray(Charsets.US_ASCII))
+                flush()
+            }
+            val reply = FytBtBridgeProtocol.readLine(socket.getInputStream())
+            if (reply == FytBtBridgeProtocol.OK) return
+            val message = reply.removePrefix("ERR ").ifBlank { "FYT root Bluetooth helper closed the link" }
+            throw FytWirelessReadiness.failure(message)
+        } catch (error: WirelessStartupException) {
+            throw error
+        } catch (error: IOException) {
+            throw FytWirelessReadiness.failure("FYT root Bluetooth helper did not answer", error)
+        } finally {
+            runCatching { socket.soTimeout = 0 }
+        }
+    }
+
     private companion object {
         private const val CONNECT_TIMEOUT_MS = 8_000
         private const val PROBE_TIMEOUT_MS = 300
+        private const val HANDSHAKE_TIMEOUT_MS = 20_000
     }
 }
