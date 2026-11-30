@@ -13,19 +13,25 @@ import java.util.concurrent.TimeUnit
 object FytRootBluetoothBridgeLauncher {
     private const val TAG = "DiPlay-FYT-BtBridge"
     private const val LOG_FILE = "/data/local/tmp/diplay-bt-bridge.log"
+    private const val STAMP_FILE = "/data/local/tmp/diplay-bt-bridge.apk"
 
     @Volatile var status: String = "not-started"
         private set
 
     fun ensure(context: Context, port: Int) {
-        if (portAccepts(port)) {
-            status = "listening 127.0.0.1:$port"
-            return
-        }
         val apk = context.applicationInfo.sourceDir
         if (apk.isNullOrBlank() || '\'' in apk) {
             status = "could not locate the DiPlay APK"
             return
+        }
+        if (portAccepts(port) && stamp() == apk) {
+            status = "listening 127.0.0.1:$port"
+            return
+        }
+        if (portAccepts(port)) {
+            su("su -c 'for d in /proc/[0-9]*; do tr \"\\0\" \" \" < \$d/cmdline 2>/dev/null | grep -q FytRootBluetoothBridge && kill \${d##*/}; done'", START_TIMEOUT_MS)
+            val deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(WAIT_MS)
+            while (portAccepts(port) && System.nanoTime() < deadline) Thread.sleep(150)
         }
         su("su -c 'touch $LOG_FILE; chmod 666 $LOG_FILE'", START_TIMEOUT_MS)
         val command = "CLASSPATH='$apk' /system/bin/setsid /system/bin/app_process /system/bin " +
@@ -34,9 +40,12 @@ object FytRootBluetoothBridgeLauncher {
             if (!portAccepts(port)) su("su -c ${shellQuote(command)}", START_TIMEOUT_MS)
         }
         val listening = portAccepts(port) || waitUntilListening(port)
+        if (listening) su("su -c ${shellQuote("printf %s ${shellQuote(apk)} > $STAMP_FILE")}", START_TIMEOUT_MS)
         status = if (listening) "started 127.0.0.1:$port" else "helper exited (${logTail()})"
         Log.i(TAG, status)
     }
+
+    private fun stamp(): String? = suCapture("su -c 'cat $STAMP_FILE'", 2_000)?.trim()?.ifEmpty { null }
 
     fun isLoopback(host: String): Boolean =
         host.equals("localhost", ignoreCase = true) || host == "127.0.0.1" || host == "::1" || host == "[::1]"

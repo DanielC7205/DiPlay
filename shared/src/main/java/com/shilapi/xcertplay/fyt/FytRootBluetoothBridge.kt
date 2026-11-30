@@ -2,6 +2,7 @@ package com.shilapi.xcertplay.fyt
 
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothSocket
+import android.system.Os
 import android.util.Log
 import java.io.InputStream
 import java.io.OutputStream
@@ -27,9 +28,32 @@ class FytRootBluetoothBridge {
 
         @JvmStatic
         fun main(args: Array<String>) {
+            becomeSystemUser()
             val port = args.firstOrNull()?.toIntOrNull() ?: FytWirelessPrefsReader.DEFAULT_TCP_PORT
             FytRootBluetoothBridge().serve(port)
         }
+
+        /**
+         * `su` on this head unit stays uid 0, and BluetoothSocket.connect() then fails at once.
+         * Stock CarLink runs as the system user. Drop to that uid, keeping the Bluetooth groups.
+         */
+        private fun becomeSystemUser() {
+            if (android.os.Process.myUid() != 0) return
+            runCatching {
+                Class.forName("android.system.Os")
+                    .getMethod("setgroups", IntArray::class.java)
+                    .invoke(null, intArrayOf(AID_SYSTEM, AID_BLUETOOTH, AID_NET_BT_ADMIN, AID_NET_BT, AID_INET))
+            }
+            runCatching { Os.setgid(AID_SYSTEM) }
+            runCatching { Os.setuid(AID_SYSTEM) }
+            Log.i(TAG, "helper uid=${android.os.Process.myUid()}")
+        }
+
+        private const val AID_SYSTEM = 1000
+        private const val AID_BLUETOOTH = 1002
+        private const val AID_NET_BT_ADMIN = 3001
+        private const val AID_NET_BT = 3002
+        private const val AID_INET = 3003
     }
 
     private val session = AtomicReference<Pair<Socket, BluetoothSocket>?>()
@@ -79,11 +103,21 @@ class FytRootBluetoothBridge {
         if (!adapter.isEnabled) throw IllegalStateException("Bluetooth is off")
         runCatching { adapter.cancelDiscovery() }
         val device = adapter.getRemoteDevice(request.address)
-        val socket = device.createRfcommSocketToServiceRecord(UUID.fromString(request.serviceUuid))
+        val uuid = UUID.fromString(request.serviceUuid)
         session.get()?.second?.let { runCatching { it.close() } }
-        socket.connect()
-        Log.i(TAG, "iPhone RFCOMM connected ${request.address}")
-        return socket
+        val failures = mutableListOf<String>()
+        for (open in listOf(device::createRfcommSocketToServiceRecord, device::createInsecureRfcommSocketToServiceRecord)) {
+            val socket = open(uuid)
+            try {
+                socket.connect()
+                Log.i(TAG, "iPhone RFCOMM connected ${request.address} uid=${android.os.Process.myUid()}")
+                return socket
+            } catch (error: Throwable) {
+                failures += error.message ?: error.javaClass.simpleName
+                runCatching { socket.close() }
+            }
+        }
+        throw IllegalStateException(failures.joinToString("; ") + " uid=${android.os.Process.myUid()}")
     }
 
     private fun replaceSession(client: Socket, bluetooth: BluetoothSocket) {
