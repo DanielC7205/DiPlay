@@ -55,9 +55,10 @@ else
     export DIPLAY_AUTH_ASSETS_DIR
     echo "[*] Bundling MFi assets from DIPLAY_AUTH_ASSETS_DIR"
   fi
-  echo "[*] Building :mobile:assembleRelease"
-  ./gradlew :mobile:assembleRelease --no-daemon
+  echo "[*] Building :mobile:assembleRelease :mobile:assembleFytPlatform"
+  ./gradlew :mobile:assembleRelease :mobile:assembleFytPlatform --no-daemon
   APK="$(find "$ROOT_DIR/mobile/build/outputs/apk/release" -name '*-release*.apk' -type f 2>/dev/null | sort | tail -1)"
+  PLATFORM_APK="$(find "$ROOT_DIR/mobile/build/outputs/apk/fytPlatform" -name '*-fytPlatform*.apk' -type f 2>/dev/null | sort | tail -1)"
 fi
 
 if [[ -z "$APK" || ! -f "$APK" ]]; then
@@ -68,6 +69,11 @@ fi
 DEST="$OUT_DIR/${OUTPUT_BASENAME}-signed.apk"
 cp -f "$APK" "$DEST"
 echo "[*] Built: $DEST"
+if [[ -n "${PLATFORM_APK:-}" && -f "$PLATFORM_APK" ]]; then
+  PLATFORM_DEST="$OUT_DIR/${OUTPUT_BASENAME}-platform-signed.apk"
+  cp -f "$PLATFORM_APK" "$PLATFORM_DEST"
+  echo "[*] Built: $PLATFORM_DEST"
+fi
 
 if [[ "${SKIP_UPLOAD:-0}" == "1" ]]; then
   echo "[*] Skipping upload (SKIP_UPLOAD=1)"
@@ -83,3 +89,12 @@ APK_HOST_APP_ID="${APK_HOST_APP_ID:-10}" \
   APK_HOST_SLUG="${APK_HOST_SLUG:-diplay-fyt}" \
   APK_HOST_CHANGELOG="$CHANGELOG" \
   "$ROOT_DIR/scripts/apk_host_upload.sh" "$DEST"
+
+if [[ -n "${PLATFORM_DEST:-}" && -f "$PLATFORM_DEST" ]]; then
+  # Own listing. App id 10 is the normal com.shihab.diplay release.
+  APK_HOST_APP_ID="" \
+    APK_HOST_SLUG="${APK_HOST_PLATFORM_SLUG:-diplay-fyt-platform}" \
+    APK_HOST_APP_NAME="${APK_HOST_PLATFORM_NAME:-DiPlay Platform}" \
+    APK_HOST_CHANGELOG="$CHANGELOG" \
+    "$ROOT_DIR/scripts/apk_host_upload.sh" "$PLATFORM_DEST"
+fi

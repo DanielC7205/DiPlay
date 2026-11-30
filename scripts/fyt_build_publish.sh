@@ -72,5 +72,5 @@ fi
 # shellcheck disable=SC1091
 source "$ROOT_DIR/scripts/bump_fyt_version.sh"
 
-echo "[fyt] Building release APK (applicationId com.shihab.diplay) with bundled MFi assets"
+echo "[fyt] Building com.shihab.diplay (app 10) and com.shihab.diplay.platform (own listing)"
 exec "$ROOT_DIR/scripts/build_and_upload_diplay_fyt.sh"

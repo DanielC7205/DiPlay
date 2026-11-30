@@ -86,7 +86,7 @@ cp tools/apk-host/.env.example tools/apk-host/.env       # host URL + admin pass
 ./scripts/fyt_build_publish.sh
 ```
 
-Produces **`com.shihab.diplay`** release APK, copies to `work/output/diplay-fyt-signed.apk`, uploads to APK Host **`APK_HOST_APP_ID=10`** (slug `diplay-fyt`). The script refuses to run if staged git files look like keys, `.env`, or `diplay-report.txt`.
+Produces **`com.shihab.diplay`** (`work/output/diplay-fyt-signed.apk`, APK Host app **10**, slug `diplay-fyt`) and **`com.shihab.diplay.platform`** (`work/output/diplay-fyt-platform-signed.apk`, slug `diplay-fyt-platform`, created on the host if it is not there yet). The script refuses to run if staged git files look like keys, `.env`, or `diplay-report.txt`.
 
 Each publish run **auto-bumps** `versionCode` and sets `versionName` to `0.2.22-fyt.N` (state in gitignored `work/fyt-version.properties`). Disable with `FYT_AUTO_BUMP_VERSION=0`.
 

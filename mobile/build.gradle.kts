@@ -37,6 +37,13 @@ android {
             keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").getOrElse("")
             keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").getOrElse("")
         }
+        // Public AOSP platform key FYT uses. Password and alias are documented in flashing_files/APP_SIGNING.md.
+        create("platform") {
+            storeFile = rootProject.file("flashing_files/platform.jks")
+            storePassword = "android"
+            keyAlias = "android"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
@@ -49,6 +56,14 @@ android {
                 enable = false
             }
             signingConfig = signingConfigs.getByName("release")
+        }
+        // Side-by-side with the normal release: com.shihab.diplay.platform, platform signature.
+        create("fytPlatform") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".platform"
+            versionNameSuffix = "-platform"
+            signingConfig = signingConfigs.getByName("platform")
+            matchingFallbacks += listOf("release")
         }
     }
     compileOptions {

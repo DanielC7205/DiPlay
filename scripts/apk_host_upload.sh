@@ -63,6 +63,11 @@ else
   echo "[apk-host] warning: apksigner not found; skipping signature check" >&2
 fi
 
+# Caller exports win over tools/apk-host/.env so one script can upload two apps.
+CALLER_APP_ID="${APK_HOST_APP_ID-__unset__}"
+CALLER_SLUG="${APK_HOST_SLUG-__unset__}"
+CALLER_APP_NAME="${APK_HOST_APP_NAME-__unset__}"
+
 ENV_FILE="$ROOT_DIR/tools/apk-host/.env"
 if [[ -f "$ENV_FILE" ]]; then
   set -a
@@ -72,6 +77,9 @@ if [[ -f "$ENV_FILE" ]]; then
   set -u
   set +a
 fi
+[[ "$CALLER_APP_ID" != "__unset__" ]] && APK_HOST_APP_ID="$CALLER_APP_ID"
+[[ "$CALLER_SLUG" != "__unset__" ]] && APK_HOST_SLUG="$CALLER_SLUG"
+[[ "$CALLER_APP_NAME" != "__unset__" ]] && APK_HOST_APP_NAME="$CALLER_APP_NAME"
 
 # tools/apk-host/.env often sets BASE_URL only (carlink stack).
 BASE_URL="${APK_HOST_BASE_URL:-${BASE_URL:-}}"
