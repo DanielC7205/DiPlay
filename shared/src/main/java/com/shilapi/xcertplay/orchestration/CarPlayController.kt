@@ -3588,6 +3588,7 @@ class CarPlayController(
                 if (!wirelessFailureReported.compareAndSet(false, true)) return
                 firstTcpWatchdog?.terminate()
             }
+            if (!wireless) com.shilapi.xcertplay.fyt.FytUsbConfigBounce.noteFailure()
             val causes = generateSequence(error) { it.cause }.toList()
             onStatus(CarPlayStatus.Failed(error.message ?: error.javaClass.simpleName,
                 causes.any { it is com.shilapi.xcertplay.network.P2pResetRequiredException },

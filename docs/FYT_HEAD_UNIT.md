@@ -33,6 +33,12 @@ The TCP bridge setting still overrides this. A relay on another host is a raw by
 
 Takes effect at the next wireless connection.
 
+## Wired recovery after a dropped session
+
+After a wired session fails mid-flight, the iPhone stays in USB configuration 6 with a stale NCM link and ignores `carplay-start-session`. `FytUsbConfigBounce` bounces the next attempt through another configuration (or resets the USB connection) once; clean reconnects skip it. FYT installs also get a one-time 30 fps default, because `OMX.sprd.h264.decoder` runs out of buffers at 60 fps.
+
+Wireless: `BluetoothSocket.connect()` to the iPhone iAP2 UUID fails on this unit as a normal app, as root, as uid 1000 and with the platform signature. The radio is owned by FYT's `blink` daemon. The remaining route is the native `CarplayServer` service that stock CarLink uses.
+
 ## ACC off
 
 FYT sends `com.glsx.boot.ACCOFF` then `com.fyt.boot.ACCOFF` on sleep, and the same pair with `ACCON` on wake. **Disconnect when the car turns off** is on by default. The listener stays registered on the application context, so a short stop still hears the wake. The first off closes CarPlay; the copy does not tear down again. Each on replaces the wake time, and the next connection waits **Wake cooldown** (default 3500 ms) from that time.

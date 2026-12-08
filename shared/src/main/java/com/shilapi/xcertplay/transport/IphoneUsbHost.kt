@@ -287,6 +287,7 @@ class IphoneUsbHost(
                 ?: throw IphoneUsbException.Protocol(
                     "Re-enumerated iPhone exposes no USBMUX CarPlay configuration",
                 )
+            connection = com.shilapi.xcertplay.fyt.FytUsbConfigBounce.maybeBounce(connection, device, configuration, activeConfiguration(connection), usbManager, onDiagnostic)
             connection = selectConfiguration(connection, device, configuration)
             val usbMux = IphoneCarPlayConfiguration.usbMuxInterface(configuration)
                 ?: throw IphoneUsbException.Protocol("CarPlay configuration exposes no USBMUX interface")

@@ -13,6 +13,8 @@ object FytWirelessPrefs {
     private const val KEY_TCP_HOST = "fyt_tcp_host"
     private const val KEY_TCP_PORT = "fyt_tcp_port"
     private const val KEY_CLUSTER_DEFAULTED = "fyt_cluster_defaults_applied"
+    private const val KEY_FPS_DEFAULTED = "fyt_fps_defaults_applied"
+    private const val FYT_DEFAULT_FPS = 30
 
     fun bypassEnabled(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_BYPASS, false)
@@ -65,6 +67,11 @@ object FytWirelessPrefs {
     fun applyPlatformDefaults(context: Context) {
         if (!FytPlatform.isFytUis8581a()) return
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        // OMX.sprd.h264.decoder runs out of buffers on 60 fps navigation; applied once so drivers can raise it.
+        if (!prefs.getBoolean(KEY_FPS_DEFAULTED, false)) {
+            prefs.edit().putBoolean(KEY_FPS_DEFAULTED, true).apply()
+            if (AirPlayPersistence.loadFps(context) > FYT_DEFAULT_FPS) AirPlayPersistence.saveFps(context, FYT_DEFAULT_FPS)
+        }
         if (prefs.getBoolean(KEY_CLUSTER_DEFAULTED, false)) return
         prefs.edit().putBoolean(KEY_CLUSTER_DEFAULTED, true).apply()
         if (!AirPlayPersistence.loadClusterMapEnabled(context)) return
