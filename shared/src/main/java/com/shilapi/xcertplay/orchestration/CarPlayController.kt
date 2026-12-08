@@ -1692,6 +1692,7 @@ class CarPlayController(
                 "wireless RFCOMM connecting address=${device.address} " +
                     "uuid=$IAP2_IPHONE_UUID",
             )
+            com.shilapi.xcertplay.fyt.FytSdpWarmup.await(appContext, device, ::connectionDiagnostic)
             val bluetoothAdapterKey = BluetoothAdapterProof.key(Build.BOARD, hostBluetoothMac)
             val bluetoothStarted = System.nanoTime()
             val bluetoothConnectMillis: Long

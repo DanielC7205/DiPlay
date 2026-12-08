@@ -37,7 +37,7 @@ Takes effect at the next wireless connection.
 
 After a wired session fails mid-flight, the iPhone stays in USB configuration 6 with a stale NCM link and ignores `carplay-start-session`. `FytUsbConfigBounce` bounces the next attempt through another configuration (or resets the USB connection) once; clean reconnects skip it. FYT installs also get a one-time 30 fps default, because `OMX.sprd.h264.decoder` runs out of buffers at 60 fps.
 
-Wireless: `BluetoothSocket.connect()` to the iPhone iAP2 UUID fails on this unit as a normal app, as root, as uid 1000 and with the platform signature. The radio is owned by FYT's `blink` daemon. The remaining route is the native `CarplayServer` service that stock CarLink uses.
+Wireless: stock CarLink uses a plain `createRfcommSocketToServiceRecord(iAP2).connect()` (`l/a`), but only after `getUuids()` lists iAP2 in either byte order (`l/b.b`), and only when `CarplayServer` reports link state 11. DiPlay used to connect with an empty UUID cache and failed in ~20 ms. `FytSdpWarmup` runs `fetchUuidsWithSdp()` and waits up to 8 s for the iAP2 record first. `CarplayServer` is a native service, not part of `com.syu.ms`.
 
 ## ACC off
 
