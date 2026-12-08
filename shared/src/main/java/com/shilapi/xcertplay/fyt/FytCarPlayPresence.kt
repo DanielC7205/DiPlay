@@ -16,6 +16,9 @@ object FytCarPlayPresence {
     const val PROPERTY = "sys.fyt.carplay"
     // com.syu.ms shows its Bluetooth app full screen on a call event (Siri over FYT Bluetooth too) unless this is set.
     const val BT_PIP_PROPERTY = "syu.bt.show.pip"
+    // Non-zero makes com.syu.ms (f1/a$c) consume the wheel keys and forward them as main-module update 133
+    // instead of running its own voice dial, which opens com.syu.bt. Stock CarLink sets 1 for CarPlay.
+    const val LINK_TYPE_PROPERTY = "sys.carlink.type"
     private const val VOICE_PACKAGE = "com.syu.voice"
     private const val FORBID_VOICE_ACTION = "com.syu.voice.forbidvoice"
 
@@ -29,7 +32,7 @@ object FytCarPlayPresence {
         val app = context.applicationContext
         executor.execute {
             val flag = if (active) 1 else 0
-            val propertySet = PrivilegedShell.run(app, "setprop $PROPERTY $flag; setprop $BT_PIP_PROPERTY $flag")
+            val propertySet = PrivilegedShell.run(app, "setprop $PROPERTY $flag; setprop $BT_PIP_PROPERTY $flag; setprop $LINK_TYPE_PROPERTY $flag")
             val voice = runCatching {
                 app.startService(Intent(FORBID_VOICE_ACTION).setPackage(VOICE_PACKAGE).putExtra("show", active))
             }

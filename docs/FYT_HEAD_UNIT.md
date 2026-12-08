@@ -39,6 +39,10 @@ After a wired session fails mid-flight, the iPhone stays in USB configuration 6 
 
 Wireless: stock CarLink uses a plain `createRfcommSocketToServiceRecord(iAP2).connect()` (`l/a`), but only after `getUuids()` lists iAP2 in either byte order (`l/b.b`), and only when `CarplayServer` reports link state 11. DiPlay used to connect with an empty UUID cache and failed in ~20 ms. `FytSdpWarmup` runs `fetchUuidsWithSdp()` and waits up to 8 s for the iAP2 record first. `CarplayServer` is a native service, not part of `com.syu.ms`.
 
+## Wheel voice key
+
+While a session runs, `FytCarPlayPresence` sets `sys.carlink.type=1` as stock CarLink does. With it set, `com.syu.ms` (`f1/a$c.b`) consumes the wheel keys and forwards them as main-module update 133 instead of starting Bluetooth voice dial, which opens `com.syu.bt`. `FytWheelKeys` maps forwarded key `0x240` to Siri, the same mapping as CarLink (`0x240` → `0x1005` "voice/siri").
+
 ## ACC off
 
 FYT sends `com.glsx.boot.ACCOFF` then `com.fyt.boot.ACCOFF` on sleep, and the same pair with `ACCON` on wake. **Disconnect when the car turns off** is on by default. The listener stays registered on the application context, so a short stop still hears the wake. The first off closes CarPlay; the copy does not tear down again. Each on replaces the wake time, and the next connection waits **Wake cooldown** (default 3500 ms) from that time.

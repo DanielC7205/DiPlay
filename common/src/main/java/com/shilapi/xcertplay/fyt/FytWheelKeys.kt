@@ -57,6 +57,11 @@ internal object FytWheelKeys {
     private const val KEY_ROLL_RIGHT = 6
     private const val KEY_VOICE = 7
 
+    // com.syu.ms forwards wheel keys as update 133 while sys.carlink.type is set; CarLink maps 0x240 to Siri.
+    private const val U_LINK_KEY = 133
+    private const val LINK_KEY_VOICE = 0x240
+    private const val SIRI_DEBOUNCE_MILLIS = 600L
+
     private const val PREFS = "diplay_fyt_wheel"
     private const val KEY_NAVIGATION = "navigation"
     const val DOUBLE_PRESS_MILLIS = 400L
@@ -193,15 +198,30 @@ internal object FytWheelKeys {
             ints?.firstOrNull()?.let { lamp -> onHeadlights?.invoke(lamp != 0) }
             return
         }
-        if (first || code != U_DIRECTION_KEY) return
+        if (first) return
+        if (code == U_LINK_KEY) {
+            if (ints?.firstOrNull() == LINK_KEY_VOICE) controller?.invoke()?.let(::siri)
+            return
+        }
+        if (code != U_DIRECTION_KEY) return
         val key = ints?.firstOrNull() ?: return
         val active = controller?.invoke() ?: return
         when (key) {
             KEY_UP, KEY_LEFT, KEY_ROLL_LEFT -> rotate(active, -1)
             KEY_DOWN, KEY_RIGHT, KEY_ROLL_RIGHT -> rotate(active, 1)
             KEY_ENTER -> tap(active, AirPlayKnobState(select = true))
-            KEY_VOICE -> active.requestSiri()
+            KEY_VOICE -> siri(active)
         }
+    }
+
+    private var lastSiriAt = 0L
+
+    // One press can arrive both as a direction key and as a forwarded link key.
+    private fun siri(active: CarPlayController) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - lastSiriAt < SIRI_DEBOUNCE_MILLIS) return
+        lastSiriAt = now
+        active.requestSiri()
     }
 
     // --- Wheel navigation over the media keys ---
