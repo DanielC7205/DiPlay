@@ -113,7 +113,7 @@ class NcmUsbBridge internal constructor(
             outEndpoint,
             block,
             block.size,
-            if (bulkOutAccepted) timeoutMillis else minOf(timeoutMillis, NOT_READY_WRITE_TIMEOUT_MILLIS),
+            if (bulkOutAccepted) com.shilapi.xcertplay.fyt.FytNcmWrites.cap(timeoutMillis) else minOf(timeoutMillis, NOT_READY_WRITE_TIMEOUT_MILLIS),
         )
         traffic.sent(frame, delivered = transferred == block.size)
         // Before StartCarPlaySession the phone keeps the NCM data path NAKed. Android reports the

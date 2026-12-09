@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same shared user as stock CarLink: the FYT firmware lets this user open the iPhone iAP2 RFCOMM socket.
+     Requires the platform key and a clean install; Android refuses to move an installed package into a shared UID. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sharedUserId="android.uid.systemui" />

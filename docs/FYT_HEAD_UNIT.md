@@ -29,13 +29,15 @@ DiPlay starts a root helper for this. On a wireless attempt it runs, through Mag
 
 The helper listens on `127.0.0.1:15555`, opens the iPhone iAP2 RFCOMM socket, and copies bytes to DiPlay. DiPlay sends one line first, `DIPLAY-BT1 <iphone-mac> <uuid>`, and continues only after the helper replies `OK`. Its log is `/data/local/tmp/diplay-bt-bridge.log`.
 
+CarLink declares `android:sharedUserId="android.uid.systemui"` (an app UID, 10083 on the tested unit), and the firmware lets that user open the socket; the platform signature alone does not. The `.platform` build (`mobile/src/fytPlatform/AndroidManifest.xml`) joins the same shared user and opens the socket itself, without the helper. `flashing_files/platform.jks` has the same certificate as stock CarLink (SHA-256 `c8a2e9bc…`). Uninstall an older `com.shihab.diplay.platform` first: Android refuses an update that moves a package into a shared UID, and the uninstall clears DiPlay's settings.
+
 The TCP bridge setting still overrides this. A relay on another host is a raw byte pipe, with no handshake. The `com.syu.ms` backend is not implemented; choosing it uses Android Bluetooth instead.
 
 Takes effect at the next wireless connection.
 
 ## Wired recovery after a dropped session
 
-After a wired session fails mid-flight, the iPhone stays in USB configuration 6 with a stale NCM link and ignores `carplay-start-session`. `FytUsbConfigBounce` bounces the next attempt through another configuration (or resets the USB connection) once; clean reconnects skip it. FYT installs also get a one-time 30 fps default, because `OMX.sprd.h264.decoder` runs out of buffers at 60 fps.
+After a wired session fails mid-flight, the iPhone stays in USB configuration 6 with a stale NCM link and ignores `carplay-start-session`. `FytUsbConfigBounce` bounces the next attempt through another configuration (or resets the USB connection) once; clean reconnects skip it. The UIS8581A MUSB host shares bulk endpoints, so an NCM bulk OUT that the iPhone NAKs stalled each iAP2 write for 1.3–1.6 s, and the MFi signature sometimes missed its deadline. `FytNcmWrites` caps NCM writes at 200 ms on this board; a refused frame is dropped and TCP resends it. Stock CarLink does not hit this, because the native `CarplayServer` owns the USB device. The UIS8581A MUSB host shares bulk endpoints, so an NCM bulk OUT that the iPhone NAKs stalled each iAP2 write for 1.3–1.6 s, and the MFi signature sometimes missed its deadline. `FytNcmWrites` caps NCM writes at 200 ms on this board; a refused frame is dropped and TCP resends it. Stock CarLink does not hit this, because the native `CarplayServer` owns the USB device. FYT installs also get a one-time 30 fps default, because `OMX.sprd.h264.decoder` runs out of buffers at 60 fps.
 
 Wireless: stock CarLink uses a plain `createRfcommSocketToServiceRecord(iAP2).connect()` (`l/a`), but only after `getUuids()` lists iAP2 in either byte order (`l/b.b`), and only when `CarplayServer` reports link state 11. DiPlay used to connect with an empty UUID cache and failed in ~20 ms. `FytSdpWarmup` runs `fetchUuidsWithSdp()` and waits up to 8 s for the iAP2 record first. `CarplayServer` is a native service, not part of `com.syu.ms`.
 
