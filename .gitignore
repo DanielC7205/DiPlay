@@ -50,5 +50,11 @@ site/assets/downloads.json
 diplay-report.txt
 diplay-settings.json
 
+# Local device captures and logs (never commit)
+logcat.txt
+carlink-wireless.txt
+cps-strace.txt
+*_strace.txt
+
 # Copy of AllAppUpdate.bin for FYT
 flashing_files/

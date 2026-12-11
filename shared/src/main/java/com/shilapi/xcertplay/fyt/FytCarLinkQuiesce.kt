@@ -74,6 +74,7 @@ object FytCarLinkQuiesce {
             log("carlink restore pkg=$pkg enable=$enable")
         }
         prefs.edit().remove(KEY_DISABLED).apply()
+        log("carlink restore nativeCarPlayRestart=${FytNativeCarPlay.restart(context)}")
     }
 
     private fun packagePresent(context: Context, pkg: String): Boolean =
