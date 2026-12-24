@@ -15,6 +15,8 @@ import com.shilapi.xcertplay.host.R
 import com.shilapi.xcertplay.WheelKeyLog
 import com.shilapi.xcertplay.airplay.AirPlayKnobState
 import com.shilapi.xcertplay.airplay.CarPlayMediaButton
+import com.shilapi.xcertplay.hud.BydNavigationOutputs
+import com.shilapi.xcertplay.hud.CarPlayCallCard
 import com.shilapi.xcertplay.orchestration.CarPlayController
 
 /**
@@ -198,7 +200,9 @@ internal object FytWheelKeys {
             ints?.firstOrNull()?.let { lamp -> onHeadlights?.invoke(lamp != 0) }
             return
         }
-        if (first) return
+        // com.syu.ms replays state codes when DiPlay registers, but not key events: the first voice
+        // key press is a real press.
+        if (first && code != U_LINK_KEY && code != U_DIRECTION_KEY) return
         if (code == U_LINK_KEY) {
             if (ints?.firstOrNull() == LINK_KEY_VOICE) controller?.invoke()?.let(::siri)
             return
@@ -232,6 +236,7 @@ internal object FytWheelKeys {
 
     /** True when the key was used for wheel navigation; main thread. */
     fun onMediaKey(index: Int, active: CarPlayController?): Boolean {
+        if (onCallKey(index, active)) return true
         val context = appContext ?: return false
         if (active == null || !FytPlatform.isFytUis8581a() || !navigationEnabled(context)) return false
         return when (index) {
@@ -247,6 +252,24 @@ internal object FytWheelKeys {
             }
             else -> false
         }
+    }
+
+    /**
+     * FYT wheels share next/hang-up and previous/answer, and send them as media keys. During a CarPlay call
+     * they control the call: next ends it, previous answers a ringing call; neither skips a song.
+     */
+    private fun onCallKey(index: Int, active: CarPlayController?): Boolean {
+        if (active == null || !FytPlatform.isFytUis8581a()) return false
+        if (index != CarPlayMediaButton.NEXT && index != CarPlayMediaButton.PREVIOUS) return false
+        val call = BydNavigationOutputs.carPlayCall() ?: return false
+        val sent = when {
+            index == CarPlayMediaButton.NEXT -> active.endCall()
+            call.phase == CarPlayCallCard.Phase.RINGING -> active.answerCall()
+            else -> false
+        }
+        note("fyt wheel: call key ${if (index == CarPlayMediaButton.NEXT) "hang-up" else "answer"} " +
+            "phase=${call.phase} sent=$sent")
+        return true
     }
 
     private fun onPlayPause(index: Int, active: CarPlayController) {

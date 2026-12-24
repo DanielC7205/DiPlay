@@ -1278,6 +1278,14 @@ open class CarPlayHostActivity : ComponentActivity() {
                 requestStartupPrerequisites()
             } else if (controller == null) {
                 requestStartupPrerequisites()
+            } else if (reconnectScheduled) {
+                // The iPhone re-enumerates when its hotspot or Wi-Fi changes; a retry backed off
+                // against the old device can start now instead.
+                pendingReconnect?.let { retry ->
+                    appendLog("iPhone attached over USB; retrying now")
+                    mainHandler.removeCallbacks(retry)
+                    mainHandler.post(retry)
+                }
             }
         }
     }

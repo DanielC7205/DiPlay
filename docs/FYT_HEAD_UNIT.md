@@ -37,13 +37,19 @@ Takes effect at the next wireless connection.
 
 ## Wired recovery after a dropped session
 
-After a wired session fails mid-flight, the iPhone stays in USB configuration 6 with a stale NCM link and ignores `carplay-start-session`. `FytUsbConfigBounce` bounces the next attempt through another configuration (or resets the USB connection) once; clean reconnects skip it. The UIS8581A MUSB host shares bulk endpoints, so an NCM bulk OUT that the iPhone NAKs stalled each iAP2 write for 1.3–1.6 s, and the MFi signature sometimes missed its deadline. `FytNcmWrites` caps NCM writes at 200 ms on this board; a refused frame is dropped and TCP resends it. Stock CarLink does not hit this, because the native `CarplayServer` owns the USB device. The UIS8581A MUSB host shares bulk endpoints, so an NCM bulk OUT that the iPhone NAKs stalled each iAP2 write for 1.3–1.6 s, and the MFi signature sometimes missed its deadline. `FytNcmWrites` caps NCM writes at 200 ms on this board; a refused frame is dropped and TCP resends it. Stock CarLink does not hit this, because the native `CarplayServer` owns the USB device. FYT installs also get a one-time 30 fps default, because `OMX.sprd.h264.decoder` runs out of buffers at 60 fps.
+After a wired session fails mid-flight, the iPhone stays in USB configuration 6 with a stale NCM link and ignores `carplay-start-session`. `FytUsbConfigBounce` bounces the next attempt through another configuration (or resets the USB connection) once; clean reconnects skip it. The UIS8581A MUSB host shares bulk endpoints, so an NCM bulk OUT that the iPhone NAKs stalled each iAP2 write for 1.3–1.6 s, and the MFi signature sometimes missed its deadline. `FytNcmWrites` caps NCM writes at 200 ms on this board; a refused frame is dropped and TCP resends it. Stock CarLink does not hit this, because the native `CarplayServer` owns the USB device. FYT installs also get a one-time 30 fps default, because `OMX.sprd.h264.decoder` runs out of buffers at 60 fps.
 
 Wireless: stock CarLink uses a plain `createRfcommSocketToServiceRecord(iAP2).connect()` (`l/a`), but only after `getUuids()` lists iAP2 in either byte order (`l/b.b`), and only when `CarplayServer` reports link state 11. DiPlay used to connect with an empty UUID cache and failed in ~20 ms. `FytSdpWarmup` runs `fetchUuidsWithSdp()` and waits up to 8 s for the iAP2 record first. `CarplayServer` is a native service, not part of `com.syu.ms`.
 
 ## Wheel voice key
 
 While a session runs, `FytCarPlayPresence` sets `sys.carlink.type=1` as stock CarLink does. With it set, `com.syu.ms` (`f1/a$c.b`) consumes the wheel keys and forwards them as main-module update 133 instead of starting Bluetooth voice dial, which opens `com.syu.bt`. `FytWheelKeys` maps forwarded key `0x240` to Siri, the same mapping as CarLink (`0x240` → `0x1005` "voice/siri").
+
+`com.syu.ms` replays the last value of each code when a callback registers. `FytWheelKeys` ignores that replay only for state codes; the voice key (133) and direction key (60) count from the first update, otherwise the first Siri press after each registration was lost.
+
+During a CarPlay call (iAP2 call state), wheel **next** ends the call and **previous** answers a ringing call, through the telephony HID (Drop and Hook Switch). Outside a call they skip tracks as before.
+
+Turning Personal Hotspot or Wi-Fi on or off on the iPhone makes it re-enumerate over USB, so every host sees an unplug. DiPlay cannot prevent that. A pending reconnect now starts as soon as the iPhone reattaches instead of waiting out its backoff.
 
 ## ACC off
 
@@ -58,6 +64,8 @@ FYT sends `com.glsx.boot.ACCOFF` then `com.fyt.boot.ACCOFF` on sleep, and the sa
 | Existing Wi-Fi / LAN | Works when phone and head unit share a routed network; set the optional interface if needed. |
 
 Connection setup shows FYT-specific notes on UIS8581A boards.
+
+On the tested unit every mode still fails before Wi-Fi matters: the iAP2 Bluetooth step (`bt socket connect failed`) comes first. See "How wireless iAP2 really travels on this unit" below.
 
 ## Pause CarLink (`com.syu.carlink`)
 
