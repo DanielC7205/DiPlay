@@ -19,8 +19,8 @@ android {
         targetSdk = 37
         val fytVersionCode = providers.environmentVariable("DIPLAY_VERSION_CODE").orNull?.toIntOrNull()
         val fytVersionName = providers.environmentVariable("DIPLAY_VERSION_NAME").orNull
-        versionCode = fytVersionCode ?: 41
-        versionName = fytVersionName ?: "0.2.22"
+        versionCode = fytVersionCode ?: 42
+        versionName = fytVersionName ?: "0.2.23"
 
     }
 

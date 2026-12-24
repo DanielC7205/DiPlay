@@ -105,6 +105,7 @@ object AmbientMusicController {
             if (activeSink.get() != token) return@execute
             this.context = context.applicationContext
             settings = AmbientMusicSettings.load(context)
+            lampSession.clearMusicalPeak()
             resetColors()
             brightnessEnvelope = AmbientMusicBrightness(settings.speed)
             allowed = settings.enabled; envelope = null; playback = null
@@ -129,6 +130,15 @@ object AmbientMusicController {
         }
         return token
     }
+
+    /**
+     * The same stream goes on with a new track or envelope: passes the lamps on from its own [token]. Checked and
+     * passed on in one step with [closeRenderer] and [openRenderer], so a stream that was closed, or that a newer one
+     * has replaced, gets 0 and takes nothing from the newer one.
+     */
+    @Synchronized internal fun reopenRenderer(sink: Long, token: Long, envelope: AmbientMusicEnvelope,
+        playback: () -> Pair<Int, Boolean>): Long =
+        if (token == 0L || token != activeRenderer.get()) 0L else openRenderer(sink, envelope, playback)
 
     private fun feeding() = settings.carRhythm && settings.carRhythmFeed
 
@@ -206,6 +216,7 @@ object AmbientMusicController {
         executor.execute {
             this.context = context.applicationContext
             settings = AmbientMusicSettings.load(context)
+            lampSession.clearMusicalPeak()
             resetColors()
             brightnessEnvelope = AmbientMusicBrightness(settings.speed)
             allowed = settings.enabled
@@ -277,7 +288,9 @@ object AmbientMusicController {
         val color = if (target == AmbientMusicTarget.FOLLOW_PLAYBACK && values.colorCycle)
             colors.color(values.colorMode, nowMillis, rms, energy.bassRms) else if (values.colorSource == AmbientColorSource.ALBUM) albumColor ?: 1
             else values.selectedColors.firstOrNull() ?: values.color
-        lampSession.update(Triple(area, color, brightness))
+        // Short beats are kept only while following music and only when the driver turned that on.
+        lampSession.update(Triple(area, color, brightness),
+            preserveMusicalPeak = AmbientMusicActivityPolicy.keepsShortBeats(target, values.keepShortBeats))
     }
 
     private fun restoreOriginal() { lampSession.setEnabled(false) }
