@@ -43,6 +43,7 @@ internal object UpdateAvailability {
     }
 
     fun available(context: Context, installedVersion: String): UpdateRelease? {
+        if (!com.shilapi.xcertplay.fyt.FytUpdates.enabled(context)) return null
         val values = preferences(context)
         val release = UpdateRelease(
             tagName = values.getString(TAG, null) ?: return null,

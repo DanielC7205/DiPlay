@@ -120,6 +120,10 @@ Build only: `SKIP_UPLOAD=1 ./scripts/fyt_build_publish.sh`
 
 Lower-level: `scripts/build_and_upload_diplay_fyt.sh` and `scripts/apk_host_upload.sh`.
 
+## Updates
+
+The `mobile` app sets `diplay_update_checks` to false (`mobile/src/main/res/values/fyt_updates.xml`), so DiPlay never asks upstream GitHub for releases. About hides the update rows, no background check runs, and a check queued by an older build is cancelled. Updates come from APK Host on the head unit. `common` keeps the upstream default, so upstream's update tests still run.
+
 ## Carlink workspace integration
 
 From the **carlink improved** repo (batch upload with other mods):

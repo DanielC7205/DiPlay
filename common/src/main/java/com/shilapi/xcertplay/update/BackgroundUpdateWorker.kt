@@ -24,6 +24,7 @@ internal object BackgroundUpdatePolicy {
 internal class BackgroundUpdateWorker(context: Context, parameters: WorkerParameters) :
     Worker(context, parameters) {
     override fun doWork(): Result {
+        if (!com.shilapi.xcertplay.fyt.FytUpdates.enabled(applicationContext)) return Result.success()
         if (!UpdateAvailability.backgroundChecksEnabled(applicationContext)) return Result.success()
         if (BackgroundUpdatePolicy.connectionBusy(
                 CarPlayBackgroundSession.hasSession(),
@@ -79,6 +80,9 @@ internal object BackgroundUpdateScheduler {
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
         val manager = WorkManager.getInstance(context.applicationContext)
+        if (!com.shilapi.xcertplay.fyt.FytUpdates.enabled(context)) {
+            manager.cancelUniqueWork(PERIODIC_WORK); manager.cancelUniqueWork(OPEN_WORK); return
+        }
         val periodic = PeriodicWorkRequestBuilder<BackgroundUpdateWorker>(24, TimeUnit.HOURS, 6, TimeUnit.HOURS)
             .setConstraints(constraints)
             .setInitialDelay(10, TimeUnit.MINUTES)

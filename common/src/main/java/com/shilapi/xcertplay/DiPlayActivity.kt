@@ -2993,12 +2993,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         settingsPageTitle(content, getString(R.string.about_diplay), getString(R.string.carplay_at_home_in_your_car))
         section(content, getString(R.string.about_public_preview_prefix, version())) { card ->
             card.addView(label(getString(R.string.an_independent_carplay_receiver_for_android_head_units_wir), 17, TEXT))
-            card.addView(updateRow())
-            toggle(card, getString(R.string.settings_background_update_checks),
+            if (com.shilapi.xcertplay.fyt.FytUpdates.enabled(this)) card.addView(updateRow())
+            if (com.shilapi.xcertplay.fyt.FytUpdates.enabled(this)) toggle(card, getString(R.string.settings_background_update_checks),
                 getString(R.string.settings_background_update_checks_description),
                 UpdateAvailability.backgroundChecksEnabled(this)) { UpdateAvailability.saveBackgroundChecksEnabled(this, it) }
             // Off by default: a dialog on a car screen is the driver's choice (#945).
-            toggle(card, getString(R.string.settings_update_offer_dialog),
+            if (com.shilapi.xcertplay.fyt.FytUpdates.enabled(this)) toggle(card, getString(R.string.settings_update_offer_dialog),
                 getString(R.string.settings_update_offer_dialog_description),
                 UpdateAvailability.offerDialogEnabled(this)) { UpdateAvailability.saveOfferDialogEnabled(this, it) }
         }

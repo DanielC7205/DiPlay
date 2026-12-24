@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The mobile app sets this to false; see FytUpdates. -->
+    <bool name="diplay_update_checks">true</bool>
+</resources>
