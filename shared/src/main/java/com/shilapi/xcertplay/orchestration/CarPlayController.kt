@@ -2929,6 +2929,7 @@ class CarPlayController(
                 return com.shilapi.xcertplay.fyt.FytWiredStartNudge.decide(
                     upstream = upstream,
                     elapsedMillis = TimeUnit.NANOSECONDS.toMillis(now - sentAt),
+                    linkOpen = opened != null && !com.shilapi.xcertplay.fyt.FytNcmWrites.refusing(ncm),
                     sessionActive = wiredSessionActive,
                     connectionAttempted = ncm.connectionAttemptSince(endpoint.airPlayPort, sentAt),
                 )

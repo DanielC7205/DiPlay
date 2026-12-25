@@ -132,6 +132,7 @@ class NcmUsbBridge internal constructor(
             if (bulkOutAccepted) com.shilapi.xcertplay.fyt.FytNcmWrites.cap(timeoutMillis) else minOf(timeoutMillis, NOT_READY_WRITE_TIMEOUT_MILLIS),
         )
         traffic.sent(frame, delivered = transferred == block.size)
+        com.shilapi.xcertplay.fyt.FytNcmWrites.recordWrite(this, delivered = transferred > 0)
         linkStats.wrote(frame.size, writeStarted, delivered = transferred == block.size)
         // Until the iPhone opens its side of the link (see drainStatus) it keeps this pipe NAKed. Android reports
         // the resulting timeout as -1; it is not a detach and later packets must be allowed to retry.

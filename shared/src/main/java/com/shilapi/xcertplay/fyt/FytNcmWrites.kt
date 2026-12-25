@@ -11,4 +11,13 @@ object FytNcmWrites {
     private val enabled by lazy { FytPlatform.isFytUis8581a() }
 
     fun cap(timeoutMillis: Int): Int = if (enabled) minOf(timeoutMillis, MAX_WRITE_TIMEOUT_MILLIS) else timeoutMillis
+
+    /** Per bridge: whether the iPhone refused the latest frame. It can NAK the link again after it first opened. */
+    private val refusing = java.util.Collections.synchronizedMap(java.util.WeakHashMap<Any, Boolean>())
+
+    fun recordWrite(bridge: Any, delivered: Boolean) {
+        if (enabled) refusing[bridge] = !delivered
+    }
+
+    fun refusing(bridge: Any): Boolean = refusing[bridge] == true
 }
