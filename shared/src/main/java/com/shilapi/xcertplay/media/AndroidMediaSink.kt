@@ -247,6 +247,8 @@ class AndroidMediaSink(
     private val mtkDecoderTuningEnabled: Boolean = false,
     /** Opt-in (#946): navigation prompts request duckable focus while the iPhone ducks audio. Needs [audioFocusEnabled]. */
     navigationPromptAudioFocus: Boolean = false,
+    /** Opt-in: lower CarPlay music between the iPhone's duckAudio and unduckAudio; see [MusicPromptDuck]. */
+    navigationPromptDucksMusic: Boolean = false,
     /** Serialize video startup/cleanup; takes effect with a new sink and is off by default. */
     private val videoLifecycleGuardEnabled: Boolean = false,
     /** On a decoder thread: the first frame a stream's own decoder shows (never a mirror's), with its output token. */
@@ -273,8 +275,11 @@ class AndroidMediaSink(
         report = onAudioDiagnostic,
     )
 
+    private val musicPromptDuck = MusicPromptDuck(navigationPromptDucksMusic)
+
     override fun onAudioDuck(ducked: Boolean) {
         if (ducked) navigationPromptFocus.onDuck() else navigationPromptFocus.onUnduck()
+        if (ducked) musicPromptDuck.onDuck() else musicPromptDuck.onUnduck()
     }
 
     /** The media-key session may own Android's current focus request for this same sink. */
@@ -927,6 +932,7 @@ class AndroidMediaSink(
         ).also {
             if (format.audioType == TELEPHONY_AUDIO_TYPE) it.callBufferMillis = callBufferMillis
             it.readMusicVolume = ::readMusicVolume
+            it.musicPromptDuck = musicPromptDuck
             it.setNavigationAttenuationDb(navigationAttenuationDb)
             it.setCallAttenuationDb(callAttenuationDb)
             if (format.audioType == TELEPHONY_AUDIO_TYPE) it.onRoutedToEarpiece = { moveCallToLoudspeaker(id) }
@@ -2069,6 +2075,8 @@ private class AudioRenderer(
     @Volatile private var track: AudioTrack? = null
     @Volatile private var navigationAttenuationDb = 0
     private var appliedNavigationAttenuationDb: Int? = null
+    @Volatile var musicPromptDuck: MusicPromptDuck? = null
+    private var musicPromptGain = 1f
     @Volatile private var callAttenuationDb = 0
     private var appliedCallAttenuationDb: Int? = null
     private var pcm = ByteArray(64 * 1024)
@@ -2494,6 +2502,18 @@ private class AudioRenderer(
         NavigationAudioGain.scalePcm16(data, offset, length, callAttenuationDb)
     }
 
+    /** Worker-thread only. Lowers music during a navigation prompt; reports each duck and its release once. */
+    private fun duckMusicForPrompt(data: ByteArray, offset: Int, length: Int) {
+        if (format.audioType != "media") return
+        val target = musicPromptDuck?.targetGain() ?: 1f
+        if (target >= 1f && musicPromptGain >= 1f) return
+        if (target != musicPromptGain) {
+            runCatching { report("Audio: music ${if (target < 1f) "lowered " + MusicPromptDuck.DUCK_DB + "dB" else "restored"} for navigation prompt") }
+        }
+        MusicPromptDuck.scalePcm16(data, offset, length, pcmChannels, musicPromptGain, target)
+        musicPromptGain = target
+    }
+
     private fun audioAttributesFor(
         selection: AudioChannelSelection,
         streamOverride: Int,
@@ -2813,6 +2833,7 @@ private class AudioRenderer(
         attenuateNavigation(data, offset, length)
         applyCallAttenuation()
         attenuateCall(data, offset, length)
+        duckMusicForPrompt(data, offset, length)
         if (!fadeApplied) {
             applyFadeIn(data, offset, length)
             fadeApplied = true

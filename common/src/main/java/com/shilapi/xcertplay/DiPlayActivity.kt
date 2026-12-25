@@ -2472,6 +2472,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             card.addView(label(getString(R.string.settings_navigation_attenuation_description), 14, MUTED).apply {
                 setPadding(0, dp(SETTINGS_BLOCK_GAP_DP), 0, 0)
             })
+            toggle(card, getString(R.string.settings_navigation_prompt_duck_music),
+                getString(R.string.settings_navigation_prompt_duck_music_description),
+                AirPlayPersistence.loadNavigationPromptDucksMusic(this)) {
+                AirPlayPersistence.saveNavigationPromptDucksMusic(this, it)
+                markReconnectNeeded()
+            }
             val callTitle = getString(R.string.settings_call_attenuation)
             val callSlider = overlaySliderRow(
                 callTitle,

@@ -1044,6 +1044,8 @@
     <string name="settings_navigation_attenuation">مستوى صوت إرشادات الملاحة</string>
     <string name="settings_navigation_attenuation_value">%1$d ديسيبل</string>
     <string name="settings_navigation_attenuation_description">يخفض صوت إرشادات ملاحة CarPlay فقط دون تغيير صوت الموسيقى أو المكالمات. يُطبَّق التغيير فورًا وتظل وحدة السيارة تتحكم بمستوى صوت الملاحة.</string>
+    <string name="settings_navigation_prompt_duck_music">خفض الموسيقى أثناء إرشادات الملاحة</string>
+    <string name="settings_navigation_prompt_duck_music_description">أثناء نطق CarPlay لإرشاد الملاحة، يخفض DiPlay صوت موسيقى CarPlay بمقدار 12 ديسيبل ثم يعيده. يُطبَّق عند الاتصال التالي.</string>
     <string name="settings_call_attenuation">مستوى صوت المتصل</string>
     <string name="settings_call_attenuation_description">يخفض صوت المتصل في مكالمات CarPlay دون تغيير مستوى صوت المكالمات في السيارة. يُطبَّق فورًا على أي مخرج تُشغَّل عليه المكالمة. اتركه عند 0 ديسيبل ما لم يكن صوت مكالماتك مشوشًا أو غير واضح. في سيارة BYD Han واحدة (DiLink 3) بدا صوت المكالمة واضحًا عند نحو -12 إلى -16 ديسيبل في اختبار استماع.</string>
     <string name="settings_car_hotspot_control">نقطة اتصال السيارة</string>

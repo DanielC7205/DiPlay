@@ -1084,6 +1084,8 @@
     <string name="settings_navigation_attenuation">Volume du guidage de navigation</string>
     <string name="settings_navigation_attenuation_value">%1$d dB</string>
     <string name="settings_navigation_attenuation_description">Baisse le guidage de navigation CarPlay sans modifier le volume de la musique ni des appels. S’applique immédiatement ; le volume de navigation de votre autoradio fonctionne toujours.</string>
+    <string name="settings_navigation_prompt_duck_music">Baisser la musique pendant le guidage vocal</string>
+    <string name="settings_navigation_prompt_duck_music_description">Pendant qu’une consigne de navigation CarPlay est énoncée, DiPlay joue la musique CarPlay 12 dB plus bas, puis la rétablit. S’applique à la prochaine connexion.</string>
     <string name="settings_call_attenuation">Niveau de la voix en appel</string>
     <string name="settings_call_attenuation_description">Baisse la voix de votre correspondant dans les appels CarPlay sans changer le volume d’appel de la voiture. S’applique immédiatement, quelle que soit la sortie utilisée pour l’appel. Laissez 0 dB sauf si vos appels sonnent saturés ou durs. Sur une BYD Han (DiLink 3), les appels étaient nets vers -12 à -16 dB lors d’un test d’écoute.</string>
     <string name="settings_car_hotspot_control">Point d’accès de la voiture</string>

@@ -1011,6 +1011,8 @@
     <string name="settings_navigation_attenuation">Гучність навігаційних підказок</string>
     <string name="settings_navigation_attenuation_value">%1$d дБ</string>
     <string name="settings_navigation_attenuation_description">Зменшує лише гучність навігаційних підказок CarPlay, не змінюючи музику та виклики. Застосовується одразу; регулювання навігації на пристрої лишається доступним.</string>
+    <string name="settings_navigation_prompt_duck_music">Приглушувати музику під час підказок навігації</string>
+    <string name="settings_navigation_prompt_duck_music_description">Поки CarPlay промовляє підказку навігації, DiPlay робить музику CarPlay тихішою на 12 дБ, а потім відновлює гучність. Застосовується під час наступного підключення.</string>
     <string name="settings_call_attenuation">Рівень голосу в дзвінках</string>
     <string name="settings_call_attenuation_description">Зменшує гучність голосу співрозмовника в дзвінках CarPlay, не змінюючи гучність дзвінків в автомобілі. Застосовується одразу, який би вихід не використовував дзвінок. Залиште 0 дБ, якщо дзвінки не звучать із шумом чи нечітко. На одному BYD Han (DiLink 3) під час прослуховування дзвінок звучав чисто приблизно на -12…-16 дБ.</string>
     <string name="settings_car_hotspot_control">Точка доступу автомобіля</string>

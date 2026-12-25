@@ -1097,6 +1097,8 @@
     <string name="settings_navigation_attenuation">ナビ案内の音量</string>
     <string name="settings_navigation_attenuation_value">%1$d dB</string>
     <string name="settings_navigation_attenuation_description">CarPlayのナビ案内だけ音量を下げます。音楽や通話の音量は変わりません。変更はすぐに反映され、車載端末側のナビ音量も引き続き使用できます。</string>
+    <string name="settings_navigation_prompt_duck_music">ナビ音声案内中は音楽を下げる</string>
+    <string name="settings_navigation_prompt_duck_music_description">CarPlay がナビの音声案内を話している間、DiPlay は CarPlay の音楽を 12 dB 下げ、終了後に元に戻します。次回の接続から適用されます。</string>
     <string name="settings_call_attenuation">通話相手の声のレベル</string>
     <string name="settings_call_attenuation_description">CarPlay通話の相手の声を、車の通話音量を変えずに下げます。通話がどの出力を使っていても、すぐに反映されます。通話の音がざらついたり聞き取りにくい場合を除き、0 dBのままにしてください。BYD Han（DiLink 3）の1台では、聴感テストで約-12〜-16 dBのとき通話がクリアに聞こえました。</string>
     <string name="settings_car_hotspot_control">車のホットスポット</string>

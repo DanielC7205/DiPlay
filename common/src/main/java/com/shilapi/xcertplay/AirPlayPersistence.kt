@@ -48,6 +48,7 @@ object AirPlayPersistence {
     private const val KEY_AUDIO_FOCUS_ENABLED = "audio_focus_enabled"
     private const val KEY_AUDIO_FOCUS_AUTO_YIELD = "audio_focus_auto_yield"
     private const val KEY_NAVIGATION_PROMPT_AUDIO_FOCUS = "navigation_prompt_audio_focus"
+    private const val KEY_NAVIGATION_PROMPT_DUCK_MUSIC = "navigation_prompt_duck_music"
     private const val KEY_DISABLE_MEDIA_KEY_AUDIO_FOCUS = "disable_media_key_audio_focus"
     private const val KEY_MEDIA_AUDIO_CHANNEL = "media_audio_channel"
     private const val KEY_NAVIGATION_AUDIO_CHANNEL = "navigation_audio_channel"
@@ -310,6 +311,17 @@ object AirPlayPersistence {
     fun saveNavigationPromptAudioFocus(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putBoolean(KEY_NAVIGATION_PROMPT_AUDIO_FOCUS, enabled)
+            .apply()
+    }
+
+    /** Opt-in: CarPlay music is lowered in DiPlay while a navigation prompt plays. Applies at the next connection. */
+    fun loadNavigationPromptDucksMusic(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getBoolean(KEY_NAVIGATION_PROMPT_DUCK_MUSIC, false)
+
+    fun saveNavigationPromptDucksMusic(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(KEY_NAVIGATION_PROMPT_DUCK_MUSIC, enabled)
             .apply()
     }
 

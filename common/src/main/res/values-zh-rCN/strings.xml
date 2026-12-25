@@ -1055,6 +1055,8 @@
     <string name="settings_navigation_attenuation">导航播报音量</string>
     <string name="settings_navigation_attenuation_value">%1$d dB</string>
     <string name="settings_navigation_attenuation_description">仅降低 CarPlay 导航播报音量，不影响音乐和通话。调整立即生效，车机自身的导航音量仍可使用。</string>
+    <string name="settings_navigation_prompt_duck_music">导航播报时降低音乐</string>
+    <string name="settings_navigation_prompt_duck_music_description">CarPlay 播报导航提示时，DiPlay 将 CarPlay 音乐降低 12 dB，播报结束后恢复。下次连接时生效。</string>
     <string name="settings_call_attenuation">通话对方人声音量</string>
     <string name="settings_call_attenuation_description">在不改变车辆通话音量的情况下，降低 CarPlay 通话中对方的人声。无论通话使用哪个输出，调整都会立即生效。除非通话声音有杂音或不清晰，否则请保持 0 dB。在一辆 BYD Han（DiLink 3）上，听音测试中约 -12 至 -16 dB 时通话清晰。</string>
     <string name="settings_car_hotspot_control">车辆热点</string>

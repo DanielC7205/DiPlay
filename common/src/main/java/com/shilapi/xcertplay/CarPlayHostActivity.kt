@@ -5834,6 +5834,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             vendorLowLatencyDecoder = AirPlayPersistence.loadLowLatencyDecoder(this),
             mtkDecoderTuningEnabled = AirPlayPersistence.loadMtkDecoderTuning(this),
             navigationPromptAudioFocus = AirPlayPersistence.loadNavigationPromptAudioFocus(this),
+            navigationPromptDucksMusic = AirPlayPersistence.loadNavigationPromptDucksMusic(this),
             videoLifecycleGuardEnabled = AirPlayPersistence.loadVideoLifecycleGuard(this),
             // Hide the waiting page only for the current output version, checked again once queued on the UI thread.
             onScreenFirstFrame = { type, token ->

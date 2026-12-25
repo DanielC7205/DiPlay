@@ -1062,6 +1062,8 @@
     <string name="settings_navigation_attenuation">Volume da orientação de navegação</string>
     <string name="settings_navigation_attenuation_value">%1$d dB</string>
     <string name="settings_navigation_attenuation_description">Reduz a orientação de navegação do CarPlay sem mudar o volume de música ou de chamadas. Vale na hora; o volume de navegação da sua central continua funcionando.</string>
+    <string name="settings_navigation_prompt_duck_music">Abaixar a música durante as instruções de navegação</string>
+    <string name="settings_navigation_prompt_duck_music_description">Enquanto o CarPlay fala uma instrução de navegação, o DiPlay toca a música do CarPlay 12 dB mais baixa e depois a restaura. Aplica-se na próxima conexão.</string>
     <string name="settings_car_hotspot_control">Hotspot do carro</string>
     <string name="settings_auto_car_hotspot_system_description">Liga o hotspot do carro salvo quando o DiPlay abre e antes de uma conexão sem fio. O DiPlay precisa do acesso “Modificar configurações do sistema” do Android; o ADB não é necessário. Para ter o hotspot após uma reinicialização completa, ative também abrir o DiPlay depois que o carro liga. O hotspot não é desligado automaticamente.</string>
     <string name="settings_write_settings_granted">Acesso “Modificar configurações do sistema”: permitido</string>

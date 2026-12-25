@@ -1078,6 +1078,8 @@
     <string name="settings_navigation_attenuation">Âm lượng chỉ dẫn đường</string>
     <string name="settings_navigation_attenuation_value">%1$d dB</string>
     <string name="settings_navigation_attenuation_description">Giảm âm lượng chỉ dẫn đường của CarPlay mà không thay đổi âm lượng nhạc hoặc cuộc gọi. Áp dụng ngay; âm lượng dẫn đường của hệ thống giải trí vẫn hoạt động.</string>
+    <string name="settings_navigation_prompt_duck_music">Giảm nhạc khi có chỉ dẫn dẫn đường</string>
+    <string name="settings_navigation_prompt_duck_music_description">Khi CarPlay đọc chỉ dẫn dẫn đường, DiPlay phát nhạc CarPlay nhỏ hơn 12 dB rồi khôi phục lại. Áp dụng ở lần kết nối tiếp theo.</string>
     <string name="settings_car_hotspot_control">Điểm phát sóng của xe</string>
     <string name="settings_auto_car_hotspot_system_description">Bật điểm phát sóng đã lưu của xe khi mở DiPlay và trước khi kết nối không dây. DiPlay cần quyền “Sửa đổi cài đặt hệ thống” của Android; không cần ADB. Để có điểm phát sóng sau khi khởi động lại hoàn toàn, hãy bật thêm tùy chọn mở DiPlay sau khi xe khởi động. Điểm phát sóng không được tắt tự động.</string>
     <string name="settings_write_settings_granted">Quyền “Sửa đổi cài đặt hệ thống”: đã cho phép</string>
