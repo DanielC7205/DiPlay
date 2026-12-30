@@ -73,6 +73,17 @@ Mod builds such as `carlink-mod-*.apk` use package **`com.syu.carlink`** (same a
 
 Force-stopping CarLink during a session makes the native `cps` / `CarplayService` daemons tear down their iAP2 stack (`binderDied` → `StopCarPlay`); afterwards CarLink logs `CarplayServer Start!! null` until a reboot. Turning the toggle off therefore also restarts their init services (`FytNativeCarPlay`, root only).
 
+## Wireless through CarLink (hybrid, experimental)
+
+**Wireless through CarLink** in FYT head unit compatibility splits the work: DiPlay runs wired CarPlay and stock CarLink keeps wireless CarPlay through the native `CarplayServer`. The native daemons own the iPhone's USB device whenever they run, so `FytHybridWireless`:
+
+- skips Pause CarLink and turns DiPlay's own wireless off;
+- stops the native daemons (`ctl.stop`, names saved in `debug.diplay.fyt_native_stopped`) when a wired DiPlay session starts or an iPhone attaches;
+- starts them again when the CarPlay screen closes, or when the iPhone has been missing from USB for 20 s, so CarLink can take wireless;
+- starts them on the next DiPlay launch if DiPlay was killed during a wired session.
+
+Needs root. Untested on hardware: check that CarLink does not open its own wired session when the iPhone reattaches during DiPlay's 20 s wait.
+
 ### How wireless iAP2 really travels on this unit
 
 Android's `BluetoothSocket` is not on the path. FYT's Bluetooth daemon `blink` owns the iPhone link and exposes it on `/dev/socket/goc_rfcom`. `cps` reads `IB`, `JH<mac>`, `SA<name>`, `US`/`UU<uuid>`/`UE` (the iPhone's services, including iAP2 `00000000DECAFADE…`), `SI<hex>` (iAP2 bytes in) and `SS` (iAP2 closed). It writes `AT#SG<hex>` (iAP2 bytes out, `BLINK_SPP_SEND_DATA`) and `AT#SH` (close). The line framing still needs a capture from the device. A DiPlay wireless link has to use this socket, with `cps` stopped so the two do not both answer the iPhone.

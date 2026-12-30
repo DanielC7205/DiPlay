@@ -1078,6 +1078,8 @@
     <string name="settings_fyt_wake_cooldown_description">Після пробудження DiPlay чекає цей час, перш ніж запустити CarPlay, щоб екран і Wi-Fi встигли увімкнутися.</string>
     <string name="settings_fyt_carlink_quiesce">Pause CarLink while DiPlay runs</string>
     <string name="settings_fyt_carlink_quiesce_description">Force-stops and disables com.syu.carlink (including mod builds with the same package name) before connecting so CarPlay USB and wireless are not contested. Requires Magisk root or approved local ADB. Turn off to run pm enable and restore CarLink.</string>
+    <string name="settings_fyt_hybrid_wireless">Бездротовий режим через CarLink (експериментально)</string>
+    <string name="settings_fyt_hybrid_wireless_description">DiPlay обслуговує дротовий CarPlay, а штатний CarLink — бездротовий. Під час дротового сеансу DiPlay зупиняє вбудовану службу CarPlay FYT, а потім знову її запускає. Вимикає призупинення CarLink і бездротовий режим DiPlay. Потрібен root. Застосовується під час наступного підключення.</string>
     <string name="settings_fyt_carlink_quiesce_failed">Could not pause CarLink (need root or local ADB on port 5555).</string>
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>

@@ -1122,6 +1122,8 @@
     <string name="settings_fyt_wake_cooldown_description">车机唤醒后，DiPlay 会等待这段时间再启动 CarPlay，让屏幕和 Wi-Fi 先恢复。</string>
     <string name="settings_fyt_carlink_quiesce">Pause CarLink while DiPlay runs</string>
     <string name="settings_fyt_carlink_quiesce_description">Force-stops and disables com.syu.carlink (including mod builds with the same package name) before connecting so CarPlay USB and wireless are not contested. Requires Magisk root or approved local ADB. Turn off to run pm enable and restore CarLink.</string>
+    <string name="settings_fyt_hybrid_wireless">通过 CarLink 无线连接（实验性）</string>
+    <string name="settings_fyt_hybrid_wireless_description">有线 CarPlay 由 DiPlay 运行，无线 CarPlay 由原厂 CarLink 负责。有线会话期间 DiPlay 会停止 FYT 原生 CarPlay 服务，结束后再重新启动。会关闭“暂停 CarLink”和 DiPlay 自带的无线功能。需要 root。下次连接时生效。</string>
     <string name="settings_fyt_carlink_quiesce_failed">Could not pause CarLink (need root or local ADB on port 5555).</string>
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>

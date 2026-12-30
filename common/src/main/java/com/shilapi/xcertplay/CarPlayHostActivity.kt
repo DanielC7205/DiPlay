@@ -1357,6 +1357,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         setIntent(intent)
         if (isIphoneUsbAttachment(intent)) {
             mainHandler.removeCallbacks(usbUnplugged)
+            com.shilapi.xcertplay.fyt.FytHybridWireless.claimUsb(this, ::appendLog)
             if (wirelessEnabled) {
                 if (menuOpen) cancelSettingsEdits()
                 usbOverride = true
@@ -2210,6 +2211,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         runCatching { unregisterReceiver(usbDetachReceiver) }
         runCatching { unregisterReceiver(diagnosticLogClearReceiver) }
         com.shilapi.xcertplay.fyt.FytCarPlayPresence.set(this, false)
+        com.shilapi.xcertplay.fyt.FytHybridWireless.releaseUsb(this) { android.util.Log.i("DiPlay-FYT", it) }
         mainHandler.removeCallbacks(usbUnplugged)
         mainHandler.removeCallbacks(hideTemporarySystemBars)
         // Queued icon work still finishes, so a discarded icon edit is not lost.
@@ -5999,6 +6001,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         controllerGeneration: Int,
     ): (CarPlayStatus) -> Unit = report@{ status ->
         if (controllerGeneration != restartGeneration) return@report
+        if (status is CarPlayStatus.IphoneNotListed) com.shilapi.xcertplay.fyt.FytHybridWireless.releaseUsb(this, ::appendLog)
         if (status is CarPlayStatus.RunningControl || status is CarPlayStatus.RunningWireless) {
             controlRunningCount++
             lossSinceControlRunning = false
@@ -6186,6 +6189,7 @@ open class CarPlayHostActivity : ComponentActivity() {
                 )
                 else -> AndroidCarPlayLocationProvider(this)
             }
+        if (!wirelessEnabled) com.shilapi.xcertplay.fyt.FytHybridWireless.claimUsb(this, ::appendLog)
         appendLog(
             "Starting CarPlay controller at ${size.width}x${size.height} -> " +
                 "${airPlayConfig.main.widthPixels}x${airPlayConfig.main.heightPixels} " +

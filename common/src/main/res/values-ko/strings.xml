@@ -1158,6 +1158,8 @@
     <string name="settings_fyt_wake_cooldown_description">헤드유닛이 깨어난 뒤 DiPlay는 화면과 Wi-Fi가 준비되도록 이 시간만큼 기다렸다가 CarPlay를 시작합니다.</string>
     <string name="settings_fyt_carlink_quiesce">Pause CarLink while DiPlay runs</string>
     <string name="settings_fyt_carlink_quiesce_description">Force-stops and disables com.syu.carlink (including mod builds with the same package name) before connecting so CarPlay USB and wireless are not contested. Requires Magisk root or approved local ADB. Turn off to run pm enable and restore CarLink.</string>
+    <string name="settings_fyt_hybrid_wireless">CarLink를 통한 무선 연결 (실험 기능)</string>
+    <string name="settings_fyt_hybrid_wireless_description">유선 CarPlay는 DiPlay가, 무선 CarPlay는 기본 CarLink가 담당합니다. 유선 세션 동안 FYT 기본 CarPlay 서비스를 중지하고 끝나면 다시 시작합니다. CarLink 일시 중지와 DiPlay 무선 연결이 꺼집니다. 루트 권한이 필요합니다. 다음 연결부터 적용됩니다.</string>
     <string name="settings_fyt_carlink_quiesce_failed">Could not pause CarLink (need root or local ADB on port 5555).</string>
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>

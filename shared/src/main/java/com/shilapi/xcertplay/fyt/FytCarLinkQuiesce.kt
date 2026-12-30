@@ -43,7 +43,9 @@ object FytCarLinkQuiesce {
         (defaultTargets + extraPackages(context)).distinct().filter { packagePresent(context, it) }
 
     fun quiesce(context: Context, log: (String) -> Unit = { Log.i(TAG, it) }): QuiesceOutcome {
-        if (!FytPlatform.isFytUis8581a() || !quiesceEnabled(context)) return QuiesceOutcome.SKIPPED
+        if (!FytPlatform.isFytUis8581a() || !quiesceEnabled(context) || FytHybridWireless.enabled(context)) {
+            return QuiesceOutcome.SKIPPED
+        }
         val pkgs = targets(context).ifEmpty { defaultTargets }
         val disabled = mutableListOf<String>()
         var anySuccess = false

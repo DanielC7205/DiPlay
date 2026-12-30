@@ -457,6 +457,9 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesceEnabled(applicationContext)) {
             com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.quiesce(applicationContext)
         }
+        if (!CarPlayBackgroundSession.hasSession()) {
+            com.shilapi.xcertplay.fyt.FytHybridWireless.recover(applicationContext) { android.util.Log.i("DiPlay-FYT", it) }
+        }
         WindowCompat.setDecorFitsSystemWindows(window, false)
         if (Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply {
@@ -7015,6 +7018,19 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     android.util.Log.i("DiPlay-FYT-CarLink", it)
                 }
             }
+        }
+        toggle(
+            card,
+            getString(R.string.settings_fyt_hybrid_wireless),
+            getString(R.string.settings_fyt_hybrid_wireless_description),
+            com.shilapi.xcertplay.fyt.FytHybridWireless.enabled(this),
+        ) { enabled ->
+            com.shilapi.xcertplay.fyt.FytHybridWireless.saveEnabled(this, enabled)
+            if (enabled) {
+                AirPlayPersistence.saveWirelessEnabled(this, false)
+                com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.restore(this) { android.util.Log.i("DiPlay-FYT-CarLink", it) }
+            }
+            markReconnectNeeded()
         }
         val extra = com.shilapi.xcertplay.fyt.FytCarLinkQuiesce.extraPackages(this).joinToString(", ")
         card.addView(

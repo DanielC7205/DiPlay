@@ -1165,6 +1165,8 @@
     <string name="settings_fyt_wake_cooldown_description">Sau khi đầu phát thức, DiPlay chờ khoảng này rồi mới mở CarPlay, để màn hình và Wi-Fi kịp hoạt động lại.</string>
     <string name="settings_fyt_carlink_quiesce">Pause CarLink while DiPlay runs</string>
     <string name="settings_fyt_carlink_quiesce_description">Force-stops and disables com.syu.carlink (including mod builds with the same package name) before connecting so CarPlay USB and wireless are not contested. Requires Magisk root or approved local ADB. Turn off to run pm enable and restore CarLink.</string>
+    <string name="settings_fyt_hybrid_wireless">Không dây qua CarLink (thử nghiệm)</string>
+    <string name="settings_fyt_hybrid_wireless_description">DiPlay chạy CarPlay có dây; CarLink gốc giữ CarPlay không dây. DiPlay dừng dịch vụ CarPlay gốc của FYT trong phiên có dây rồi khởi động lại sau đó. Tắt Tạm dừng CarLink và chế độ không dây của DiPlay. Cần root. Áp dụng ở lần kết nối tiếp theo.</string>
     <string name="settings_fyt_carlink_quiesce_failed">Could not pause CarLink (need root or local ADB on port 5555).</string>
     <string name="settings_fyt_carlink_extra_packages">Extra packages to pause</string>
     <string name="settings_fyt_carlink_extra_packages_hint">com.example.other, optional</string>
